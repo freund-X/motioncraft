@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en" data-page-theme="light" data-nav-theme="light" data-scrolling-started="false" data-scrolling-direction="down">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Craft — Interactive Playground &amp; Starter Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "gsap/ScrollTrigger": "https://esm.sh/gsap@3.13.0/ScrollTrigger",
+        "gsap/SplitText": "https://esm.sh/gsap@3.13.0/SplitText",
+        "gsap/Flip": "https://esm.sh/gsap@3.13.0/Flip",
+        "gsap/Draggable": "https://esm.sh/gsap@3.13.0/Draggable",
+        "gsap/InertiaPlugin": "https://esm.sh/gsap@3.13.0/InertiaPlugin",
+        "lenis": "https://esm.sh/lenis@1.3.1",
+        "smooothy": "https://esm.sh/smooothy@0.0.35"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Pure CSS Scroll-Driven top reading progress bar -->
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Purposeful Preloader Curtain -->
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">
+        <span class="preloader__dot"></span>
+        <span>MOTION CRAFT</span>
+      </div>
+      <div class="preloader__bar-track">
+        <div class="preloader__bar-fill" data-preloader-fill></div>
+      </div>
+      <div class="preloader__meta" data-preloader-meta>LOADING FONTS &amp; MOTION ENGINE · 0%</div>
+    </div>
+  </div>
+
+  <!-- Single context-aware cursor bubble (auto-disabled on touch) -->
+  <div class="cursor-bubble" data-cursor-bubble aria-hidden="true">
+    <span data-cursor-label>EXPLORE</span>
+  </div>
+
+  <!-- Smart Floating Pill Navbar (reacts to scroll telemetry + [data-theme-section]) -->
+  <header class="site-nav" data-nav-persistent>
+    <a class="nav-brand" href="#hero" aria-label="Motion Craft Home">
+      <svg class="nav-brand__spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand__word">Motion Craft</span>
+    </a>
+    <nav class="nav-links" aria-label="Labs">
+      <a href="#typography">Type</a>
+      <a href="#ease-lab">Ease</a>
+      <a href="#smooothy-lab">Smooothy</a>
+      <a href="#scroll-lab">Scroll</a>
+      <a href="#micro-lab">Micro-UI</a>
+      <a href="#shader-lab">Shaders</a>
+      <a href="#concepts-lab">Concepts</a>
+    </nav>
+    <span class="nav-telemetry" id="nav-telemetry">LIGHT · IDLE</span>
+    <a href="#install-kit" class="nav-cta">Get Kit ↓</a>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         CHAPTER 1 (LIGHT): HERO & KINETIC TYPOGRAPHY STUDIO
+         ================================================================ -->
+    <section id="hero" class="band band--light hero" data-theme-section="light">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="hero__badges" data-load-reveal>
+              <span class="pill-tag pill-tag--accent">$0 Commercial Stack</span>
+              <span class="pill-tag">GSAP 3.13+ (All Plugins Free)</span>
+              <span class="pill-tag">Lenis Smooth Scroll</span>
+              <span class="pill-tag">Smooothy (MIT)</span>
+            </div>
+
+            <h1 data-motion-lines data-load-reveal>
+              Craft studio-grade motion — tweak live, copy free.
+            </h1>
+
+            <p class="lead" data-load-reveal>
+              Your local interactive playground for editorial typography, smooth scroll physics, atmospheric shaders,
+              and tactile micro-interactions — running live on zero-cost engines.
+            </p>
+
+            <div class="hero__actions" data-load-reveal>
+              <a href="#install-kit" class="btn btn--primary" data-magnetic="0.28">
+                <span class="roll-mask" data-magnetic-inner>
+                  <span>Download &amp; Install Kit ↓</span>
+                  <span aria-hidden="true">Download &amp; Install Kit ↓</span>
+                </span>
+              </a>
+              <a href="#ease-lab" class="btn" data-magnetic="0.24">
+                <span class="roll-mask" data-magnetic-inner>
+                  <span>Explore Motion Labs</span>
+                  <span aria-hidden="true">Explore Motion Labs</span>
+                </span>
+              </a>
+              <button type="button" class="btn btn--ghost" id="replay-preloader-btn">
+                Replay Preloader
+              </button>
+              <button type="button" class="btn btn--ghost" id="replay-hero-lines-btn">
+                Replay SplitText
+              </button>
+            </div>
+          </div>
+
+          <figure class="hero__visual" data-load-reveal data-cursor-zone="PLAY REEL" style="margin: 0;">
+            <img src="./assets/images/studio-reel.jpg" alt="Editorial studio still life with ribbed glass, obsidian sphere, and brushed aluminum dial" />
+            <figcaption class="hero__visual-caption">
+              <span>00 · Studio Motion Reel</span>
+              <span style="color: var(--accent-lime);">120FPS · $0 STACK</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Live Studio Font-Pairing Switcher + Custom Google Font Loader -->
+        <div class="font-studio" id="font-studio" data-load-reveal>
+          <div class="font-studio__head">
+            <div class="font-studio__meta">
+              <span class="eyebrow" style="margin-bottom: 0;">Live Typeface Switcher ($0 Studio Fonts)</span>
+              <span class="font-studio__active" id="font-active-badge">Instrument Serif + DM Sans</span>
+            </div>
+            <div class="controls-row" style="margin-top: 0;">
+              <button type="button" class="btn btn--sm" id="copy-font-css-btn">Copy Font CSS</button>
+              <button type="button" class="btn btn--sm" data-open-recipe="fonts">Inspect Font Recipe &lt;/&gt;</button>
+            </div>
+          </div>
+
+          <div class="font-pairings-grid" id="font-pairings-grid" role="group" aria-label="Curated studio font pairings"></div>
+
+          <form class="font-studio__custom" id="custom-font-form">
+            <label for="custom-font-input" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);">
+              Try any Google Font:
+            </label>
+            <input
+              id="custom-font-input"
+              class="font-input"
+              type="text"
+              placeholder="e.g. Playfair Display, Bodoni Moda..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--sm btn--primary" id="apply-custom-font-btn">Load Display Font</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography Sub-Lab -->
+    <section id="typography" class="band band--light" style="padding-top: 24px;" data-theme-section="light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 · Kinetic Typography</span>
+            <h2>Masked sweeps, odometers &amp; scrambles</h2>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="typography">Inspect Recipe &lt;/&gt;</button>
+        </div>
+
+        <div class="grid-3">
+          <!-- Block-Mask Sweep -->
+          <article class="panel panel--equal">
+            <h3>Block-Mask Sweep</h3>
+            <p style="color: var(--muted); font-size: 0.88rem; margin: 6px 0 0;">
+              Editorial rectangular wipe with flipped <code>transform-origin</code>.
+            </p>
+            <div class="typo-stage typo-stage--interactive" id="block-sweep-stage" data-cursor-zone="CLICK TO SWEEP" role="button" tabindex="0" aria-label="Click to replay block-mask sweep">
+              <span class="stage-live-cue"><span class="stage-live-dot"></span>Click stage</span>
+              <span class="block-reveal-line">
+                <span class="block-reveal-text" data-block-text>Editorial motion</span>
+                <span class="block-reveal-bar" data-block-mask></span>
+              </span>
+              <span class="block-reveal-line">
+                <span class="block-reveal-text" data-block-text>without paywalls.</span>
+                <span class="block-reveal-bar" data-block-mask></span>
+              </span>
+            </div>
+            <div class="panel-controls">
+              <div class="controls-row" style="margin-top: 0;">
+                <div class="control-field">
+                  <label for="block-dur"><span>Duration</span><span id="block-dur-val">0.36s</span></label>
+                  <input id="block-dur" type="range" min="0.16" max="0.75" step="0.02" value="0.36" />
+                </div>
+                <button type="button" class="btn btn--sm btn--primary" id="replay-block-btn">Replay Sweep</button>
+              </div>
+              <div class="color-chips-grid">
+                <button type="button" class="toggle-chip is-active" data-block-color="#ff4d2e">Coral</button>
+                <button type="button" class="toggle-chip" data-block-color="#121214">Ink</button>
+                <button type="button" class="toggle-chip" data-block-color="#00b4d8">Cyan</button>
+                <button type="button" class="toggle-chip" data-block-color="#8b5cf6">Violet</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rolling Odometer Counter -->
+          <article class="panel panel--equal">
+            <h3>Rolling 0–9 Odometer</h3>
+            <p style="color: var(--muted); font-size: 0.88rem; margin: 6px 0 0;">
+              Vertical tabular-num digit columns driven by <code>expo.out</code>.
+            </p>
+            <div class="typo-stage typo-stage--interactive" id="odometer-stage" data-cursor-zone="CLICK TO ROLL" role="button" tabindex="0" aria-label="Click to roll odometer counter">
+              <span class="stage-live-cue"><span class="stage-live-dot"></span>Click stage</span>
+              <div class="odometer-display" id="odometer-root" aria-live="polite">
+                <span>$</span>
+                <span class="odometer-slot"><span class="odometer-strip" data-odometer-strip><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+                <span class="odometer-slot"><span class="odometer-strip" data-odometer-strip><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+                <span class="odometer-slot"><span class="odometer-strip" data-odometer-strip><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+                <span class="odometer-suffix" id="odometer-suffix">/yr saved</span>
+              </div>
+            </div>
+            <div class="panel-controls">
+              <div class="controls-row" style="margin-top: 0; justify-content: space-between;">
+                <div class="controls-row" style="margin-top: 0; gap: 8px;">
+                  <button type="button" class="toggle-chip is-active" id="billing-yearly" aria-pressed="true">Yearly</button>
+                  <button type="button" class="toggle-chip" id="billing-quarterly" aria-pressed="false">Quarterly</button>
+                </div>
+                <div class="stepper-group">
+                  <button type="button" class="btn btn--sm" id="seats-dec" aria-label="Decrease seats">−</button>
+                  <span style="font-family: var(--font-mono); font-size: 0.8rem;" id="seats-label">1 seat</span>
+                  <button type="button" class="btn btn--sm" id="seats-inc" aria-label="Increase seats">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Character Scramble -->
+          <article class="panel panel--equal">
+            <h3>Character Scramble</h3>
+            <p style="color: var(--muted); font-size: 0.88rem; margin: 6px 0 0;">
+              Smooothy-style left-to-right glyph lock for active slide telemetry.
+            </p>
+            <div class="typo-stage typo-stage--interactive" id="scramble-stage" data-cursor-zone="CLICK TO SCRAMBLE" role="button" tabindex="0" aria-label="Click to scramble text">
+              <span class="stage-live-cue"><span class="stage-live-dot"></span>Click stage</span>
+              <div class="scramble-output" id="scramble-output">001 · SMOOTH INERTIA</div>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 8px;">
+                Zero layout jitter via monospace width lock
+              </span>
+            </div>
+            <div class="panel-controls">
+              <div class="scramble-grid">
+                <button type="button" class="toggle-chip is-active" data-scramble-text="001 · SMOOTH INERTIA">Inertia</button>
+                <button type="button" class="toggle-chip" data-scramble-text="002 · VELOCITY SKEW">Velocity</button>
+                <button type="button" class="toggle-chip" data-scramble-text="003 · POLARITY SHIFT">Polarity</button>
+                <button type="button" class="toggle-chip" data-scramble-text="004 · ZERO PAYWALL">Zero Cost</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 2 (DARK CURVED SEAM): LIVE EASE & CSS LINEAR() SPRING VISUALIZER
+         ================================================================ -->
+    <section id="ease-lab" class="band band--dark band--curved-dark" data-theme-section="dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · Live Ease &amp; Spring Visualizer</span>
+            <h2>Simulate springs &amp; export CSS <code>linear()</code></h2>
+            <p class="lead">
+              Notice the navbar automatically switched to dark polarity as this chapter entered.
+              Tune spring physics or select a studio Bezier, preview the feel, and copy directly into CSS or GSAP.
+            </p>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="ease">Inspect Recipe &lt;/&gt;</button>
+        </div>
+
+        <div class="ease-shell">
+          <div class="ease-topbar">
+            <div class="ease-presets" id="ease-presets">
+              <button type="button" class="toggle-chip is-active" data-ease-preset="spring-snappy">Spring Snappy</button>
+              <button type="button" class="toggle-chip" data-ease-preset="spring-bouncy">Spring Bouncy</button>
+              <button type="button" class="toggle-chip" data-ease-preset="spring-heavy">Spring Heavy</button>
+              <button type="button" class="toggle-chip" data-ease-preset="bezier-editorial">Editorial Expo</button>
+              <button type="button" class="toggle-chip" data-ease-preset="bezier-curtain">Curtain Wipe</button>
+            </div>
+            <div class="ease-topbar__actions">
+              <button type="button" class="toggle-chip" id="ease-loop-btn" aria-pressed="false">Auto-Loop: OFF</button>
+              <button type="button" class="btn btn--sm btn--primary" id="ease-play-btn">▶ Play 0 → 1</button>
+            </div>
+          </div>
+
+          <div class="ease-grid">
+            <!-- Left: Precision Oscilloscope Graph + Multi-Mode Visual Preview -->
+            <div class="ease-left">
+              <div class="ease-canvas-wrap">
+                <div class="ease-canvas-head">
+                  <span>Physics Curve Oscilloscope</span>
+                  <span class="ease-live-badge" id="ease-feel-badge">Snappy Spring</span>
+                </div>
+
+                <svg class="ease-svg" viewBox="0 0 420 236" aria-label="Easing curve graph">
+                  <defs>
+                    <linearGradient id="easeGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#ff4d2e" />
+                      <stop offset="52%" stop-color="#ffd43b" />
+                      <stop offset="100%" stop-color="#00d2ff" />
+                    </linearGradient>
+                    <linearGradient id="easeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff4d2e" stop-opacity="0.28" />
+                      <stop offset="65%" stop-color="#00d2ff" stop-opacity="0.06" />
+                      <stop offset="100%" stop-color="#00d2ff" stop-opacity="0" />
+                    </linearGradient>
+                    <filter id="easeGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Gridlines (padTop=66 => 1.00 at y=66, 1.25 at y=30.5, 0.00 at y=208) -->
+                  <line x1="0" y1="30.5" x2="420" y2="30.5" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 6" />
+                  <line x1="0" y1="66" x2="420" y2="66" stroke="rgba(200,255,61,0.28)" stroke-dasharray="4 6" />
+                  <line x1="0" y1="137" x2="420" y2="137" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 6" />
+                  <line x1="0" y1="208" x2="420" y2="208" stroke="rgba(255,255,255,0.16)" />
+                  <!-- Linear reference diagonal -->
+                  <line x1="0" y1="208" x2="420" y2="66" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 5" />
+
+                  <text x="416" y="24" fill="rgba(156,154,166,0.55)" font-size="9" font-family="IBM Plex Mono, monospace" text-anchor="end">1.25 overshoot</text>
+                  <text x="416" y="59" fill="#c8ff3d" font-size="9.5" font-family="IBM Plex Mono, monospace" text-anchor="end">1.00 target</text>
+                  <text x="4" y="226" fill="#9c9aa6" font-size="9.5" font-family="IBM Plex Mono, monospace">0.00 start</text>
+                  <text x="416" y="226" fill="#9c9aa6" font-size="9.5" font-family="IBM Plex Mono, monospace" text-anchor="end">t = 1.0</text>
+
+                  <!-- Gradient area + luminous curve -->
+                  <path id="ease-area-path" d="M0,208 L420,66 L420,208 Z" fill="url(#easeAreaGrad)" />
+                  <path id="ease-curve-path" d="M0,208 L420,66" fill="none" stroke="url(#easeGrad)" stroke-width="3.5" stroke-linecap="round" filter="url(#easeGlow)" />
+
+                  <!-- Peak Overshoot badge pill cleanly ABOVE the curve (never overlapping curve or labels) -->
+                  <g id="ease-peak-marker" style="opacity: 0;">
+                    <line id="ease-peak-stem" x1="0" y1="66" x2="0" y2="48" stroke="rgba(255,212,59,0.55)" stroke-width="1" stroke-dasharray="2 2" />
+                    <circle id="ease-peak-dot" cx="0" cy="66" r="4.5" fill="#ffd43b" stroke="#09090d" stroke-width="2" />
+                    <rect id="ease-peak-bg" x="0" y="0" width="76" height="18" rx="9" fill="#0d0e14" stroke="rgba(255,212,59,0.55)" stroke-width="1" />
+                    <text id="ease-peak-label" x="0" y="12" fill="#ffd43b" font-size="9" font-family="IBM Plex Mono, monospace" text-anchor="middle">Peak +0%</text>
+                  </g>
+
+                  <!-- Real-time playback tracer hairline & glowing dot -->
+                  <line id="ease-tracer-line" x1="0" y1="24" x2="0" y2="208" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                  <circle id="ease-tracer-dot" cx="0" cy="208" r="6" fill="#ffffff" stroke="#ff4d2e" stroke-width="2.5" />
+                </svg>
+              </div>
+
+              <!-- Multi-Mode Live Visual Stage -->
+              <div class="ease-stage-box">
+                <div class="ease-stage-head">
+                  <div class="ease-mode-tabs" role="tablist" aria-label="Preview mode">
+                    <button type="button" class="ease-mode-btn is-active" data-ease-mode="translate" role="tab" aria-selected="true">Translate Rail</button>
+                    <button type="button" class="ease-mode-btn" data-ease-mode="card" role="tab" aria-selected="false">Card Pop</button>
+                    <button type="button" class="ease-mode-btn" data-ease-mode="rotate" role="tab" aria-selected="false">Scale &amp; Spin</button>
+                  </div>
+                  <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-dark);">Dashed ghost = plain linear</span>
+                </div>
+
+                <div class="ease-stage-viewport">
+                  <!-- Mode 1: Translate Rail -->
+                  <div class="ease-rail-wrap" id="ease-mode-translate">
+                    <div class="ease-track" id="ease-track">
+                      <div class="ease-target-line" title="1.0 Target (room on right shows spring overshoot)"></div>
+                      <div class="ease-puck-ghost" id="ease-puck-ghost" aria-hidden="true"></div>
+                      <div class="ease-puck" id="ease-puck"></div>
+                    </div>
+                    <div class="ease-rail-legend">
+                      <span>0% START</span>
+                      <span style="color: var(--accent-lime);">TARGET · OVERSHOOT →</span>
+                    </div>
+                  </div>
+
+                  <!-- Mode 2: Real Editorial Card Pop -->
+                  <div class="ease-card-demo" id="ease-mode-card" style="display: none;">
+                    <img src="./assets/images/slide-02-chrome.jpg" alt="" />
+                    <div>
+                      <span style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent-lime);">MODAL / CARD ENTRANCE</span>
+                      <div style="font-weight: 700; font-size: 0.95rem; margin-top: 2px;">Sculptural Chrome 02</div>
+                      <div style="font-size: 0.78rem; color: var(--muted-dark);">Feel scale + Y settle in context</div>
+                    </div>
+                  </div>
+
+                  <!-- Mode 3: Scale & Rotate -->
+                  <div class="ease-orb-demo" id="ease-mode-rotate" style="display: none;" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Telemetry Stats + Context-Aware Physics/Bezier Controls + Tabbed Export -->
+            <div class="ease-right">
+              <div class="ease-stats-row">
+                <div class="ease-stat-card">
+                  <div class="ease-stat-card__k">Settle</div>
+                  <div class="ease-stat-card__v" id="ease-stat-dur">0.74s</div>
+                </div>
+                <div class="ease-stat-card">
+                  <div class="ease-stat-card__k">Overshoot</div>
+                  <div class="ease-stat-card__v" id="ease-stat-over" style="color: #ffd43b;">+12.4%</div>
+                </div>
+                <div class="ease-stat-card">
+                  <div class="ease-stat-card__k">Damping ζ</div>
+                  <div class="ease-stat-card__v" id="ease-stat-zeta" style="color: var(--accent-alt);">0.67</div>
+                </div>
+              </div>
+
+              <!-- Spring Controls (shown in Spring mode) -->
+              <div class="ease-deck" id="ease-spring-deck">
+                <div class="control-field">
+                  <label for="spring-stiffness"><span>Stiffness (k)</span><span id="spring-stiffness-val">320</span></label>
+                  <input id="spring-stiffness" type="range" min="80" max="600" step="10" value="320" />
+                </div>
+                <div class="control-field">
+                  <label for="spring-damping"><span>Damping (c)</span><span id="spring-damping-val">24</span></label>
+                  <input id="spring-damping" type="range" min="6" max="50" step="1" value="24" />
+                </div>
+                <div class="control-field">
+                  <label for="spring-mass"><span>Mass (m)</span><span id="spring-mass-val">1.0</span></label>
+                  <input id="spring-mass" type="range" min="0.4" max="3.0" step="0.1" value="1.0" />
+                </div>
+              </div>
+
+              <!-- Cubic Bezier Controls (shown in Bezier mode — zero dead controls!) -->
+              <div class="ease-deck" id="ease-bezier-deck" style="display: none;">
+                <div class="control-field">
+                  <label for="bezier-dur"><span>Duration</span><span id="bezier-dur-val">0.78s</span></label>
+                  <input id="bezier-dur" type="range" min="0.2" max="1.6" step="0.02" value="0.78" />
+                </div>
+                <div class="ease-bezier-grid">
+                  <div class="control-field">
+                    <label for="bz-x1"><span>x1</span><span id="bz-x1-val">0.16</span></label>
+                    <input id="bz-x1" type="range" min="0" max="1" step="0.02" value="0.16" />
+                  </div>
+                  <div class="control-field">
+                    <label for="bz-y1"><span>y1</span><span id="bz-y1-val">1.00</span></label>
+                    <input id="bz-y1" type="range" min="0" max="1.35" step="0.02" value="1.0" />
+                  </div>
+                  <div class="control-field">
+                    <label for="bz-x2"><span>x2</span><span id="bz-x2-val">0.30</span></label>
+                    <input id="bz-x2" type="range" min="0" max="1" step="0.02" value="0.3" />
+                  </div>
+                  <div class="control-field">
+                    <label for="bz-y2"><span>y2</span><span id="bz-y2-val">1.00</span></label>
+                    <input id="bz-y2" type="range" min="0" max="1.35" step="0.02" value="1.0" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabbed Export (CSS linear() | GSAP) -->
+              <div class="ease-export-box">
+                <div class="ease-export-head">
+                  <div class="ease-mode-tabs" role="tablist" aria-label="Code export format">
+                    <button type="button" class="ease-mode-btn is-active" data-ease-export="css" role="tab" aria-selected="true">CSS linear()</button>
+                    <button type="button" class="ease-mode-btn" data-ease-export="gsap" role="tab" aria-selected="false">GSAP</button>
+                  </div>
+                  <button type="button" class="btn btn--sm btn--primary" id="copy-ease-css-btn">Copy Snippet</button>
+                </div>
+                <pre class="code-preview" id="ease-css-output"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 3 (LIGHT): SMOOOTHY PHYSICS SLIDER PLAYGROUND
+         ================================================================ -->
+    <section id="smooothy-lab" class="band band--light" data-theme-section="light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 · Smooothy Physics Slider (MIT)</span>
+            <h2>Infinite zero-clone loop &amp; velocity parallax</h2>
+            <p class="lead">
+              Drag, flick, or use the controls below. Live telemetry mirrors <code>vallafederico/smooothy</code>'s
+              frame-rate-independent damping and <code>parallaxValues[]</code> inner-frame lag.
+            </p>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="smooothy">Inspect Recipe &lt;/&gt;</button>
+        </div>
+
+        <!-- Live Telemetry HUD -->
+        <div class="telemetry-bar">
+          <div class="telemetry-stat">
+            <div class="telemetry-stat__label">Active Slide</div>
+            <div class="telemetry-stat__value" id="hud-active">00 / 05</div>
+          </div>
+          <div class="telemetry-stat">
+            <div class="telemetry-stat__label">Speed (vel)</div>
+            <div class="telemetry-stat__value" id="hud-speed">0.000</div>
+          </div>
+          <div class="telemetry-stat">
+            <div class="telemetry-stat__label">Current / Target</div>
+            <div class="telemetry-stat__value" id="hud-pos">0.00 / 0.00</div>
+          </div>
+          <div class="telemetry-stat">
+            <div class="telemetry-stat__label">Progress</div>
+            <div class="telemetry-stat__value" id="hud-progress">0%</div>
+          </div>
+        </div>
+
+        <!-- Live Parameter Customizer -->
+        <div class="panel" style="margin-bottom: 20px;">
+          <div class="smooothy-controls">
+            <div class="smooothy-toggles">
+              <button type="button" class="toggle-chip is-active" id="sm-toggle-infinite" aria-pressed="true">Infinite: ON</button>
+              <button type="button" class="toggle-chip is-active" id="sm-toggle-snap" aria-pressed="true">Snap: ON</button>
+              <button type="button" class="toggle-chip" id="sm-toggle-auto" aria-pressed="false">Auto-Scroll: OFF</button>
+            </div>
+            <div class="smooothy-sliders">
+              <div class="control-field">
+                <label for="sm-lerp"><span>Lerp Factor</span><span id="sm-lerp-val">0.25</span></label>
+                <input id="sm-lerp" type="range" min="0.06" max="0.55" step="0.01" value="0.25" />
+              </div>
+              <div class="control-field">
+                <label for="sm-parallax"><span>Parallax</span><span id="sm-parallax-val">14%</span></label>
+                <input id="sm-parallax" type="range" min="0" max="28" step="1" value="14" />
+              </div>
+              <div class="control-field">
+                <label for="sm-skew"><span>Velocity Lag</span><span id="sm-skew-val">10</span></label>
+                <input id="sm-skew" type="range" min="0" max="28" step="1" value="10" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smooothy Track -->
+        <div class="smooothy-viewport" data-cursor-zone="DRAG">
+          <div class="smooothy-wrapper" id="smooothy-wrapper">
+            <div class="smooothy-slide">
+              <div class="slide-card">
+                <div class="slide-card__bg" data-p style="background-image: url('./assets/images/slide-01-architecture.jpg');"></div>
+                <div class="slide-card__scrim"></div>
+                <div class="slide-card__content">
+                  <div class="slide-card__num">NO 0000 · ARCHITECTURE</div>
+                  <div class="slide-card__title">Symmetric Mod Wrap</div>
+                  <a href="#smooothy-lab" class="slide-card__link" data-demo-link="Zero-clone infinite wrap">Drag vs. Click Safe Link →</a>
+                </div>
+              </div>
+            </div>
+            <div class="smooothy-slide">
+              <div class="slide-card">
+                <div class="slide-card__bg" data-p style="background-image: url('./assets/images/slide-02-chrome.jpg');"></div>
+                <div class="slide-card__scrim"></div>
+                <div class="slide-card__content">
+                  <div class="slide-card__num">NO 0001 · 3D SCULPTURE</div>
+                  <div class="slide-card__title">Exponential Damping</div>
+                  <a href="#smooothy-lab" class="slide-card__link" data-demo-link="60Hz / 120Hz / 240Hz parity">Drag vs. Click Safe Link →</a>
+                </div>
+              </div>
+            </div>
+            <div class="smooothy-slide">
+              <div class="slide-card">
+                <div class="slide-card__bg" data-p style="background-image: url('./assets/images/slide-03-hardware.jpg');"></div>
+                <div class="slide-card__scrim"></div>
+                <div class="slide-card__content">
+                  <div class="slide-card__num">NO 0002 · INDUSTRIAL</div>
+                  <div class="slide-card__title">Parallax + Speed Lag</div>
+                  <a href="#smooothy-lab" class="slide-card__link" data-demo-link="Elastic inner-frame counter-shift">Drag vs. Click Safe Link →</a>
+                </div>
+              </div>
+            </div>
+            <div class="smooothy-slide">
+              <div class="slide-card">
+                <div class="slide-card__bg" data-p style="background-image: url('./assets/images/slide-04-botanical.jpg');"></div>
+                <div class="slide-card__scrim"></div>
+                <div class="slide-card__content">
+                  <div class="slide-card__num">NO 0003 · STILL LIFE</div>
+                  <div class="slide-card__title">Snap Attraction</div>
+                  <a href="#smooothy-lab" class="slide-card__link" data-demo-link="Soft magnetic center lock">Drag vs. Click Safe Link →</a>
+                </div>
+              </div>
+            </div>
+            <div class="smooothy-slide">
+              <div class="slide-card">
+                <div class="slide-card__bg" data-p style="background-image: url('./assets/images/slide-05-prisms.jpg');"></div>
+                <div class="slide-card__scrim"></div>
+                <div class="slide-card__content">
+                  <div class="slide-card__num">NO 0004 · OPTICS</div>
+                  <div class="slide-card__title">WebGL UV Sync Ready</div>
+                  <a href="#smooothy-lab" class="slide-card__link" data-demo-link="Feed speed into vertex shaders">Drag vs. Click Safe Link →</a>
+                </div>
+              </div>
+            </div>
+            <div class="smooothy-slide">
+              <div class="slide-card">
+                <div class="slide-card__bg" data-p style="background-image: url('./assets/images/slide-06-gallery.jpg');"></div>
+                <div class="slide-card__scrim"></div>
+                <div class="slide-card__content">
+                  <div class="slide-card__num">NO 0005 · GALLERY</div>
+                  <div class="slide-card__title">Offscreen Auto-Pause</div>
+                  <a href="#smooothy-lab" class="slide-card__link" data-demo-link="IntersectionObserver powered">Drag vs. Click Safe Link →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row" style="justify-content: space-between;">
+          <div class="controls-row" style="margin-top: 0;">
+            <button type="button" class="btn btn--sm" id="sm-prev">← Prev</button>
+            <button type="button" class="btn btn--sm" id="sm-next">Next →</button>
+          </div>
+          <div class="slider-dots" id="sm-dots" aria-label="Slide navigation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 4 (DARK CURVED SEAM): SCROLL CHOREOGRAPHY STAGE
+         ================================================================ -->
+    <section id="scroll-lab" class="band band--dark band--curved-dark" data-theme-section="dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 · Scroll Choreography</span>
+            <h2>Word illumination, opaque stack &amp; horizontal pin</h2>
+            <p class="lead">
+              Scroll slowly to watch word-by-word illumination, opaque stacked depth scaling,
+              GPU center-expand masking, a scroll-drawn SVG callout, and a desktop-pinned horizontal track.
+            </p>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="scroll">Inspect Recipe &lt;/&gt;</button>
+        </div>
+
+        <!-- Scroll-Linked Word Illumination Statement (Scrolltide Pattern) -->
+        <div class="illum-stage" data-illum-stage>
+          <span class="eyebrow" style="color: var(--accent-lime); margin-bottom: 0;">Scroll-Scrubbed Narrative Illumination</span>
+          <p class="illum-headline" id="illum-headline">
+            Most AI websites look identical — not because the code is broken, but because typography, motion curves, depth, and restraint were never decided before the first prompt.
+          </p>
+          <div class="illum-meter">
+            <span>READING PROGRESS</span>
+            <div class="illum-meter__track">
+              <div class="illum-meter__fill" id="illum-meter-fill"></div>
+            </div>
+            <span id="illum-meter-pct" style="font-variant-numeric: tabular-nums; color: #f5f4f0;">0%</span>
+          </div>
+        </div>
+
+        <!-- Stacked Overlapping Cards -->
+        <div class="stack-wrapper">
+          <article class="stack-card" data-motion-stack-card style="--i: 0; --card-bg: #181820;">
+            <div>
+              <span class="eyebrow">Chapter A · Single Ticker</span>
+              <h3>Lenis + GSAP Ticker Sync</h3>
+              <p class="lead" style="margin-top: 10px;">
+                Driving Lenis inside <code>gsap.ticker</code> eliminates double-RAF jitter so pinned stages and scrubbed cards lock to every monitor refresh.
+              </p>
+            </div>
+            <div class="stack-card__media">
+              <img src="./assets/images/slide-02-chrome.jpg" alt="Sculptural liquid chrome 3D torus" loading="lazy" />
+              <span class="stack-card__num-pill">01</span>
+            </div>
+          </article>
+
+          <article class="stack-card" data-motion-stack-card style="--i: 1; --card-bg: #201a28;">
+            <div>
+              <span class="eyebrow">Chapter B · Polarity Rhythm</span>
+              <h3>Scroll-Driven Light ↔ Dark Sections</h3>
+              <p class="lead" style="margin-top: 10px;">
+                Each band declares <code>data-theme-section</code>, smoothly updating CSS custom properties on the floating pill navbar with zero layout reflow.
+              </p>
+            </div>
+            <div class="stack-card__media">
+              <img src="./assets/images/slide-01-architecture.jpg" alt="Sunlit brutalist travertine atrium" loading="lazy" />
+              <span class="stack-card__num-pill">02</span>
+            </div>
+          </article>
+
+          <article class="stack-card" data-motion-stack-card style="--i: 2; --card-bg: #162426;">
+            <div>
+              <span class="eyebrow">Chapter C · Accessibility</span>
+              <h3>Reduced-Motion First</h3>
+              <p class="lead" style="margin-top: 10px;">
+                All spatial scrubs wrap in <code>gsap.matchMedia("(prefers-reduced-motion: no-preference)")</code> and degrade into calm, legible editorial layouts.
+              </p>
+            </div>
+            <div class="stack-card__media">
+              <img src="./assets/images/slide-04-botanical.jpg" alt="Ribbed glass vessel casting shadows on cream plaster" loading="lazy" />
+              <span class="stack-card__num-pill">03</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Center-Expand Media Stage + Scroll-Drawn SVG -->
+        <div class="center-expand-stage">
+          <img class="center-expand-stage__img" src="./assets/images/cinema-pavilion.jpg" alt="Twilight coastal architectural glass pavilion reflecting over dark infinity water" loading="lazy" />
+          <div class="center-expand-stage__scrim" aria-hidden="true"></div>
+          <div class="center-expand-stage__content">
+            <span class="eyebrow" style="color: #c8ff3d;">Pure CSS Scroll-Driven Clip-Path</span>
+            <h2 style="max-width: 18ch; margin: 0 auto; color: #fff;">Zero-JS Center-Expand Reveal</h2>
+            <svg class="draw-svg-accent" viewBox="0 0 220 34" fill="none" data-motion-draw aria-hidden="true">
+              <path d="M6 26 C 56 6, 128 30, 214 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Desktop Horizontal Showcase Track driven by vertical scroll -->
+        <div class="horizontal-section" data-motion-horizontal>
+          <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="eyebrow" style="margin-bottom: 0;">Desktop Pinned Horizontal Track (Vertical on Mobile)</span>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);">Scroll vertically ↓</span>
+          </div>
+          <div class="horizontal-track" data-motion-horizontal-track>
+            <article class="h-card">
+              <div class="h-card__media"><img src="./assets/images/slide-03-hardware.jpg" alt="Brushed aluminum hardware dial" loading="lazy" /></div>
+              <div class="h-card__body">
+                <span class="pill-tag pill-tag--accent">01 · Foundation</span>
+                <h3>Lenis + Ticker</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">Smooth momentum scroll + <code>data-lenis-prevent</code> inner modal protection.</p>
+              </div>
+            </article>
+            <article class="h-card">
+              <div class="h-card__media"><img src="./assets/images/cinema-pavilion.jpg" alt="Coastal twilight architecture" loading="lazy" /></div>
+              <div class="h-card__body">
+                <span class="pill-tag pill-tag--accent">02 · Transitions</span>
+                <h3>View Transitions API</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">Zero-bundle MPA &amp; SPA blur-morph page transitions with shared element names.</p>
+              </div>
+            </article>
+            <article class="h-card">
+              <div class="h-card__media"><img src="./assets/images/slide-05-prisms.jpg" alt="Dichroic glass prisms" loading="lazy" /></div>
+              <div class="h-card__body">
+                <span class="pill-tag pill-tag--accent">03 · Typography</span>
+                <h3>GSAP SplitText 3.13+</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">Rewritten, 50% smaller, descender-safe masks, and built-in aria accessibility.</p>
+              </div>
+            </article>
+            <article class="h-card">
+              <div class="h-card__media"><img src="./assets/images/slide-06-gallery.jpg" alt="Minimalist curved gallery staircase" loading="lazy" /></div>
+              <div class="h-card__body">
+                <span class="pill-tag pill-tag--accent">04 · Micro-UI</span>
+                <h3>GSAP Flip Layouts</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">Effortless shared-element tab pills and animated grid filtering at 120fps.</p>
+              </div>
+            </article>
+            <article class="h-card">
+              <div class="h-card__media"><img src="./assets/images/slide-02-chrome.jpg" alt="Sculptural liquid chrome torus" loading="lazy" /></div>
+              <div class="h-card__body">
+                <span class="pill-tag pill-tag--accent">05 · Spice</span>
+                <h3>OGL / Three.js Shaders</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">DPR-capped, IntersectionObserver-paused WebGL planes synced to scroll velocity.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 5 (LIGHT): CURSOR ZONES, MAGNETIC, FLIP & FLICK STACK
+         ================================================================ -->
+    <section id="micro-lab" class="band band--light" data-theme-section="light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">05 · Cursor &amp; Tactile Micro-Interactions</span>
+            <h2>Zones, magnetic pull, <code>Flip</code> &amp; flick decks</h2>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="micro">Inspect Recipe &lt;/&gt;</button>
+        </div>
+
+        <!-- Context-Aware Cursor Zones -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <h3>Context-Aware <code>[data-cursor-zone]</code></h3>
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted);">Hover tiles on desktop (auto-disabled on touch)</span>
+          </div>
+          <div class="cursor-zones-grid">
+            <div class="cursor-zone-tile" data-cursor-zone="PLAY REEL">
+              <img src="./assets/images/studio-reel.jpg" alt="Studio design objects still life" loading="lazy" />
+              <div class="cursor-zone-tile__scrim" aria-hidden="true"></div>
+              <div class="cursor-zone-tile__content">
+                <strong>Video Reel Tile</strong>
+                <div style="font-size: 0.78rem; opacity: 0.8; margin-top: 4px;"><code>data-cursor-zone="PLAY REEL"</code></div>
+              </div>
+            </div>
+            <div class="cursor-zone-tile" data-cursor-zone="INSPECT">
+              <img src="./assets/images/slide-06-gallery.jpg" alt="Minimalist art gallery interior" loading="lazy" />
+              <div class="cursor-zone-tile__scrim" aria-hidden="true"></div>
+              <div class="cursor-zone-tile__content">
+                <strong>Case Study Tile</strong>
+                <div style="font-size: 0.78rem; opacity: 0.8; margin-top: 4px;"><code>data-cursor-zone="INSPECT"</code></div>
+              </div>
+            </div>
+            <div class="cursor-zone-tile" data-cursor-zone="DRAG ME">
+              <img src="./assets/images/slide-05-prisms.jpg" alt="Refractive dichroic glass prisms" loading="lazy" />
+              <div class="cursor-zone-tile__scrim" aria-hidden="true"></div>
+              <div class="cursor-zone-tile__content">
+                <strong>Interactive Canvas</strong>
+                <div style="font-size: 0.78rem; opacity: 0.8; margin-top: 4px;"><code>data-cursor-zone="DRAG ME"</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <!-- Magnetic Buttons Lab -->
+          <article class="panel">
+            <h3>Magnetic Pull + Dual-Layer Roll</h3>
+            <p style="color: var(--muted); font-size: 0.88rem; margin: 6px 0 18px;">
+              Move your pointer across the buttons to feel inner/outer parallax magnetic pull and elastic snapback.
+            </p>
+            <div class="controls-row" style="gap: 14px; margin-bottom: 20px;">
+              <button type="button" class="btn btn--primary" data-magnetic="0.32">
+                <span class="roll-mask" data-magnetic-inner>
+                  <span>Start Project</span>
+                  <span aria-hidden="true">Start Project</span>
+                </span>
+              </button>
+              <button type="button" class="btn" data-magnetic="0.32">
+                <span class="roll-mask" data-magnetic-inner>
+                  <span>Explore Vault</span>
+                  <span aria-hidden="true">Explore Vault</span>
+                </span>
+              </button>
+            </div>
+            <div class="control-field">
+              <label for="magnetic-strength"><span>Magnetic Strength</span><span id="magnetic-strength-val">0.32</span></label>
+              <input id="magnetic-strength" type="range" min="0.1" max="0.65" step="0.02" value="0.32" />
+            </div>
+          </article>
+
+          <!-- Draggable Flick-Card Stack -->
+          <article class="panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3>Draggable Flick-Card Stack</h3>
+              <button type="button" class="btn btn--sm" id="reset-flick-btn">Reset Deck</button>
+            </div>
+            <div class="flick-stage" id="flick-stage" data-cursor-zone="FLICK">
+              <div class="flick-card" style="background-image: url('./assets/images/slide-04-botanical.jpg');">
+                <span class="pill-tag" style="background: rgba(12,12,16,0.58); color: #fff; border: none; backdrop-filter: blur(8px);">CARD 04</span>
+                <div><strong>Zero-Cost MIT Stack</strong><div style="font-size: 0.82rem; opacity: 0.88;">Drag &amp; fling left or right →</div></div>
+              </div>
+              <div class="flick-card" style="background-image: url('./assets/images/slide-05-prisms.jpg');">
+                <span class="pill-tag" style="background: rgba(12,12,16,0.58); color: #fff; border: none; backdrop-filter: blur(8px);">CARD 03</span>
+                <div><strong>InertiaPlugin Velocity</strong><div style="font-size: 0.82rem; opacity: 0.88;">Cycles cleanly to back of deck</div></div>
+              </div>
+              <div class="flick-card" style="background-image: url('./assets/images/slide-03-hardware.jpg');">
+                <span class="pill-tag" style="background: rgba(12,12,16,0.58); color: #fff; border: none; backdrop-filter: blur(8px);">CARD 02</span>
+                <div><strong>Osmo Flick Physics</strong><div style="font-size: 0.82rem; opacity: 0.88;">Rotates proportionally to X drag</div></div>
+              </div>
+              <div class="flick-card" style="background-image: url('./assets/images/slide-01-architecture.jpg');">
+                <span class="pill-tag" style="background: rgba(12,12,16,0.58); color: #fff; border: none; backdrop-filter: blur(8px);">CARD 01</span>
+                <div><strong>Grab &amp; Flick Me</strong><div style="font-size: 0.82rem; opacity: 0.88;">Powered by GSAP Draggable</div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- GSAP Flip Shared-Element Tabs & Live Mini-Demo Vault -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px;">
+            <h3>GSAP <code>Flip</code> Shared-Element Interactive Vault</h3>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);">Filter tabs for Flip layout · Hover cards for live mini-demos</span>
+          </div>
+          <div class="flip-tabs" role="tablist" aria-label="Filter recipes">
+            <button type="button" class="flip-tab is-active" data-flip-filter="all" role="tab" aria-selected="true">
+              All (6)<span class="flip-tab-pill" id="flip-tab-pill"></span>
+            </button>
+            <button type="button" class="flip-tab" data-flip-filter="scroll" role="tab" aria-selected="false">Scroll</button>
+            <button type="button" class="flip-tab" data-flip-filter="type" role="tab" aria-selected="false">Typography</button>
+            <button type="button" class="flip-tab" data-flip-filter="ui" role="tab" aria-selected="false">Micro-UI</button>
+          </div>
+          <div class="flip-grid" id="flip-grid">
+            <article class="flip-item" data-cat="scroll">
+              <div class="flip-item__top">
+                <span class="pill-tag pill-tag--accent">Scroll</span>
+              </div>
+              <div class="flip-item__stage" aria-hidden="true">
+                <div class="mini-polarity">
+                  <div class="mini-polarity__nav"><span>NAVBAR</span><span>LIGHT ↔ DARK</span></div>
+                  <strong style="font-size: 0.85rem;">[data-theme-section]</strong>
+                </div>
+              </div>
+              <div>
+                <strong>Theme Polarity Switch</strong>
+                <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Hover to see light ↔ dark navbar &amp; surface polarity swap.</div>
+              </div>
+              <div class="flip-item__footer">
+                <a href="#ease-lab" class="slide-card__link" style="color: var(--accent);">Jump to Lab →</a>
+                <button type="button" class="btn btn--sm" data-open-recipe="scroll">Code &lt;/&gt;</button>
+              </div>
+            </article>
+
+            <article class="flip-item" data-cat="type">
+              <div class="flip-item__top">
+                <span class="pill-tag pill-tag--accent">Typography</span>
+              </div>
+              <div class="flip-item__stage" aria-hidden="true">
+                <div class="mini-split-lines">
+                  <span class="mini-split-mask"><span class="mini-split-word">Descender-safe</span></span>
+                  <span class="mini-split-mask"><span class="mini-split-word" style="color: var(--accent-lime);">masked typography</span></span>
+                </div>
+              </div>
+              <div>
+                <strong>SplitText Line Masks</strong>
+                <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Hover to trigger an overflow line-mask pop reveal.</div>
+              </div>
+              <div class="flip-item__footer">
+                <a href="#typography" class="slide-card__link" style="color: var(--accent);">Jump to Lab →</a>
+                <button type="button" class="btn btn--sm" data-open-recipe="typography">Code &lt;/&gt;</button>
+              </div>
+            </article>
+
+            <article class="flip-item" data-cat="ui">
+              <div class="flip-item__top">
+                <span class="pill-tag pill-tag--accent">Micro-UI</span>
+              </div>
+              <div class="flip-item__stage" data-mini-cursor-stage>
+                <div class="mini-cursor-stage">
+                  <span>Move pointer inside box</span>
+                  <span class="mini-cursor-dot" data-mini-cursor-dot style="left: 50%; top: 50%;">TRACK</span>
+                </div>
+              </div>
+              <div>
+                <strong>Context Cursor Zones</strong>
+                <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Live mini quickTo follower right inside this preview box.</div>
+              </div>
+              <div class="flip-item__footer">
+                <a href="#micro-lab" class="slide-card__link" style="color: var(--accent);">Jump to Lab →</a>
+                <button type="button" class="btn btn--sm" data-open-recipe="micro">Code &lt;/&gt;</button>
+              </div>
+            </article>
+
+            <article class="flip-item" data-cat="scroll">
+              <div class="flip-item__top">
+                <span class="pill-tag pill-tag--accent">Scroll</span>
+              </div>
+              <div class="flip-item__stage" aria-hidden="true">
+                <div class="mini-stack">
+                  <div class="mini-stack__layer mini-stack__layer--1"></div>
+                  <div class="mini-stack__layer mini-stack__layer--2"></div>
+                  <div class="mini-stack__layer mini-stack__layer--3"></div>
+                </div>
+              </div>
+              <div>
+                <strong>Stacked Depth Cards</strong>
+                <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Hover to see opaque depth scale + scrim dimming.</div>
+              </div>
+              <div class="flip-item__footer">
+                <a href="#scroll-lab" class="slide-card__link" style="color: var(--accent);">Jump to Lab →</a>
+                <button type="button" class="btn btn--sm" data-open-recipe="scroll">Code &lt;/&gt;</button>
+              </div>
+            </article>
+
+            <article class="flip-item" data-cat="type">
+              <div class="flip-item__top">
+                <span class="pill-tag pill-tag--accent">Typography</span>
+              </div>
+              <div class="flip-item__stage" aria-hidden="true">
+                <div class="mini-odo">
+                  <span class="mini-odo__col"><span class="mini-odo__strip mini-odo__strip--a"><span>0</span><span>1</span></span></span>
+                  <span class="mini-odo__col"><span class="mini-odo__strip mini-odo__strip--b"><span>4</span><span>8</span><span>2</span></span></span>
+                  <span class="mini-odo__col"><span class="mini-odo__strip mini-odo__strip--c"><span>2</span><span>6</span><span>8</span><span>9</span><span>0</span></span></span>
+                  <span style="font-family: var(--font-mono); font-size: 0.72rem; margin-left: 6px; color: var(--accent-lime);">FPS</span>
+                </div>
+              </div>
+              <div>
+                <strong>Vertical 0–9 Odometer</strong>
+                <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Hover to roll tabular-num digits from 042 → 120 FPS.</div>
+              </div>
+              <div class="flip-item__footer">
+                <a href="#typography" class="slide-card__link" style="color: var(--accent);">Jump to Lab →</a>
+                <button type="button" class="btn btn--sm" data-open-recipe="typography">Code &lt;/&gt;</button>
+              </div>
+            </article>
+
+            <article class="flip-item" data-cat="ui">
+              <div class="flip-item__top">
+                <span class="pill-tag pill-tag--accent">Micro-UI</span>
+              </div>
+              <div class="flip-item__stage" aria-hidden="true">
+                <div class="mini-slider-strip">
+                  <img src="./assets/images/slide-01-architecture.jpg" alt="" loading="lazy" />
+                  <img src="./assets/images/slide-02-chrome.jpg" alt="" loading="lazy" />
+                  <img src="./assets/images/slide-03-hardware.jpg" alt="" loading="lazy" />
+                </div>
+              </div>
+              <div>
+                <strong>Smooothy Parallax Track</strong>
+                <div style="font-size: 0.84rem; color: var(--muted); margin-top: 3px;">Hover to preview smooth inertial photographic glide.</div>
+              </div>
+              <div class="flip-item__footer">
+                <a href="#smooothy-lab" class="slide-card__link" style="color: var(--accent);">Jump to Lab →</a>
+                <button type="button" class="btn btn--sm" data-open-recipe="smooothy">Code &lt;/&gt;</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Smooth Accessible CSS Grid Accordion -->
+        <div class="panel">
+          <h3 style="margin-bottom: 14px;">Zero-JS Smooth CSS Grid-Row Accordion</h3>
+          <div class="accordion-list" data-accordion-group>
+            <div class="accordion-item" data-accordion-status="open">
+              <button type="button" class="accordion-trigger" aria-expanded="true">
+                <span>Why animate grid-template-rows instead of height?</span>
+                <span class="accordion-plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body__inner">
+                  <p>Animating <code>grid-template-rows: 0fr → 1fr</code> transitions smoothly to intrinsic content height without measuring <code>scrollHeight</code> in JavaScript or clipping tall dynamic text.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-status="closed">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Are GSAP SplitText, Flip, and InertiaPlugin really free now?</span>
+                <span class="accordion-plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body__inner">
+                  <p>Yes — following Webflow's acquisition, GSAP 3.13+ and all former paid Club plugins are 100% free for personal and commercial websites via public npm/CDNs (only excluding competing visual animation-builder tools).</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-status="closed">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>How does the Recipe Drawer prevent Lenis from hijacking scroll?</span>
+                <span class="accordion-plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body__inner">
+                  <p>The native <code>&lt;dialog&gt;</code> body carries <code>data-lenis-prevent</code>, instructing Lenis to hand wheel/touch scrolling cleanly to the drawer while keeping the background page stationary.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 6 (DARK CURVED SEAM): ATMOSPHERIC SHADER & CANVAS STUDIO
+         ================================================================ -->
+    <section id="shader-lab" class="band band--dark band--curved-dark" data-theme-section="dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">06 · Atmospheric Shader &amp; Canvas Studio</span>
+            <h2>Zero-dep WebGL &amp; Canvas backgrounds</h2>
+            <p class="lead">
+              Inspired by Scrolltide's shader catalog — DPR-capped, auto-paused offscreen via
+              <code>IntersectionObserver</code>, and 100% free with zero external libraries. Move your pointer across the stage.
+            </p>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="shaders">Inspect Shader &amp; Prompt &lt;/&gt;</button>
+        </div>
+
+        <div class="shader-shell" id="shader-shell">
+          <div class="shader-stage" id="shader-stage">
+            <div class="shader-stage__scrim" aria-hidden="true"></div>
+            <div class="shader-stage__overlay">
+              <div class="shader-stage__top">
+                <span class="shader-engine-pill" id="shader-status-pill">CANVAS 2D · ACTIVE</span>
+                <span class="pill-tag" style="background: rgba(10,10,14,0.68); color: #f5f4f0; border-color: rgba(255,255,255,0.14);">Theme-Matched Type &amp; Accent · Move Pointer</span>
+              </div>
+              <div class="shader-stage__bottom">
+                <div class="shader-stage__hero">
+                  <h3 id="shader-stage-title">Ship websites that move like the <span class="shader-accent-word">tide.</span></h3>
+                  <p id="shader-stage-sub">Dual-Tone Particle Nebula — warm coral-amber bloom left, electric cyan right, depth-sorted dust reacting softly to pointer parallax.</p>
+                </div>
+                <span class="shader-mini-cta" id="shader-mini-cta">Live Theme Preview →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="shader-controls">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="controls-row" style="margin-top: 0;" id="shader-presets">
+                <button type="button" class="toggle-chip is-active" data-shader-preset="nebula">Dual-Tone Nebula</button>
+                <button type="button" class="toggle-chip" data-shader-preset="aurora">Fluid GLSL Aurora</button>
+                <button type="button" class="toggle-chip" data-shader-preset="halftone">Halftone Matrix</button>
+                <button type="button" class="toggle-chip" data-shader-preset="horizon">Specular Horizon</button>
+              </div>
+              <div class="palette-swatch-row" id="shader-palettes">
+                <button type="button" class="toggle-chip" data-shader-palette="tide">
+                  <span class="swatch-dot" style="background: linear-gradient(135deg, #00d2ff, #ff6a3d);"></span>
+                  Tide Cyan + Coral
+                </button>
+                <button type="button" class="toggle-chip is-active" data-shader-palette="emerald">
+                  <span class="swatch-dot" style="background: linear-gradient(135deg, #c8ff3d, #00d9b8);"></span>
+                  Lime + Teal
+                </button>
+                <button type="button" class="toggle-chip" data-shader-palette="violet">
+                  <span class="swatch-dot" style="background: linear-gradient(135deg, #ff3d9a, #ffd43b);"></span>
+                  Magenta + Gold
+                </button>
+                <button type="button" class="toggle-chip" data-shader-palette="mono">
+                  <span class="swatch-dot" style="background: linear-gradient(135deg, #f0ede6, #8fa3bd);"></span>
+                  Silver + Bone
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="controls-row" style="margin-top: 0; gap: 18px;">
+                <div class="control-field">
+                  <label for="shader-speed"><span>Speed</span><span id="shader-speed-val">1.0×</span></label>
+                  <input id="shader-speed" type="range" min="0.2" max="2.4" step="0.1" value="1.0" />
+                </div>
+                <div class="control-field">
+                  <label for="shader-intensity"><span>Intensity</span><span id="shader-intensity-val">0.90</span></label>
+                  <input id="shader-intensity" type="range" min="0.3" max="1.4" step="0.05" value="0.9" />
+                </div>
+              </div>
+              <div class="controls-row" style="margin-top: 0;">
+                <button type="button" class="toggle-chip is-active" id="shader-pointer-btn" aria-pressed="true">Pointer Reactive: ON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 07 (DARK): LIVING WEBSITE CONCEPTS ("WHAT'S POSSIBLE")
+         ================================================================ -->
+    <section id="concepts-lab" class="band band--dark" data-theme-section="dark" style="margin-top: 28px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div>
+            <span class="eyebrow" style="color: var(--accent-alt);">07 · Living Website Concepts · Real Imagery + Motion</span>
+            <h2>What's possible, at a glance</h2>
+            <p class="lead">
+              Hover each real-world editorial, architectural, and product concept to feel its signature motion,
+              then click any badge to grab its pre-resolved <strong>Antigravity Prompt</strong> for $0.
+            </p>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="blueprint" data-open-tab="prompt">Copy 16-Point Blueprint →</button>
+        </div>
+
+        <div class="concepts-filters" role="group" aria-label="Filter website concepts">
+          <button type="button" class="toggle-chip is-active" data-concept-filter="all">All Concepts</button>
+          <button type="button" class="toggle-chip" data-concept-filter="hero">Editorial Hero</button>
+          <button type="button" class="toggle-chip" data-concept-filter="spatial">3D &amp; Spatial</button>
+          <button type="button" class="toggle-chip" data-concept-filter="product">Product &amp; Lookbook</button>
+        </div>
+
+        <div class="concepts-grid" id="concepts-grid">
+          <!-- Concept 1: MAISON KŌRO (Fashion Editorial Split-Type Hero) -->
+          <article class="concept-card" data-concept-cat="hero">
+            <div class="concept-preview concept-koro">
+              <div class="concept-koro__meta"><span>AW26 · COLLECTION</span><span>PARIS / TOKYO</span></div>
+              <img src="./assets/images/concept-fashion.jpg" alt="High-fashion luxury editorial portrait on warm alabaster" loading="lazy" />
+              <div class="concept-koro__split" aria-hidden="true"><span>KŌ</span><span>RO</span></div>
+              <span class="concept-hover-pill">Split-Type Parting · Hover</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">MAISON KŌRO</div>
+                <div class="concept-meta__cat">Editorial Hero · SplitText &amp; Scale</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-fashion" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 2: ATELIER SOLSTICE (3D Perspective Architectural Gallery) -->
+          <article class="concept-card" data-concept-cat="spatial" data-tilt-card>
+            <div class="concept-preview concept-rotunda">
+              <img src="./assets/images/cinema-pavilion.jpg" alt="Twilight cantilevered coastal glass pavilion over dark water" loading="lazy" />
+              <div class="concept-rotunda__overlay">
+                <span style="font-family: var(--font-mono); font-size: 0.6rem; color: #7ee8ff; letter-spacing: 0.1em;">01 · COASTAL PAVILION</span>
+                <div class="concept-rotunda__title">Atelier Solstice</div>
+              </div>
+              <span class="concept-hover-pill">3D Pointer Tilt · Specular Rim</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">ATELIER SOLSTICE</div>
+                <div class="concept-meta__cat">3D Architecture · Perspective &amp; Clip</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-rotunda" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 3: MONO·01 (Industrial Hardware Product Showcase) -->
+          <article class="concept-card" data-concept-cat="product">
+            <div class="concept-preview concept-hardware">
+              <img src="./assets/images/slide-03-hardware.jpg" alt="Brushed anodized aluminum industrial audio synthesizer dial" loading="lazy" />
+              <div class="concept-specs" aria-hidden="true">
+                <span class="concept-spec-chip">CNC 6061 ALUMINUM</span>
+                <span class="concept-spec-chip">48KHZ · 32-BIT DAC</span>
+                <span class="concept-spec-chip">SPRING TACTILE UI</span>
+              </div>
+              <span class="concept-hover-pill">Staggered Spec Callouts</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">MONO·01</div>
+                <div class="concept-meta__cat">Hardware Product · Callouts &amp; Odometer</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-hardware" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 4: VERRE & LUMIÈRE (Editorial Lookbook Spread) -->
+          <article class="concept-card" data-concept-cat="product">
+            <div class="concept-preview concept-lookbook">
+              <img src="./assets/images/slide-04-botanical.jpg" alt="Hand-blown ribbed glass vessel casting shadows on warm plaster" loading="lazy" />
+              <div class="concept-lookbook__spread" aria-hidden="true">
+                <div class="concept-lookbook__page">
+                  <span style="font-family: var(--font-mono); font-size: 0.56rem; opacity: 0.65;">ISSUE 04 · LIGHT</span>
+                  <div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 1.25rem; line-height: 1.05;">“Form revealed by quiet light.”</div>
+                  <span style="font-family: var(--font-mono); font-size: 0.54rem; opacity: 0.6;">SPREAD 12 / 24</span>
+                </div>
+                <div></div>
+              </div>
+              <span class="concept-hover-pill">Editorial Spread Unfold</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">VERRE &amp; LUMIÈRE</div>
+                <div class="concept-meta__cat">Lookbook · Serif Spread &amp; Smooothy</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-lookbook" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 5: PRISMA LABS (Refractive Optics & Shaders) -->
+          <article class="concept-card" data-concept-cat="spatial" data-tilt-card>
+            <div class="concept-preview concept-optics">
+              <img src="./assets/images/slide-05-prisms.jpg" alt="Sculptural amber and cobalt dichroic glass prisms on basalt" loading="lazy" />
+              <div class="concept-optics__sheen" aria-hidden="true"></div>
+              <span class="concept-hover-pill">Specular Sheen · GLSL Ready</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">PRISMA LABS</div>
+                <div class="concept-meta__cat">Creative Tech · WebGL &amp; Scramble</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-optics" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Card 6: Inline Universal Agent Kit Card -->
+          <article class="concept-studio-card" data-concept-cat="all">
+            <div>
+              <span class="eyebrow" style="color: #7ee8ff; margin-bottom: 10px;">Universal AI Skill Kit · $0</span>
+              <h3>Use Motion Craft in Antigravity, Claude Code, Codex &amp; Grok Build.</h3>
+              <p style="margin: 10px 0 0; font-size: 0.88rem; color: rgba(245, 244, 240, 0.72);">
+                Zero paywalls. Download the complete 9-skill bundle (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>plugin.json</code>, <code>.claude-plugin/</code>) or copy the 16-Point Blueprint prompt.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="#install-kit" class="btn btn--sm" style="background: #f5f4f0; color: #0e0e12; border-color: #f5f4f0;">
+                Download &amp; Install Kit ↓
+              </a>
+              <button type="button" class="btn btn--sm" data-open-recipe="blueprint" data-open-tab="prompt">
+                Copy Blueprint Prompt
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Velocity-Accelerated Marquee -->
+    <div class="band band--light marquee-band" data-theme-section="light" style="padding: 34px 0; border-bottom: none;">
+      <div class="marquee-track" id="velocity-marquee">
+        <div class="marquee-chunk">
+          <span>GSAP 3.13+</span><span class="marquee-sep">✦</span>
+          <span>LENIS SMOOTH</span><span class="marquee-sep">✦</span>
+          <span>SMOOOTHY MIT</span><span class="marquee-sep">✦</span>
+          <span>RAW WEBGL SHADERS</span><span class="marquee-sep">✦</span>
+          <span>16-POINT BLUEPRINT</span><span class="marquee-sep">✦</span>
+        </div>
+        <div class="marquee-chunk" aria-hidden="true">
+          <span>GSAP 3.13+</span><span class="marquee-sep">✦</span>
+          <span>LENIS SMOOTH</span><span class="marquee-sep">✦</span>
+          <span>SMOOOTHY MIT</span><span class="marquee-sep">✦</span>
+          <span>RAW WEBGL SHADERS</span><span class="marquee-sep">✦</span>
+          <span>16-POINT BLUEPRINT</span><span class="marquee-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Universal Download & 4-Agent Installer Horizon Footer -->
+    <footer id="install-kit" class="horizon-footer" data-theme-section="dark">
+      <div class="container">
+        <div class="install-grid">
+          <div>
+            <span class="eyebrow" style="color: var(--accent-alt);">Decided Before You Code · Universal Kit v1.1 · $0</span>
+            <h2 style="max-width: 18ch;">Any AI coding agent builds it. Motion Craft gives it the blueprint.</h2>
+            <p class="lead" style="color: rgba(245, 244, 240, 0.74);">
+              Download one lightweight ZIP containing all <strong>9 modular <code>SKILL.md</code> skills</strong>, ready-to-drop code examples,
+              <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>plugin.json</code>, <code>.claude-plugin/</code>, and the <code>motion-director</code> agent.
+            </p>
+            <div class="controls-row" style="margin-top: 24px;">
+              <a href="./assets/downloads/motion-craft-kit.zip" download="motion-craft-kit.zip" class="btn" style="background: #f5f4f0; color: #0e0e12; border-color: #f5f4f0;">
+                ↓ Download Motion Craft Kit (.zip)
+              </a>
+              <button type="button" class="btn btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;" data-open-recipe="blueprint" data-open-tab="prompt">
+                Copy 16-Point AI Prompt
+              </button>
+            </div>
+            <div class="controls-row" style="margin-top: 12px;">
+              <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.18); color: #f5f4f0;">
+                ★ Star on GitHub
+              </a>
+              <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost kofi-btn">
+                ☕ Support on Ko-fi
+              </a>
+            </div>
+            <div class="blueprint-pills" aria-label="16-point blueprint pillars">
+              <span class="blueprint-pill">MIT Open Source</span>
+              <span class="blueprint-pill">9 Modular Skills</span>
+              <span class="blueprint-pill">AGENTS.md + CLAUDE.md</span>
+              <span class="blueprint-pill">Antigravity + Claude Plugin</span>
+              <span class="blueprint-pill">Codex &amp; Grok Build Ready</span>
+            </div>
+          </div>
+
+          <!-- 4-Agent Universal Setup Switcher -->
+          <div class="install-card">
+            <div class="install-card__head">
+              <div class="ease-mode-tabs" role="tablist" aria-label="Select AI coding tool">
+                <button type="button" class="ease-mode-btn is-active" data-install-agent="antigravity" role="tab" aria-selected="true">Antigravity</button>
+                <button type="button" class="ease-mode-btn" data-install-agent="claude" role="tab" aria-selected="false">Claude Code</button>
+                <button type="button" class="ease-mode-btn" data-install-agent="codex" role="tab" aria-selected="false">Codex CLI</button>
+                <button type="button" class="ease-mode-btn" data-install-agent="grokbuild" role="tab" aria-selected="false">Grok Build</button>
+              </div>
+              <button type="button" class="btn btn--sm btn--primary" id="copy-install-cmd-btn">Copy Steps</button>
+            </div>
+            <p class="install-card__summary" id="install-agent-summary">
+              Native plugin bundle — extract into your global Antigravity plugins folder to enable all 9 skills, guardrails, and the motion-director agent automatically.
+            </p>
+            <pre class="code-preview" id="install-agent-code"></pre>
+            <div class="install-card__foot" id="install-agent-files">
+              Included: plugin.json · rules/AGENTS.md · agents/motion-director.md · skills/* (9)
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-colophon">
+          <span>Motion Craft · Open Source under MIT License · Built on free engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL)</span>
+          <div class="footer-colophon__links">
+            <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            <span aria-hidden="true">·</span>
+            <a href="./assets/downloads/motion-craft-kit.zip" download="motion-craft-kit.zip">Download .zip</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Native <dialog> 2-Tab Recipe & Universal AI Prompt Drawer (with data-lenis-prevent) -->
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-dialog-title">
+    <div class="recipe-dialog__shell">
+      <div class="recipe-dialog__head">
+        <div>
+          <span class="pill-tag pill-tag--accent" id="recipe-dialog-badge">GSAP 3.13+</span>
+          <h3 id="recipe-dialog-title" style="margin-top: 8px;">Recipe Inspector</h3>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" id="close-recipe-btn" aria-label="Close recipe drawer">✕</button>
+      </div>
+      <div class="recipe-dialog__body" data-lenis-prevent>
+        <div class="ease-mode-tabs" role="tablist" aria-label="Recipe view" style="align-self: flex-start;">
+          <button type="button" class="ease-mode-btn is-active" data-drawer-tab="code" role="tab" aria-selected="true">Code Snippet</button>
+          <button type="button" class="ease-mode-btn" data-drawer-tab="prompt" role="tab" aria-selected="false">Universal AI Prompt</button>
+        </div>
+        <p id="recipe-dialog-notes" style="margin: 0; color: var(--muted-dark); font-size: 0.9rem;"></p>
+        <pre class="code-preview" id="recipe-dialog-code"></pre>
+        <div class="controls-row" style="margin-top: 4px;">
+          <button type="button" class="btn btn--primary" id="copy-recipe-code-btn">Copy Code Snippet</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

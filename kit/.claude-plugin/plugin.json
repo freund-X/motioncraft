@@ -1,0 +1,9 @@
+﻿{
+  "name": "motion-craft",
+  "version": "1.1.0",
+  "description": "Zero-cost studio-grade design blueprints, GSAP 3.13+ scroll choreography, Smooothy sliders, kinetic typography, and WebGL/Canvas shaders.",
+  "homepage": "https://freund-x.github.io/motioncraft/",
+  "repository": "https://github.com/freund-X/motioncraft",
+  "skills": "./skills",
+  "agents": "./agents"
+}

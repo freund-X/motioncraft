@@ -1,0 +1,48 @@
+/* Zero-JS GPU-composited CSS Scroll-Driven Animations with progressive enhancement */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* 1. Top reading progress bar */
+    .scroll-progress-bar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 2px;
+      transform-origin: 0% 50%;
+      scale: 0 1;
+      animation: grow-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes grow-progress {
+      from { scale: 0 1; }
+      to { scale: 1 1; }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* 2. Center-expand media clip-path reveal */
+    [data-motion-css="center-expand"] {
+      clip-path: inset(10% 10% round 24px);
+      animation: center-expand linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+
+    @keyframes center-expand {
+      from { clip-path: inset(10% 10% round 24px); }
+      to { clip-path: inset(0% 0% round 0px); }
+    }
+
+    /* 3. Subtle media parallax zoom inside overflow-hidden frame */
+    [data-motion-css="media-parallax"] img {
+      animation: media-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes media-parallax {
+      from { transform: translateY(-8%) scale(1.12); }
+      to { transform: translateY(8%) scale(1.12); }
+    }
+  }
+}
