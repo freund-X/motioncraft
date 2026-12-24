@@ -3,6 +3,12 @@
    Zero-cost stack: GSAP 3.13+ · Lenis · Smooothy · Native CSS Scroll-Driven
    ========================================================================== */
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 :root {
   --bg-light: #f4f2ed;
   --surface-light: #ffffff;
@@ -171,6 +177,7 @@ body {
 
 /* Smart Floating Pill Navbar (Osmo-inspired telemetry morph) */
 .site-nav {
+  view-transition-name: site-nav;
   position: fixed;
   top: 18px;
   left: 50%;
@@ -259,6 +266,17 @@ html[data-scrolling-started="true"] .nav-brand__word {
   opacity: 1;
   background: rgba(128, 128, 140, 0.14);
   outline: none;
+}
+
+.nav-links a.is-current {
+  opacity: 1;
+  background: rgba(128, 128, 140, 0.18);
+  font-weight: 600;
+}
+
+.mobile-drawer__link.is-current {
+  background: rgba(128, 128, 140, 0.14);
+  border: 1px solid rgba(128, 128, 140, 0.22);
 }
 
 .nav-telemetry {
@@ -569,13 +587,325 @@ html[data-nav-theme="dark"] .mobile-drawer__ext a {
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 960px) {
   .nav-telemetry { display: none; }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 760px) {
   .nav-links { display: none; }
   .nav-burger { display: inline-flex; }
+}
+
+/* ==========================================================================
+   MULTI-PAGE ARCHITECTURE: 3-Card Hub, Subpage Heroes, Cluster Bar & Footer
+   ========================================================================== */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-dark);
+  border: 1px solid rgba(245, 244, 240, 0.12);
+  color: var(--ink-dark);
+  text-decoration: none;
+  box-shadow: 0 18px 46px -22px rgba(0, 0, 0, 0.6);
+  transition: transform 320ms var(--ease-editorial), border-color 260ms ease;
+}
+
+.hub-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hub-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 244, 240, 0.28);
+}
+
+.hub-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #131317;
+}
+
+.hub-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 540ms var(--ease-editorial);
+}
+
+.hub-card:hover .hub-card__media img {
+  transform: scale(1.05);
+}
+
+.hub-card__num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 12, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f5f4f0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+}
+
+.hub-card__body {
+  flex: 1;
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-card__body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: var(--display-weight);
+  line-height: 1.08;
+  margin: 0;
+}
+
+.hub-card__body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(245, 244, 240, 0.72);
+}
+
+.hub-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hub-card__tags a,
+.hub-card__tags span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(245, 244, 240, 0.84);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.hub-card__tags a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.hub-card__cta {
+  margin-top: auto;
+  padding-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f5f4f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hub-card__cta:hover {
+  color: var(--accent-glow);
+}
+
+/* Compact Editorial Subpage Hero */
+.page-hero {
+  padding: clamp(110px, 12vw, 148px) clamp(20px, 5vw, 64px) clamp(34px, 4.5vw, 54px);
+}
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
+  margin: 8px 0 12px;
+}
+
+.page-hero__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.page-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Sticky 4-Cluster Jump Bar (components.html) */
+.cluster-bar {
+  position: sticky;
+  top: 76px;
+  z-index: 620;
+  padding: 8px 16px;
+  pointer-events: none;
+}
+
+.cluster-bar__inner {
+  pointer-events: auto;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(18, 18, 20, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+html[data-nav-theme="dark"] .cluster-bar__inner {
+  background: rgba(22, 22, 28, 0.88);
+  border-color: rgba(245, 244, 240, 0.16);
+}
+
+.cluster-bar__link {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink-light);
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+html[data-nav-theme="dark"] .cluster-bar__link {
+  color: rgba(245, 244, 240, 0.78);
+}
+
+.cluster-bar__link:hover {
+  background: rgba(128, 128, 140, 0.16);
+}
+
+.cluster-bar__link.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.cluster-wrap {
+  scroll-margin-top: 138px;
+}
+
+.cluster-banner {
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 5vw, 64px) 0;
+  border-top: 1px solid rgba(18, 18, 20, 0.08);
+}
+
+.cluster-banner--dark {
+  background: var(--bg-dark);
+  color: var(--ink-dark);
+  border-top-color: rgba(245, 244, 240, 0.08);
+}
+
+.cluster-banner__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(18, 18, 20, 0.1);
+}
+
+.cluster-banner--dark .cluster-banner__inner {
+  border-bottom-color: rgba(245, 244, 240, 0.1);
+}
+
+.cluster-banner__title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cluster-banner__sub {
+  font-size: 0.84rem;
+  color: var(--muted-light);
+}
+
+.cluster-banner--dark .cluster-banner__sub {
+  color: var(--muted-dark);
+}
+
+/* Compact Subpage Cross-Link Footer */
+.sub-footer {
+  background: #0d0d11;
+  color: #f5f4f0;
+  padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 64px) 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sub-footer__grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sub-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cluster-bar__inner {
+    border-radius: 18px;
+  }
+  .cluster-bar__link {
+    font-size: 0.62rem;
+    padding: 5px 10px;
+  }
 }
 
 /* Section bands & polarity */

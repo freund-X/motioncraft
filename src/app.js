@@ -292,11 +292,57 @@ function initMobileNav() {
     }
   });
 
-  window.matchMedia("(min-width: 921px)").addEventListener("change", (e) => {
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => {
     if (e.matches && isOpen) {
       closeMenu({ restoreFocus: false, instant: true });
     }
   });
+}
+
+function initClusterNav() {
+  const bar = document.querySelector(".cluster-bar");
+  if (!bar) return;
+  const links = [...bar.querySelectorAll('.cluster-bar__link[href^="#"]')];
+  const sections = links
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  const setCurrent = (id) => {
+    links.forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
+    });
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]?.target?.id) {
+        setCurrent(visible[0].target.id);
+      }
+    },
+    { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+  );
+
+  sections.forEach((s) => io.observe(s));
+  setCurrent(sections[0].id);
+}
+
+async function restoreSavedFontPairing() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("awwwards_motion_font_pairing") || "null");
+    if (!saved) return;
+    const pairing = saved.customName
+      ? buildCustomGooglePairing(saved.customName, FONT_PAIRINGS[0])
+      : FONT_PAIRINGS.find((p) => p.id === saved.id);
+    if (!pairing || pairing.id === FONT_PAIRINGS[0].id) return;
+    state.fontPairingId = pairing.id;
+    state.fontPairingName = pairing.name;
+    state.fontCssExport = exportPairingCss(pairing);
+    await loadAndApplyPairing(pairing);
+  } catch {}
 }
 
 /* ============================================================================
@@ -359,7 +405,10 @@ async function runPreloader({ force = false } = {}) {
   const curtain = document.querySelector("[data-preloader]");
   const fill = document.querySelector("[data-preloader-fill]");
   const meta = document.querySelector("[data-preloader-meta]");
-  if (!curtain) return;
+  if (!curtain) {
+    playHeroReveal();
+    return;
+  }
 
   if (prefersReduced() && !force) {
     curtain.style.display = "none";
@@ -410,6 +459,7 @@ async function runPreloader({ force = false } = {}) {
    ============================================================================ */
 function initTypographyLab() {
   const stage = document.getElementById("block-sweep-stage");
+  if (!stage) return;
   const durInput = document.getElementById("block-dur");
   const durVal = document.getElementById("block-dur-val");
 
@@ -656,6 +706,7 @@ function initTypographyLab() {
    ============================================================================ */
 function initEaseVisualizer() {
   const pathEl = document.getElementById("ease-curve-path");
+  if (!pathEl) return;
   const areaEl = document.getElementById("ease-area-path");
   const peakGroup = document.getElementById("ease-peak-marker");
   const peakDot = document.getElementById("ease-peak-dot");
@@ -944,6 +995,7 @@ function initEaseVisualizer() {
    ============================================================================ */
 function initSmooothyPlayground() {
   const wrapper = document.getElementById("smooothy-wrapper");
+  if (!wrapper) return;
   const dotsWrap = document.getElementById("sm-dots");
   const slides = [...wrapper.querySelectorAll(".smooothy-slide")];
   const parallaxEls = [...wrapper.querySelectorAll("[data-p]")];
@@ -1273,40 +1325,42 @@ function initMicroInteractions() {
   const pill = document.getElementById("flip-tab-pill");
   const gridItems = document.querySelectorAll("#flip-grid .flip-item");
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cat = btn.dataset.flipFilter;
-      gsap.killTweensOf([pill, ...gridItems]);
-      const pillState = Flip.getState(pill);
-      const gridState = Flip.getState(gridItems);
+  if (tabBtns.length && pill) {
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.flipFilter;
+        gsap.killTweensOf([pill, ...gridItems]);
+        const pillState = Flip.getState(pill);
+        const gridState = Flip.getState(gridItems);
 
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      btn.appendChild(pill);
+        tabBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        btn.appendChild(pill);
 
-      gridItems.forEach((item) => {
-        const match = cat === "all" || item.dataset.cat === cat;
-        item.classList.toggle("is-hidden", !match);
-      });
+        gridItems.forEach((item) => {
+          const match = cat === "all" || item.dataset.cat === cat;
+          item.classList.toggle("is-hidden", !match);
+        });
 
-      Flip.from(pillState, {
-        duration: prefersReduced() ? 0 : 0.34,
-        ease: "power3.out",
-      });
+        Flip.from(pillState, {
+          duration: prefersReduced() ? 0 : 0.34,
+          ease: "power3.out",
+        });
 
-      Flip.from(gridState, {
-        duration: prefersReduced() ? 0 : 0.44,
-        ease: "power3.inOut",
-        stagger: 0.025,
-        absoluteOnLeave: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.32 }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.2 }),
+        Flip.from(gridState, {
+          duration: prefersReduced() ? 0 : 0.44,
+          ease: "power3.inOut",
+          stagger: 0.025,
+          absoluteOnLeave: true,
+          onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.32 }),
+          onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.2 }),
+        });
       });
     });
-  });
+  }
 
   // Mini live cursor tracker inside the Context Cursor Zones vault card
   const miniCursorStage = document.querySelector("[data-mini-cursor-stage]");
@@ -1328,7 +1382,7 @@ function initMicroInteractions() {
 
   // Draggable Flick-Card Stack (velocity-aware, instant zIndex swap, zero top-flash)
   const flickStage = document.getElementById("flick-stage");
-  const initialDeck = [...flickStage.querySelectorAll(".flick-card")];
+  const initialDeck = flickStage ? [...flickStage.querySelectorAll(".flick-card")] : [];
   let deck = [...initialDeck];
   let activeDrag = null;
 
@@ -1468,8 +1522,10 @@ function initMicroInteractions() {
     attachTopDraggable();
   };
 
-  resetDeck(true);
-  document.getElementById("reset-flick-btn")?.addEventListener("click", () => resetDeck(false));
+  if (flickStage) {
+    resetDeck(true);
+    document.getElementById("reset-flick-btn")?.addEventListener("click", () => resetDeck(false));
+  }
 
   // Smooth accessible CSS Grid Accordion
   document.querySelectorAll("[data-accordion-group]").forEach((group) => {
@@ -1773,6 +1829,7 @@ mkdir -p .agents/skills && cp -r /tmp/mc/kit/skills/* .agents/skills/
    ============================================================================ */
 function initRecipeDrawer() {
   const dialog = document.getElementById("recipe-dialog");
+  if (!dialog) return;
   const titleEl = document.getElementById("recipe-dialog-title");
   const badgeEl = document.getElementById("recipe-dialog-badge");
   const notesEl = document.getElementById("recipe-dialog-notes");
@@ -1936,6 +1993,8 @@ function initFontSwitcher() {
    ============================================================================ */
 initFoundation();
 initMobileNav();
+initClusterNav();
+restoreSavedFontPairing();
 initFontSwitcher();
 initTypographyLab();
 initEaseVisualizer();

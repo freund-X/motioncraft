@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-page-theme="dark" data-nav-theme="dark" data-scrolling-started="false" data-scrolling-direction="down">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Website Concepts — Motion Craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "gsap/ScrollTrigger": "https://esm.sh/gsap@3.13.0/ScrollTrigger",
+        "gsap/SplitText": "https://esm.sh/gsap@3.13.0/SplitText",
+        "gsap/Flip": "https://esm.sh/gsap@3.13.0/Flip",
+        "gsap/Draggable": "https://esm.sh/gsap@3.13.0/Draggable",
+        "gsap/InertiaPlugin": "https://esm.sh/gsap@3.13.0/InertiaPlugin",
+        "lenis": "https://esm.sh/lenis@1.3.1",
+        "smooothy": "https://esm.sh/smooothy@0.0.35"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Pure CSS Scroll-Driven top reading progress bar -->
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Single context-aware cursor bubble (auto-disabled on touch) -->
+  <div class="cursor-bubble" data-cursor-bubble aria-hidden="true">
+    <span data-cursor-label>EXPLORE</span>
+  </div>
+
+  <!-- Decluttered 3-Link Smart Floating Pill Navbar -->
+  <header class="site-nav" data-nav-persistent>
+    <a class="nav-brand" href="./index.html" aria-label="Motion Craft Home">
+      <svg class="nav-brand__spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand__word">Motion Craft</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="./components.html">Components</a>
+      <a href="./themes.html">Themes</a>
+      <a href="./concepts.html" class="is-current" aria-current="page">Concepts</a>
+    </nav>
+    <span class="nav-telemetry" id="nav-telemetry">LIGHT · IDLE</span>
+    <a href="./index.html#install-kit" class="nav-cta">Get Kit ↓</a>
+    <button
+      type="button"
+      class="nav-burger"
+      id="nav-burger"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+    >
+      <span class="nav-burger__line nav-burger__line--top" aria-hidden="true"></span>
+      <span class="nav-burger__line nav-burger__line--bot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer (theme-polarity-aware glass overlay) -->
+  <div
+    class="mobile-drawer"
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+    inert
+  >
+    <div class="mobile-drawer__backdrop" data-mobile-close></div>
+    <div class="mobile-drawer__panel" data-lenis-prevent>
+      <div class="mobile-drawer__meta">
+        <span class="mobile-drawer__eyebrow">MOTION CRAFT · V1.3</span>
+        <span class="mobile-drawer__theme" id="mobile-drawer-theme">LIGHT MODE</span>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a class="mobile-drawer__link" href="./index.html"><span class="mobile-drawer__num">00</span><span class="mobile-drawer__title">Overview &amp; Font Studio</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="./components.html"><span class="mobile-drawer__num">01</span><span class="mobile-drawer__title">Motion Components</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="./themes.html"><span class="mobile-drawer__num">02</span><span class="mobile-drawer__title">Signature Style Themes</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link is-current" href="./concepts.html"><span class="mobile-drawer__num">03</span><span class="mobile-drawer__title">Living Website Concepts</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a class="mobile-drawer__cta" href="./index.html#install-kit">Get Free Universal Kit ↓</a>
+        <div class="mobile-drawer__ext">
+          <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener">★ Star on GitHub</a>
+          <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <section class="band band--dark page-hero page-hero--dark" data-theme-section="dark" style="padding-bottom: 12px;">
+      <div class="container">
+        <div class="page-hero__row">
+          <div>
+            <span class="eyebrow" style="color: var(--accent-alt);">03 · Interactive Inspiration Gallery · 3×3</span>
+            <h1 data-motion-lines data-load-reveal>Living Website Concepts</h1>
+            <p class="lead" style="color: rgba(245, 244, 240, 0.74);">
+              Nine real-world editorial, spatial, typography, and configurator hero concepts — hover, click swatches, and grab any 1-click Universal AI Prompt.
+            </p>
+          </div>
+          <button type="button" class="btn btn--sm" data-open-recipe="blueprint" data-open-tab="prompt">Copy 16-Point Blueprint →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts-lab" class="band band--dark band--curved-dark" data-theme-section="dark" style="margin-top: 0; padding-top: 20px; border-radius: 0;">
+      <div class="container">
+        <div class="concepts-filters" role="group" aria-label="Filter website concepts">
+          <button type="button" class="toggle-chip is-active" data-concept-filter="all">All Concepts</button>
+          <button type="button" class="toggle-chip" data-concept-filter="hero">Editorial Hero</button>
+          <button type="button" class="toggle-chip" data-concept-filter="spatial">3D &amp; Spatial</button>
+          <button type="button" class="toggle-chip" data-concept-filter="product">Product &amp; Lookbook</button>
+        </div>
+
+        <div class="concepts-grid" id="concepts-grid">
+          <!-- Concept 1: MAISON KŌRO (Fashion Editorial Split-Type Hero) -->
+          <article class="concept-card" data-concept-cat="hero">
+            <div class="concept-preview concept-koro">
+              <div class="concept-koro__meta"><span>AW26 · COLLECTION</span><span>PARIS / TOKYO</span></div>
+              <img src="./assets/images/concept-fashion.jpg" alt="High-fashion luxury editorial portrait on warm alabaster" loading="lazy" />
+              <div class="concept-koro__split" aria-hidden="true"><span>KŌ</span><span>RO</span></div>
+              <span class="concept-hover-pill">Split-Type Parting · Hover</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">MAISON KŌRO</div>
+                <div class="concept-meta__cat">Editorial Hero · SplitText &amp; Scale</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-fashion" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 2: ATELIER SOLSTICE (3D Perspective Architectural Gallery) -->
+          <article class="concept-card" data-concept-cat="spatial" data-tilt-card>
+            <div class="concept-preview concept-rotunda">
+              <img src="./assets/images/cinema-pavilion.jpg" alt="Twilight cantilevered coastal glass pavilion over dark water" loading="lazy" />
+              <div class="concept-rotunda__overlay">
+                <span style="font-family: var(--font-mono); font-size: 0.6rem; color: #7ee8ff; letter-spacing: 0.1em;">01 · COASTAL PAVILION</span>
+                <div class="concept-rotunda__title">Atelier Solstice</div>
+              </div>
+              <span class="concept-hover-pill">3D Pointer Tilt · Specular Rim</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">ATELIER SOLSTICE</div>
+                <div class="concept-meta__cat">3D Architecture · Perspective &amp; Clip</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-rotunda" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 3: MONO·01 (Industrial Hardware Product Showcase) -->
+          <article class="concept-card" data-concept-cat="product">
+            <div class="concept-preview concept-hardware">
+              <img src="./assets/images/slide-03-hardware.jpg" alt="Brushed anodized aluminum industrial audio synthesizer dial" loading="lazy" />
+              <div class="concept-specs" aria-hidden="true">
+                <span class="concept-spec-chip">CNC 6061 ALUMINUM</span>
+                <span class="concept-spec-chip">48KHZ · 32-BIT DAC</span>
+                <span class="concept-spec-chip">SPRING TACTILE UI</span>
+              </div>
+              <span class="concept-hover-pill">Staggered Spec Callouts</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">MONO·01</div>
+                <div class="concept-meta__cat">Hardware Product · Callouts &amp; Odometer</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-hardware" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 4: VERRE & LUMIÈRE (Editorial Lookbook Spread) -->
+          <article class="concept-card" data-concept-cat="product">
+            <div class="concept-preview concept-lookbook">
+              <img src="./assets/images/slide-04-botanical.jpg" alt="Hand-blown ribbed glass vessel casting shadows on warm plaster" loading="lazy" />
+              <div class="concept-lookbook__spread" aria-hidden="true">
+                <div class="concept-lookbook__page">
+                  <span style="font-family: var(--font-mono); font-size: 0.56rem; opacity: 0.65;">ISSUE 04 · LIGHT</span>
+                  <div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 1.25rem; line-height: 1.05;">“Form revealed by quiet light.”</div>
+                  <span style="font-family: var(--font-mono); font-size: 0.54rem; opacity: 0.6;">SPREAD 12 / 24</span>
+                </div>
+                <div></div>
+              </div>
+              <span class="concept-hover-pill">Editorial Spread Unfold</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">VERRE &amp; LUMIÈRE</div>
+                <div class="concept-meta__cat">Lookbook · Serif Spread &amp; Smooothy</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-lookbook" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 5: PRISMA LABS (Refractive Optics & Shaders) -->
+          <article class="concept-card" data-concept-cat="spatial" data-tilt-card>
+            <div class="concept-preview concept-optics">
+              <img src="./assets/images/slide-05-prisms.jpg" alt="Sculptural amber and cobalt dichroic glass prisms on basalt" loading="lazy" />
+              <div class="concept-optics__sheen" aria-hidden="true"></div>
+              <span class="concept-hover-pill">Specular Sheen · GLSL Ready</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">PRISMA LABS</div>
+                <div class="concept-meta__cat">Creative Tech · WebGL &amp; Scramble</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-optics" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 6: KINETA (Hover-Inflate Mega-Typography) -->
+          <article class="concept-card" data-concept-cat="hero">
+            <div class="concept-preview concept-kineta">
+              <div class="concept-kineta__word" aria-label="KINETA">
+                <span data-kineta-letter>K</span><span data-kineta-letter>I</span><span data-kineta-letter>N</span><span data-kineta-letter>E</span><span data-kineta-letter>T</span><span data-kineta-letter>A</span>
+              </div>
+              <span class="concept-hover-pill">Hover-Inflate Type · Elastic</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">KINETA</div>
+                <div class="concept-meta__cat">Typography · Elastic Hover Puff</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-kineta" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 7: NOCTURNE (Cursor Ink-Hole Spotlight Reveal) -->
+          <article class="concept-card" data-concept-cat="spatial">
+            <div class="concept-preview concept-nocturne" data-nocturne-stage>
+              <div class="concept-nocturne__base" aria-hidden="true">NOCTURNE</div>
+              <div class="concept-nocturne__reveal" aria-hidden="true">
+                <img src="./assets/images/cinema-pavilion.jpg" alt="Twilight glass pavilion revealed by spotlight" loading="lazy" />
+              </div>
+              <span class="concept-hover-pill">Cursor Ink-Hole · Spotlight</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">NOCTURNE</div>
+                <div class="concept-meta__cat">Portfolio · Radial Mask Reveal</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-nocturne" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 8: AERO DRIFT (Colorway Flood Configurator) -->
+          <article class="concept-card" data-concept-cat="product">
+            <div class="concept-preview concept-aero" data-aero-stage style="--aero-accent: #D95B38;">
+              <div class="concept-aero__flood" aria-hidden="true"></div>
+              <span class="concept-aero__bgword" aria-hidden="true">AERO</span>
+              <span class="concept-aero__badge" data-aero-label>AERO · CLAY</span>
+              <svg class="concept-aero__shoe" viewBox="0 0 320 170" aria-label="Sculptural minimalist running sneaker">
+                <ellipse cx="160" cy="148" rx="112" ry="11" fill="rgba(0,0,0,0.18)"/>
+                <!-- Ribbed Sculpted Midsole -->
+                <path d="M36 118 C48 134 114 140 198 136 C250 134 282 124 292 108 L280 96 C236 108 164 112 44 102 Z" fill="#F6F4EF" stroke="#1E1E22" stroke-opacity="0.16" stroke-width="1.5"/>
+                <!-- Dynamic Air Unit Accent -->
+                <path d="M56 122 C88 128 132 128 158 124 L154 114 C122 117 86 116 58 112 Z" fill="var(--aero-accent, #D95B38)"/>
+                <!-- Chalk Knit Upper -->
+                <path d="M44 102 L68 50 C88 64 124 68 154 44 L172 64 C206 78 250 86 286 96 L280 100 C222 112 132 114 44 102 Z" fill="#EAE6DE" stroke="#1E1E22" stroke-opacity="0.2" stroke-width="1.5"/>
+                <!-- Dynamic Heel Clip & Side Swoosh Accent -->
+                <path d="M54 98 L68 54 L86 64 L78 102 Z" fill="var(--aero-accent, #D95B38)" opacity="0.92"/>
+                <path d="M126 94 Q188 92 238 82 L226 96 Q174 102 120 100 Z" fill="var(--aero-accent, #D95B38)" opacity="0.92"/>
+                <!-- Laces & Eyelet ribs -->
+                <g stroke="#2C2C32" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+                  <line x1="168" y1="62" x2="180" y2="56"/>
+                  <line x1="184" y1="69" x2="196" y2="62"/>
+                  <line x1="201" y1="76" x2="213" y2="69"/>
+                </g>
+              </svg>
+              <div class="concept-aero__swatches" role="group" aria-label="Choose sneaker colorway">
+                <button type="button" class="aero-swatch is-active" data-aero-color="#D95B38" data-aero-name="CLAY" aria-label="Solar Clay" aria-pressed="true" style="background: #D95B38;"></button>
+                <button type="button" class="aero-swatch" data-aero-color="#2856C8" data-aero-name="COBALT" aria-label="Cobalt Ice" aria-pressed="false" style="background: #2856C8;"></button>
+                <button type="button" class="aero-swatch" data-aero-color="#4E7A51" data-aero-name="MOSS" aria-label="Matcha Moss" aria-pressed="false" style="background: #4E7A51;"></button>
+                <button type="button" class="aero-swatch" data-aero-color="#1B1C20" data-aero-name="NOIR" aria-label="Obsidian" aria-pressed="false" style="background: #1B1C20;"></button>
+              </div>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">AERO DRIFT</div>
+                <div class="concept-meta__cat">Configurator · Colorway Flood</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-aero" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Card 9: Inline Universal Agent Kit Card -->
+          <article class="concept-studio-card" data-concept-cat="all">
+            <div>
+              <span class="eyebrow" style="color: #7ee8ff; margin-bottom: 10px;">Universal AI Skill Kit · $0</span>
+              <h3>Use Motion Craft in Antigravity, Claude Code, Codex &amp; Grok Build.</h3>
+              <p style="margin: 10px 0 0; font-size: 0.88rem; color: rgba(245, 244, 240, 0.72);">
+                Zero paywalls. Download the complete 12-skill bundle (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>plugin.json</code>, <code>.claude-plugin/</code>) or copy the 16-Point Blueprint prompt.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="./index.html#install-kit" class="btn btn--sm" style="background: #f5f4f0; color: #0e0e12; border-color: #f5f4f0;">
+                Download &amp; Install Kit ↓
+              </a>
+              <button type="button" class="btn btn--sm" data-open-recipe="blueprint" data-open-tab="prompt">
+                Copy Blueprint Prompt
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sub-footer" data-theme-section="dark">
+      <div class="container">
+        <div class="sub-footer__grid">
+          <div>
+            <span class="eyebrow" style="color: var(--accent-alt); margin-bottom: 6px;">Explore Motion Craft · v1.3</span>
+            <p style="margin: 0; color: rgba(245, 244, 240, 0.72); font-size: 0.92rem;">Free MIT playground &amp; 12-skill universal AI kit for Antigravity, Claude Code, Codex CLI &amp; Grok Build.</p>
+          </div>
+          <div class="sub-footer__nav">
+            <a href="./index.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">← Overview</a>
+            <a href="./components.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">Components</a>
+            <a href="./themes.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">Themes</a>
+            <a href="./concepts.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">Concepts</a>
+            <a href="./index.html#install-kit" class="btn btn--sm" style="background: #f5f4f0; color: #0e0e12; border-color: #f5f4f0;">Get Free Kit ↓</a>
+          </div>
+        </div>
+        <div class="footer-colophon">
+          <span>Motion Craft · Open Source under MIT License · Built on free engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL)</span>
+          <div class="footer-colophon__links">
+            <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            <span aria-hidden="true">·</span>
+            <a href="./assets/downloads/motion-craft-kit.zip" download="motion-craft-kit.zip">Download .zip</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-dialog-title">
+    <div class="recipe-dialog__shell">
+      <div class="recipe-dialog__head">
+        <div>
+          <span class="pill-tag pill-tag--accent" id="recipe-dialog-badge">GSAP 3.13+</span>
+          <h3 id="recipe-dialog-title" style="margin-top: 8px;">Recipe Inspector</h3>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" id="close-recipe-btn" aria-label="Close recipe drawer">✕</button>
+      </div>
+      <div class="recipe-dialog__body" data-lenis-prevent>
+        <div class="ease-mode-tabs" role="tablist" aria-label="Recipe view" style="align-self: flex-start;">
+          <button type="button" class="ease-mode-btn is-active" data-drawer-tab="code" role="tab" aria-selected="true">Code Snippet</button>
+          <button type="button" class="ease-mode-btn" data-drawer-tab="prompt" role="tab" aria-selected="false">Universal AI Prompt</button>
+        </div>
+        <p id="recipe-dialog-notes" style="margin: 0; color: var(--muted-dark); font-size: 0.9rem;"></p>
+        <pre class="code-preview" id="recipe-dialog-code"></pre>
+        <div class="controls-row" style="margin-top: 4px;">
+          <button type="button" class="btn btn--primary" id="copy-recipe-code-btn">Copy Code Snippet</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

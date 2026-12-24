@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-page-theme="light" data-nav-theme="light" data-scrolling-started="false" data-scrolling-direction="down">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Style Themes — Motion Craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "gsap/ScrollTrigger": "https://esm.sh/gsap@3.13.0/ScrollTrigger",
+        "gsap/SplitText": "https://esm.sh/gsap@3.13.0/SplitText",
+        "gsap/Flip": "https://esm.sh/gsap@3.13.0/Flip",
+        "gsap/Draggable": "https://esm.sh/gsap@3.13.0/Draggable",
+        "gsap/InertiaPlugin": "https://esm.sh/gsap@3.13.0/InertiaPlugin",
+        "lenis": "https://esm.sh/lenis@1.3.1",
+        "smooothy": "https://esm.sh/smooothy@0.0.35"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Pure CSS Scroll-Driven top reading progress bar -->
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Single context-aware cursor bubble (auto-disabled on touch) -->
+  <div class="cursor-bubble" data-cursor-bubble aria-hidden="true">
+    <span data-cursor-label>EXPLORE</span>
+  </div>
+
+  <!-- Decluttered 3-Link Smart Floating Pill Navbar -->
+  <header class="site-nav" data-nav-persistent>
+    <a class="nav-brand" href="./index.html" aria-label="Motion Craft Home">
+      <svg class="nav-brand__spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand__word">Motion Craft</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="./components.html">Components</a>
+      <a href="./themes.html" class="is-current" aria-current="page">Themes</a>
+      <a href="./concepts.html">Concepts</a>
+    </nav>
+    <span class="nav-telemetry" id="nav-telemetry">LIGHT · IDLE</span>
+    <a href="./index.html#install-kit" class="nav-cta">Get Kit ↓</a>
+    <button
+      type="button"
+      class="nav-burger"
+      id="nav-burger"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+    >
+      <span class="nav-burger__line nav-burger__line--top" aria-hidden="true"></span>
+      <span class="nav-burger__line nav-burger__line--bot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer (theme-polarity-aware glass overlay) -->
+  <div
+    class="mobile-drawer"
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+    inert
+  >
+    <div class="mobile-drawer__backdrop" data-mobile-close></div>
+    <div class="mobile-drawer__panel" data-lenis-prevent>
+      <div class="mobile-drawer__meta">
+        <span class="mobile-drawer__eyebrow">MOTION CRAFT · V1.3</span>
+        <span class="mobile-drawer__theme" id="mobile-drawer-theme">LIGHT MODE</span>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a class="mobile-drawer__link" href="./index.html"><span class="mobile-drawer__num">00</span><span class="mobile-drawer__title">Overview &amp; Font Studio</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="./components.html"><span class="mobile-drawer__num">01</span><span class="mobile-drawer__title">Motion Components</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link is-current" href="./themes.html"><span class="mobile-drawer__num">02</span><span class="mobile-drawer__title">Signature Style Themes</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="./concepts.html"><span class="mobile-drawer__num">03</span><span class="mobile-drawer__title">Living Website Concepts</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a class="mobile-drawer__cta" href="./index.html#install-kit">Get Free Universal Kit ↓</a>
+        <div class="mobile-drawer__ext">
+          <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener">★ Star on GitHub</a>
+          <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <section class="band band--light page-hero" data-theme-section="light" style="padding-bottom: 12px;">
+      <div class="container">
+        <div class="page-hero__row">
+          <div>
+            <span class="eyebrow">02 · Dedicated Showcase</span>
+            <h1 data-motion-lines data-load-reveal>Signature Style Themes</h1>
+            <p class="lead">
+              Original full-world motion concepts — craft a 3D listening-bar vinyl crate or explore a full-bleed single-estate tea brewing sequence.
+            </p>
+            <div class="page-hero__pills">
+              <a href="#vinyl-stage" class="pill-tag" style="text-decoration:none;">01 · Kissa Groove (Vinyl)</a>
+              <a href="#tea-stage" class="pill-tag" style="text-decoration:none;">02 · Yūgen Tea (Brewing)</a>
+            </div>
+          </div>
+          <div class="controls-row" style="margin-top: 0;">
+            <button type="button" class="btn btn--sm" data-open-recipe="theme-vinyl">Vinyl Crate Prompt &lt;/&gt;</button>
+            <button type="button" class="btn btn--sm" data-open-recipe="theme-tea">Tea Atelier Prompt &lt;/&gt;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes-lab" class="band band--light" style="padding-top: 20px;" data-theme-section="light">
+      <div class="container">
+        <!-- Lab 8A: KISSA GROOVE — 3D Vinyl LP Listening Crate -->
+        <div class="vinyl-stage" id="vinyl-stage" tabindex="0" aria-label="Kissa Groove 3D Vinyl LP crate">
+          <div class="vinyl-stage__grain" aria-hidden="true"></div>
+
+          <header class="vinyl-head">
+            <span class="vinyl-head__meta">ARCHIVE · 1974–1987</span>
+            <div class="vinyl-head__brand">
+              <span class="vinyl-head__jp">喫茶グルーヴ</span>
+              <span class="vinyl-head__en">KISSA GROOVE</span>
+            </div>
+            <span class="vinyl-head__meta" id="vinyl-counter">01 / 08</span>
+          </header>
+
+          <div class="vinyl-tabs" id="vinyl-genre-tabs" role="tablist" aria-label="Filter vinyl crate by genre">
+            <span class="vinyl-tabs__ind" id="vinyl-tabs-ind" aria-hidden="true"></span>
+            <button type="button" class="vinyl-tabs__btn is-active" data-vinyl-genre="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="jazz" role="tab" aria-selected="false">Jazz</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="ambient" role="tab" aria-selected="false">Ambient</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="soul" role="tab" aria-selected="false">Soul</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="electronic" role="tab" aria-selected="false">Electronic</button>
+          </div>
+
+          <div class="vinyl-shelf-wrap">
+            <div class="vinyl-shelf" id="vinyl-shelf"></div>
+            <div class="vinyl-shelf-ledge" aria-hidden="true"></div>
+          </div>
+
+          <footer class="vinyl-foot">
+            <div class="vinyl-caption">
+              <div class="vinyl-caption__mask"><span id="vinyl-caption-title">Midnight Kissa</span></div>
+              <div class="vinyl-caption__mask"><span class="vinyl-caption__jp" id="vinyl-caption-jp">深夜の喫茶 · Haru Sato Quartet</span></div>
+              <div class="vinyl-caption__meta" id="vinyl-caption-meta">KG-014 · JAZZ · 1974 · 33⅓ RPM</div>
+            </div>
+            <div class="vinyl-actions">
+              <button type="button" class="vinyl-audio-btn" id="vinyl-audio-btn" aria-pressed="false">♪ Lo-Fi Tone: OFF</button>
+              <button type="button" class="vinyl-arrow" id="vinyl-prev" aria-label="Previous record">←</button>
+              <button type="button" class="vinyl-arrow" id="vinyl-next" aria-label="Next record">→</button>
+              <button type="button" class="vinyl-inspect-btn" id="vinyl-inspect-btn">Inspect Pressing / 盤面を見る</button>
+            </div>
+          </footer>
+
+          <div class="cap-row vinyl-caps">
+            <span class="cap-badge"><b>Drawn with:</b> Pure CSS 3D Prisms · SVG Ink Mask</span>
+            <span class="cap-badge"><b>Responds to:</b> Click · Drag · Arrows · Tabs</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+
+          <!-- Pressing Detail Sheet (organic SVG turbulence ink-bleed reveal) -->
+          <div class="vinyl-detail" id="vinyl-detail-sheet" role="dialog" aria-modal="true" aria-label="Vinyl pressing details" aria-hidden="true" inert>
+            <div class="vinyl-detail__backdrop" data-vinyl-close></div>
+            <div class="vinyl-detail__sheet" data-lenis-prevent>
+              <button type="button" class="vinyl-detail__close" id="vinyl-detail-close" aria-label="Close pressing details">✕</button>
+              <div class="vinyl-detail__copy">
+                <span class="vinyl-detail__jp" id="vinyl-detail-jp" data-vinyl-reveal>深夜の喫茶 · KG-014</span>
+                <h3 id="vinyl-detail-title" data-vinyl-reveal>Midnight Kissa</h3>
+                <p class="vinyl-detail__artist" id="vinyl-detail-artist" data-vinyl-reveal>Haru Sato Quartet · 1974</p>
+                <p class="vinyl-detail__specs" id="vinyl-detail-specs" data-vinyl-reveal>33⅓ RPM · 180g Virgin Vinyl</p>
+                <p class="vinyl-detail__notes" id="vinyl-detail-notes" data-vinyl-reveal></p>
+                <div class="vinyl-detail__tracks" id="vinyl-detail-tracks" data-vinyl-reveal></div>
+              </div>
+              <div class="vinyl-detail__art" aria-hidden="true">
+                <svg viewBox="0 0 400 400" class="vinyl-ink-svg">
+                  <defs>
+                    <filter id="vinyl-ink-filter" x="-20%" y="-20%" width="140%" height="140%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="11" result="noise"/>
+                      <feDisplacementMap in="SourceGraphic" in2="noise" scale="95"/>
+                    </filter>
+                    <mask id="vinyl-ink-mask">
+                      <g filter="url(#vinyl-ink-filter)">
+                        <circle cx="110" cy="135" r="0" fill="#fff"/>
+                        <circle cx="272" cy="120" r="0" fill="#fff"/>
+                        <circle cx="200" cy="220" r="0" fill="#fff"/>
+                        <circle cx="295" cy="295" r="0" fill="#fff"/>
+                        <circle cx="118" cy="295" r="0" fill="#fff"/>
+                      </g>
+                    </mask>
+                  </defs>
+                  <rect width="400" height="400" fill="#E3D9C8" rx="8"/>
+                  <image id="vinyl-detail-cover-img" href="./assets/images/vinyl-01-midnight-kissa.jpg" width="400" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#vinyl-ink-mask)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 8B: YŪGEN TEA — Single-Estate Steep Atelier (100% original fine-tea theme) -->
+        <div class="panel tea-panel">
+          <div class="tea-controls">
+            <div class="ease-mode-tabs" role="tablist" aria-label="Fine tea steep sequence stage">
+              <button type="button" class="ease-mode-btn is-active" data-tea-stage="0">01 · First Steep</button>
+              <button type="button" class="ease-mode-btn" data-tea-stage="1">02 · Leaf Bloom</button>
+              <button type="button" class="ease-mode-btn" data-tea-stage="2">03 · Steep Timer</button>
+              <button type="button" class="ease-mode-btn" data-tea-stage="3">04 · Tea Atelier</button>
+            </div>
+            <div class="tea-controls__right">
+              <div class="control-field tea-scrubber-field">
+                <label for="tea-scrubber"><span>Steep Progress</span><span id="tea-progress-val">0%</span></label>
+                <input id="tea-scrubber" type="range" min="0" max="100" step="1" value="0" />
+              </div>
+              <button type="button" class="toggle-chip" id="tea-autoplay-btn" aria-pressed="false">Auto-Play Steep</button>
+            </div>
+          </div>
+
+          <div class="tea-stage" id="tea-stage">
+            <!-- Full-bleed photographic film stack -->
+            <div class="tea-photo-stack" aria-hidden="true">
+              <div class="tea-shot tea-shot--pour" id="tea-shot-1">
+                <img src="./assets/images/tea-01-brewing-pour.jpg" alt="Ceremonial hot water pouring from clay kyusu teapot into glass pitcher" loading="lazy" />
+              </div>
+              <div class="tea-shot tea-shot--macro" id="tea-shot-2">
+                <img src="./assets/images/tea-02-macro-infusion.jpg" alt="Extreme macro close-up of whole emerald tea leaves unfurling in golden-jade water" loading="lazy" />
+              </div>
+              <div class="tea-shot tea-shot--cup" id="tea-shot-3">
+                <img src="./assets/images/tea-caddy-studio.jpg" alt="Close-up stoneware yunomi teacup filled with luminous jade-green steeped tea" loading="lazy" />
+              </div>
+              <div class="tea-shot-scrim" id="tea-shot-scrim"></div>
+            </div>
+
+            <!-- Transparent atmospheric steam plumes & sunlit water motes -->
+            <canvas id="tea-infusion-canvas" aria-hidden="true"></canvas>
+
+            <!-- Subtle bottom-left shot label -->
+            <span class="tea-shot-caption" id="tea-shot-caption">SHOT 01 · KYŪSU POUR</span>
+
+            <!-- Stage 1: Full-Bleed Brewing Pour Hero -->
+            <div class="tea-hero-layer" id="tea-hero-layer">
+              <div class="tea-brand">
+                <span class="tea-brand__jp">幽玄茶房</span>
+                <span class="tea-brand__en">YŪGEN TEA</span>
+              </div>
+              <div class="tea-hero-copy">
+                <h3>STEEP IN<br/>SILENCE.</h3>
+                <p>78°C · 90 SEC · FIRST FLUSH</p>
+              </div>
+            </div>
+
+            <!-- Stage 2: Hollow Serif INFUSION Mega Word -->
+            <div class="tea-mega" id="tea-mega-word" aria-hidden="true">INFUSION</div>
+
+            <!-- Stage 3: Animated SVG Steep Timer Ring + Botanical Cards -->
+            <div class="tea-telemetry-layer" id="tea-telemetry-layer" aria-hidden="true">
+              <div class="tea-ring-wrap">
+                <svg class="tea-steep-svg" viewBox="0 0 132 132">
+                  <circle cx="66" cy="66" r="52" fill="rgba(17,28,24,0.48)" stroke="rgba(226,232,223,0.28)" stroke-width="2"/>
+                  <circle id="tea-steep-ring-progress" cx="66" cy="66" r="52" fill="none" stroke="#E2C07A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 66 66)"/>
+                </svg>
+                <div class="tea-ring-readout">
+                  <span id="tea-timer-sec">01:30</span>
+                  <small>STEEP CYCLE</small>
+                </div>
+              </div>
+              <div class="tea-note-cards">
+                <span class="tea-note-card">FIRST FLUSH · UJI</span>
+                <span class="tea-note-card">78°C · ZERO BITTERNESS</span>
+                <span class="tea-note-card">ORCHID · HINOKI · UMAMI</span>
+              </div>
+            </div>
+
+            <!-- Stage 4: Full-Bleed Horizontal Shoji Double-Shutter Atelier -->
+            <div class="tea-atelier-layer" id="tea-atelier-layer" style="--tea-lacquer: #233B2E; --tea-liquor: #BDD37A;">
+              <img class="tea-atelier__bg" id="tea-atelier-bg" src="./assets/images/tea-caddy-studio.jpg" alt="Matte celadon Japanese chazutsu tea caddy beside stoneware yunomi cup" loading="lazy" />
+              <div class="tea-atelier__wash" aria-hidden="true"></div>
+              <div class="tea-atelier__frost" aria-hidden="true"></div>
+
+              <div class="tea-atelier__grid">
+                <!-- Left Floating Caption over Full-Bleed Tea Caddy -->
+                <div class="tea-atelier__left">
+                  <span class="tea-liquor-chip">
+                    <span class="tea-liquor-swatch" aria-hidden="true"></span>
+                    <span id="tea-active-liquor-label">Pale Jade Broth</span>
+                  </span>
+                  <div class="tea-showcase__meta">
+                    <span class="tea-active-jp" id="tea-active-jp">京都・宇治 · 240m</span>
+                    <h4 id="tea-active-name">Uji Gyokuro</h4>
+                    <p class="tea-active-specs" id="tea-active-specs">60°C · 120s · Shade-Grown First Flush</p>
+                    <p class="tea-active-notes" id="tea-active-notes">Sweet Marine Umami · Bamboo Shoot · Jade Broth</p>
+                  </div>
+                </div>
+
+                <!-- Right Frosted Glass Tasting Tray -->
+                <div class="tea-selector-col">
+                  <div class="tea-selector-head">
+                    <span>SINGLE-ESTATE HARVESTS</span>
+                    <span id="tea-harvest-counter">01 / 05</span>
+                  </div>
+                  <div class="tea-harvest-list" id="tea-harvest-list" role="tablist" aria-label="Select single-estate tea harvest"></div>
+
+                  <div class="tea-aroma-panel">
+                    <div class="tea-aroma-row">
+                      <span>Umami</span>
+                      <div class="tea-aroma-track"><div class="tea-aroma-fill" id="tea-bar-umami"></div></div>
+                    </div>
+                    <div class="tea-aroma-row">
+                      <span>Floral</span>
+                      <div class="tea-aroma-track"><div class="tea-aroma-fill" id="tea-bar-floral"></div></div>
+                    </div>
+                    <div class="tea-aroma-row">
+                      <span>Body</span>
+                      <div class="tea-aroma-track"><div class="tea-aroma-fill" id="tea-bar-body"></div></div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="tea-next-btn" id="tea-next-btn">Steep Next Harvest →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-row">
+            <span class="cap-badge"><b>Drawn with:</b> Full-Bleed Photography · Canvas 2D Steam Overlay · Shoji Shutter Clip · SVG Steep Ring</span>
+            <span class="cap-badge"><b>Responds to:</b> Scrub · Stage Pills · Harvest Tabs · Auto-Play</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sub-footer" data-theme-section="dark">
+      <div class="container">
+        <div class="sub-footer__grid">
+          <div>
+            <span class="eyebrow" style="color: var(--accent-alt); margin-bottom: 6px;">Explore Motion Craft · v1.3</span>
+            <p style="margin: 0; color: rgba(245, 244, 240, 0.72); font-size: 0.92rem;">Free MIT playground &amp; 12-skill universal AI kit for Antigravity, Claude Code, Codex CLI &amp; Grok Build.</p>
+          </div>
+          <div class="sub-footer__nav">
+            <a href="./index.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">← Overview</a>
+            <a href="./components.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">Components</a>
+            <a href="./themes.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">Themes</a>
+            <a href="./concepts.html" class="btn btn--sm btn--ghost" style="border-color: rgba(255,255,255,0.2); color: #f5f4f0;">Concepts</a>
+            <a href="./index.html#install-kit" class="btn btn--sm" style="background: #f5f4f0; color: #0e0e12; border-color: #f5f4f0;">Get Free Kit ↓</a>
+          </div>
+        </div>
+        <div class="footer-colophon">
+          <span>Motion Craft · Open Source under MIT License · Built on free engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL)</span>
+          <div class="footer-colophon__links">
+            <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            <span aria-hidden="true">·</span>
+            <a href="./assets/downloads/motion-craft-kit.zip" download="motion-craft-kit.zip">Download .zip</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-dialog-title">
+    <div class="recipe-dialog__shell">
+      <div class="recipe-dialog__head">
+        <div>
+          <span class="pill-tag pill-tag--accent" id="recipe-dialog-badge">GSAP 3.13+</span>
+          <h3 id="recipe-dialog-title" style="margin-top: 8px;">Recipe Inspector</h3>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" id="close-recipe-btn" aria-label="Close recipe drawer">✕</button>
+      </div>
+      <div class="recipe-dialog__body" data-lenis-prevent>
+        <div class="ease-mode-tabs" role="tablist" aria-label="Recipe view" style="align-self: flex-start;">
+          <button type="button" class="ease-mode-btn is-active" data-drawer-tab="code" role="tab" aria-selected="true">Code Snippet</button>
+          <button type="button" class="ease-mode-btn" data-drawer-tab="prompt" role="tab" aria-selected="false">Universal AI Prompt</button>
+        </div>
+        <p id="recipe-dialog-notes" style="margin: 0; color: var(--muted-dark); font-size: 0.9rem;"></p>
+        <pre class="code-preview" id="recipe-dialog-code"></pre>
+        <div class="controls-row" style="margin-top: 4px;">
+          <button type="button" class="btn btn--primary" id="copy-recipe-code-btn">Copy Code Snippet</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
