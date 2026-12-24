@@ -14,7 +14,7 @@ Great agency websites feel cohesive because **design, motion, and restraint are 
 
 ## Workflow
 
-Before scaffolding a new page or landing site, output a concise **16-Point Blueprint** (see full rubric in [16-point-blueprint.md](./references/16-point-blueprint.md)):
+Before scaffolding a new page or landing site, output a concise **16-Point Blueprint** (see full rubric in [16-point-blueprint.md](./references/16-point-blueprint.md)) and calibrate exact numerical rules (motion budget, typography ratios, z-index ladder, zero white-flash guard, and 13-block cross-agent prompt template) using [craft-standards.md](./references/craft-standards.md):
 
 1. **Grid & Measure:** Max container width (`1180px–1280px`), column rhythm, and body measure (`56ch–68ch`).
 2. **Type Pairing & Scale:** Pick a curated `$0` studio pairing (never default generic Inter + Space Grotesk) with clear display-to-body ratio (`>= 3.2×`).
@@ -34,4 +34,4 @@ Before scaffolding a new page or landing site, output a concise **16-Point Bluep
 16. **Explicit "What NOT to Do" Ban List:** Name 3–5 specific traps to avoid on this project (e.g., no glowing purple SaaS blobs, no `opacity` fade on overlapping sticky cards, no `overwrite: true` with `quickTo`, no fake 3-second preloaders).
 
 ## Output Rule
-Present the 16-point blueprint in a compact table (<= 25 lines) before generating page code, then implement strictly against every locked decision.
+Present the 16-point blueprint in a compact table (<= 25 lines) before generating page code, enforce at most **1 `heavy`** technique per viewport (`light`/`medium`/`heavy` budget from `craft-standards.md`), and keep hero copy fail-safe visible if JavaScript fails.

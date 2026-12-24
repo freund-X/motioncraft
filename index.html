@@ -63,11 +63,61 @@
       <a href="#scroll-lab">Scroll</a>
       <a href="#micro-lab">Micro-UI</a>
       <a href="#shader-lab">Shaders</a>
+      <a href="#spatial-lab">Spatial</a>
+      <a href="#themes-lab">Themes</a>
       <a href="#concepts-lab">Concepts</a>
     </nav>
     <span class="nav-telemetry" id="nav-telemetry">LIGHT · IDLE</span>
     <a href="#install-kit" class="nav-cta">Get Kit ↓</a>
+    <button
+      type="button"
+      class="nav-burger"
+      id="nav-burger"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+    >
+      <span class="nav-burger__line nav-burger__line--top" aria-hidden="true"></span>
+      <span class="nav-burger__line nav-burger__line--bot" aria-hidden="true"></span>
+    </button>
   </header>
+
+  <!-- Mobile Navigation Drawer (theme-polarity-aware glass overlay) -->
+  <div
+    class="mobile-drawer"
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+    inert
+  >
+    <div class="mobile-drawer__backdrop" data-mobile-close></div>
+    <div class="mobile-drawer__panel" data-lenis-prevent>
+      <div class="mobile-drawer__meta">
+        <span class="mobile-drawer__eyebrow">09 INTERACTIVE LABS</span>
+        <span class="mobile-drawer__theme" id="mobile-drawer-theme">LIGHT MODE</span>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Mobile chapters">
+        <a class="mobile-drawer__link" href="#typography"><span class="mobile-drawer__num">01</span><span class="mobile-drawer__title">Kinetic Typography</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#ease-lab"><span class="mobile-drawer__num">02</span><span class="mobile-drawer__title">Ease &amp; Spring Lab</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#smooothy-lab"><span class="mobile-drawer__num">03</span><span class="mobile-drawer__title">Smooothy Slider</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#scroll-lab"><span class="mobile-drawer__num">04</span><span class="mobile-drawer__title">Scroll Choreography</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#micro-lab"><span class="mobile-drawer__num">05</span><span class="mobile-drawer__title">Micro-Interactions</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#shader-lab"><span class="mobile-drawer__num">06</span><span class="mobile-drawer__title">Shader Studio</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#spatial-lab"><span class="mobile-drawer__num">07</span><span class="mobile-drawer__title">Spatial 2D &amp; 3D</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#themes-lab"><span class="mobile-drawer__num">08</span><span class="mobile-drawer__title">Signature Themes</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+        <a class="mobile-drawer__link" href="#concepts-lab"><span class="mobile-drawer__num">09</span><span class="mobile-drawer__title">Living Concepts</span><span class="mobile-drawer__arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a class="mobile-drawer__cta" href="#install-kit">Get Free Universal Kit ↓</a>
+        <div class="mobile-drawer__ext">
+          <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener">★ Star on GitHub</a>
+          <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- ================================================================
@@ -256,6 +306,33 @@
             </div>
           </article>
         </div>
+
+        <!-- 4th Typography Beat: Blur-to-Crisp Streaming Text Reveal -->
+        <article class="panel blur-stream-card" style="margin-top: 22px;">
+          <div class="blur-stream-head">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+              <h3 style="margin: 0;">Blur-to-Crisp Streaming Text</h3>
+              <span class="pill-tag pill-tag--accent" id="stream-status-pill">READY · 0.042s STAGGER</span>
+            </div>
+            <div class="controls-row" style="margin-top: 0;">
+              <button type="button" class="toggle-chip is-active" data-stream-preset="reasoning">AI Reasoning</button>
+              <button type="button" class="toggle-chip" data-stream-preset="editorial">Editorial Note</button>
+              <button type="button" class="toggle-chip" data-stream-preset="shader">Shader Spec</button>
+              <button type="button" class="btn btn--sm btn--primary" id="replay-stream-btn">Replay Stream</button>
+            </div>
+          </div>
+
+          <div class="typo-stage typo-stage--interactive blur-stream-stage" id="blur-stream-stage" data-cursor-zone="CLICK TO STREAM" role="button" tabindex="0" aria-label="Click to replay blur-to-crisp streaming text">
+            <span class="stage-live-cue"><span class="stage-live-dot"></span>Click stage</span>
+            <p class="blur-stream-output" id="blur-stream-output" aria-live="polite"></p>
+          </div>
+
+          <div class="cap-row">
+            <span class="cap-badge"><b>Drawn with:</b> CSS Filter + GSAP</span>
+            <span class="cap-badge"><b>Responds to:</b> Scroll · Click</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1085,6 +1162,8 @@
                 <button type="button" class="toggle-chip" data-shader-preset="aurora">Fluid GLSL Aurora</button>
                 <button type="button" class="toggle-chip" data-shader-preset="halftone">Halftone Matrix</button>
                 <button type="button" class="toggle-chip" data-shader-preset="horizon">Specular Horizon</button>
+                <button type="button" class="toggle-chip" data-shader-preset="reeded">Reeded Glass Lens</button>
+                <button type="button" class="toggle-chip" data-shader-preset="dither">1-Bit Bayer Dither</button>
               </div>
               <div class="palette-swatch-row" id="shader-palettes">
                 <button type="button" class="toggle-chip" data-shader-palette="tide">
@@ -1122,18 +1201,345 @@
               </div>
             </div>
           </div>
+
+          <div class="cap-row cap-row--dark">
+            <span class="cap-badge"><b>Drawn with:</b> WebGL GLSL · Canvas 2D</span>
+            <span class="cap-badge"><b>Responds to:</b> Pointer · Idle Drift</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CHAPTER 07 (DARK): LIVING WEBSITE CONCEPTS ("WHAT'S POSSIBLE")
+         CHAPTER 07 (LIGHT): SPATIAL 2D WALL, 3D CARD ARC & EXPLODED LAYERS
          ================================================================ -->
-    <section id="concepts-lab" class="band band--dark" data-theme-section="dark" style="margin-top: 28px;">
+    <section id="spatial-lab" class="band band--light" data-theme-section="light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">07 · Spatial 2D Wall &amp; 3D Card Arc</span>
+            <h2>Endless panning &amp; CSS 3D depth</h2>
+            <p class="lead">
+              Zero Three.js weight: an infinite 2D parallax wall built on <code>damp()</code> + <code>symmetricMod()</code>,
+              plus a pure CSS 3D Fanned Card Arc and Z-Axis Exploded Layer stack.
+            </p>
+          </div>
+          <div class="controls-row" style="margin-top: 0;">
+            <button type="button" class="btn btn--sm" data-open-recipe="spatial">2D Wall Code &lt;/&gt;</button>
+            <button type="button" class="btn btn--sm" data-open-recipe="arc-explode">3D Arc Code &lt;/&gt;</button>
+          </div>
+        </div>
+
+        <!-- Lab 7A: Infinite 2D Parallax Spatial Wall -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="spatial-head">
+            <div>
+              <h3>Infinite 2D Spatial Parallax Wall</h3>
+              <p style="color: var(--muted); font-size: 0.88rem; margin: 4px 0 0;">
+                Drag endlessly in any direction across 3 parallax depth planes with zero cloned DOM nodes.
+              </p>
+            </div>
+            <div class="controls-row" style="margin-top: 0;">
+              <span class="pill-tag" id="spatial-hud">X: 0 · Y: 0 · DRIFT ON</span>
+              <button type="button" class="toggle-chip is-active" id="spatial-drift-btn" aria-pressed="true">Auto-Drift: ON</button>
+              <button type="button" class="btn btn--sm" id="spatial-reset-btn">Center View</button>
+            </div>
+          </div>
+
+          <div class="spatial-wall-viewport" id="spatial-wall-viewport" data-cursor-zone="DRAG 2D" aria-label="Infinite 2D draggable parallax gallery"></div>
+
+          <div class="cap-row">
+            <span class="cap-badge"><b>Drawn with:</b> DOM + CSS translate3d</span>
+            <span class="cap-badge"><b>Responds to:</b> 2D Drag · Auto-Drift</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+        </div>
+
+        <!-- Lab 7B: CSS 3D Fanned Card Arc & Z-Axis Exploded Layers -->
+        <div class="panel">
+          <div class="spatial-head">
+            <div class="spatial-mode-tabs" role="tablist" aria-label="3D spatial mode">
+              <button type="button" class="ease-mode-btn is-active" data-spatial-mode="arc" role="tab" aria-selected="true">3D Fanned Card Arc</button>
+              <button type="button" class="ease-mode-btn" data-spatial-mode="explode" role="tab" aria-selected="false">Z-Axis Exploded Layers</button>
+            </div>
+            <div class="controls-row" id="arc-controls-row" style="margin-top: 0; min-width: 220px;">
+              <div class="control-field">
+                <label for="arc-spread"><span>Arc Spread</span><span id="arc-spread-val">20°</span></label>
+                <input id="arc-spread" type="range" min="10" max="36" step="1" value="20" />
+              </div>
+            </div>
+            <div class="controls-row" id="explode-controls-row" style="margin-top: 0; min-width: 220px; display: none;">
+              <div class="control-field">
+                <label for="explode-depth"><span>Explode Depth</span><span id="explode-depth-val">68%</span></label>
+                <input id="explode-depth" type="range" min="0" max="100" step="2" value="68" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 1: 3D Fanned Card Arc -->
+          <div class="arc-stage" id="spatial-mode-arc">
+            <button type="button" class="arc-card" data-arc-card>
+              <img src="./assets/images/slide-01-architecture.jpg" alt="Travertine atrium" loading="lazy" />
+              <span>01 · Atrium</span>
+            </button>
+            <button type="button" class="arc-card" data-arc-card>
+              <img src="./assets/images/slide-03-hardware.jpg" alt="Brushed aluminum dial" loading="lazy" />
+              <span>02 · Hardware</span>
+            </button>
+            <button type="button" class="arc-card is-focused" data-arc-card>
+              <img src="./assets/images/cinema-pavilion.jpg" alt="Twilight coastal pavilion" loading="lazy" />
+              <span>03 · Solstice</span>
+            </button>
+            <button type="button" class="arc-card" data-arc-card>
+              <img src="./assets/images/slide-05-prisms.jpg" alt="Dichroic glass prisms" loading="lazy" />
+              <span>04 · Optics</span>
+            </button>
+            <button type="button" class="arc-card" data-arc-card>
+              <img src="./assets/images/slide-06-gallery.jpg" alt="Curved white staircase" loading="lazy" />
+              <span>05 · Gallery</span>
+            </button>
+          </div>
+
+          <!-- Mode 2: Z-Axis Exploded Layers -->
+          <div class="explode-stage" id="spatial-mode-explode" style="display: none;">
+            <div class="explode-viewport">
+              <div class="explode-rig">
+                <button type="button" class="explode-layer explode-layer--crystal is-selected" data-explode-layer="0">
+                  <span>01 · Optical Crystal</span>
+                  <small>Anti-reflective glass</small>
+                </button>
+                <button type="button" class="explode-layer explode-layer--dial" data-explode-layer="1">
+                  <span>02 · Calibration Dial</span>
+                  <small>Tabular-nums indices</small>
+                </button>
+                <button type="button" class="explode-layer explode-layer--logic" data-explode-layer="2">
+                  <span>03 · Motion Logic</span>
+                  <small>GSAP + Lenis tick sync</small>
+                </button>
+                <button type="button" class="explode-layer explode-layer--base" data-explode-layer="3">
+                  <span>04 · Anodized Chassis</span>
+                  <small>CNC 6061 base frame</small>
+                </button>
+              </div>
+            </div>
+            <div class="explode-info">
+              <span class="eyebrow" style="margin-bottom: 6px;">Click any plane to inspect</span>
+              <p id="explode-layer-readout" style="margin: 0; font-size: 0.92rem; line-height: 1.55;">
+                01 · Optical Crystal — Top sapphire anti-reflective glass lens refracting ambient studio highlights.
+              </p>
+            </div>
+          </div>
+
+          <div class="cap-row">
+            <span class="cap-badge"><b>Drawn with:</b> Pure CSS 3D Perspective</span>
+            <span class="cap-badge"><b>Responds to:</b> Hover · Click · Sliders</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 08 (LIGHT): SIGNATURE STYLE THEMES (VINYL + ESPRESSO)
+         ================================================================ -->
+    <section id="themes-lab" class="band band--light" data-theme-section="light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">08 · Original Signature Style Themes</span>
+            <h2>Tactile archival worlds, built free</h2>
+            <p class="lead">
+              Two original motion themes reimagined for zero-cost CSS 3D, SVG fractal-noise ink masks,
+              and procedural Canvas 2D — inspired by analog listening bars and ceremonial espresso bars.
+            </p>
+          </div>
+          <div class="controls-row" style="margin-top: 0;">
+            <button type="button" class="btn btn--sm" data-open-recipe="theme-vinyl">Vinyl Crate Prompt &lt;/&gt;</button>
+            <button type="button" class="btn btn--sm" data-open-recipe="theme-spiral">Espresso Spiral Prompt &lt;/&gt;</button>
+          </div>
+        </div>
+
+        <!-- Lab 8A: KISSA GROOVE — 3D Vinyl LP Listening Crate -->
+        <div class="vinyl-stage" id="vinyl-stage" tabindex="0" aria-label="Kissa Groove 3D Vinyl LP crate">
+          <div class="vinyl-stage__grain" aria-hidden="true"></div>
+
+          <header class="vinyl-head">
+            <span class="vinyl-head__meta">ARCHIVE · 1974–1987</span>
+            <div class="vinyl-head__brand">
+              <span class="vinyl-head__jp">喫茶グルーヴ</span>
+              <span class="vinyl-head__en">KISSA GROOVE</span>
+            </div>
+            <span class="vinyl-head__meta" id="vinyl-counter">01 / 08</span>
+          </header>
+
+          <div class="vinyl-tabs" id="vinyl-genre-tabs" role="tablist" aria-label="Filter vinyl crate by genre">
+            <span class="vinyl-tabs__ind" id="vinyl-tabs-ind" aria-hidden="true"></span>
+            <button type="button" class="vinyl-tabs__btn is-active" data-vinyl-genre="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="jazz" role="tab" aria-selected="false">Jazz</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="ambient" role="tab" aria-selected="false">Ambient</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="soul" role="tab" aria-selected="false">Soul</button>
+            <button type="button" class="vinyl-tabs__btn" data-vinyl-genre="electronic" role="tab" aria-selected="false">Electronic</button>
+          </div>
+
+          <div class="vinyl-shelf-wrap">
+            <div class="vinyl-shelf" id="vinyl-shelf"></div>
+            <div class="vinyl-shelf-ledge" aria-hidden="true"></div>
+          </div>
+
+          <footer class="vinyl-foot">
+            <div class="vinyl-caption">
+              <div class="vinyl-caption__mask"><span id="vinyl-caption-title">Midnight Kissa</span></div>
+              <div class="vinyl-caption__mask"><span class="vinyl-caption__jp" id="vinyl-caption-jp">深夜の喫茶 · Haru Sato Quartet</span></div>
+              <div class="vinyl-caption__meta" id="vinyl-caption-meta">KG-014 · JAZZ · 1974 · 33⅓ RPM</div>
+            </div>
+            <div class="vinyl-actions">
+              <button type="button" class="vinyl-audio-btn" id="vinyl-audio-btn" aria-pressed="false">♪ Lo-Fi Tone: OFF</button>
+              <button type="button" class="vinyl-arrow" id="vinyl-prev" aria-label="Previous record">←</button>
+              <button type="button" class="vinyl-arrow" id="vinyl-next" aria-label="Next record">→</button>
+              <button type="button" class="vinyl-inspect-btn" id="vinyl-inspect-btn">Inspect Pressing / 盤面を見る</button>
+            </div>
+          </footer>
+
+          <div class="cap-row vinyl-caps">
+            <span class="cap-badge"><b>Drawn with:</b> Pure CSS 3D Prisms · SVG Ink Mask</span>
+            <span class="cap-badge"><b>Responds to:</b> Click · Drag · Arrows · Tabs</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+
+          <!-- Pressing Detail Sheet (organic SVG turbulence ink-bleed reveal) -->
+          <div class="vinyl-detail" id="vinyl-detail-sheet" role="dialog" aria-modal="true" aria-label="Vinyl pressing details" aria-hidden="true" inert>
+            <div class="vinyl-detail__backdrop" data-vinyl-close></div>
+            <div class="vinyl-detail__sheet" data-lenis-prevent>
+              <button type="button" class="vinyl-detail__close" id="vinyl-detail-close" aria-label="Close pressing details">✕</button>
+              <div class="vinyl-detail__copy">
+                <span class="vinyl-detail__jp" id="vinyl-detail-jp" data-vinyl-reveal>深夜の喫茶 · KG-014</span>
+                <h3 id="vinyl-detail-title" data-vinyl-reveal>Midnight Kissa</h3>
+                <p class="vinyl-detail__artist" id="vinyl-detail-artist" data-vinyl-reveal>Haru Sato Quartet · 1974</p>
+                <p class="vinyl-detail__specs" id="vinyl-detail-specs" data-vinyl-reveal>33⅓ RPM · 180g Virgin Vinyl</p>
+                <p class="vinyl-detail__notes" id="vinyl-detail-notes" data-vinyl-reveal></p>
+                <div class="vinyl-detail__tracks" id="vinyl-detail-tracks" data-vinyl-reveal></div>
+              </div>
+              <div class="vinyl-detail__art" aria-hidden="true">
+                <svg viewBox="0 0 400 400" class="vinyl-ink-svg">
+                  <defs>
+                    <filter id="vinyl-ink-filter" x="-20%" y="-20%" width="140%" height="140%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="11" result="noise"/>
+                      <feDisplacementMap in="SourceGraphic" in2="noise" scale="95"/>
+                    </filter>
+                    <mask id="vinyl-ink-mask">
+                      <g filter="url(#vinyl-ink-filter)">
+                        <circle cx="110" cy="135" r="0" fill="#fff"/>
+                        <circle cx="272" cy="120" r="0" fill="#fff"/>
+                        <circle cx="200" cy="220" r="0" fill="#fff"/>
+                        <circle cx="295" cy="295" r="0" fill="#fff"/>
+                        <circle cx="118" cy="295" r="0" fill="#fff"/>
+                      </g>
+                    </mask>
+                  </defs>
+                  <rect width="400" height="400" fill="#E3D9C8" rx="8"/>
+                  <image id="vinyl-detail-cover-img" href="./assets/images/vinyl-01-midnight-kissa.jpg" width="400" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#vinyl-ink-mask)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 8B: UMBER & STEAM — Ceremonial Espresso Spiral & Orbital Ring -->
+        <div class="panel spiral-panel">
+          <div class="spiral-controls">
+            <div class="ease-mode-tabs" role="tablist" aria-label="Espresso spiral sequence stage">
+              <button type="button" class="ease-mode-btn is-active" data-spiral-stage="0">01 · Pour</button>
+              <button type="button" class="ease-mode-btn" data-spiral-stage="1">02 · Vortex</button>
+              <button type="button" class="ease-mode-btn" data-spiral-stage="2">03 · Tasting Notes</button>
+              <button type="button" class="ease-mode-btn" data-spiral-stage="3">04 · Orbital Ring</button>
+            </div>
+            <div class="spiral-controls__right">
+              <div class="control-field spiral-scrubber-field">
+                <label for="spiral-scrubber"><span>Sequence Scrub</span><span id="spiral-progress-val">0%</span></label>
+                <input id="spiral-scrubber" type="range" min="0" max="100" step="1" value="0" />
+              </div>
+              <button type="button" class="toggle-chip" id="spiral-autoplay-btn" aria-pressed="false">Auto-Play Sequence</button>
+            </div>
+          </div>
+
+          <div class="spiral-stage" id="spiral-stage">
+            <canvas id="spiral-vortex-canvas" aria-hidden="true"></canvas>
+
+            <!-- Stage 1: Hero Pour -->
+            <div class="spiral-hero-layer" id="spiral-hero-layer">
+              <div class="spiral-brand">UMBER &amp; STEAM</div>
+              <div class="spiral-hero-copy">
+                <h3>STEEP IN<br/>SPIRALS.</h3>
+                <p>93°C · 9 BAR · 28 SEC</p>
+              </div>
+            </div>
+
+            <!-- Stage 2: Hollow Mega Vortex Word -->
+            <div class="spiral-mega" id="spiral-mega-word" aria-hidden="true">VORTEX</div>
+
+            <!-- Stage 3: Radial Tasting Callouts -->
+            <div class="spiral-callouts" id="spiral-callouts" aria-hidden="true">
+              <span class="spiral-callout spiral-callout--tl">WASHED ETHIOPIA</span>
+              <span class="spiral-callout spiral-callout--tr">TIGER-STRIPE CREMA</span>
+              <span class="spiral-callout spiral-callout--bl">BERGAMOT &amp; CACAO</span>
+              <span class="spiral-callout spiral-callout--br">ROASTED 48H</span>
+            </div>
+
+            <!-- Stage 4: Iris-Revealed Orbital Bag Ring -->
+            <div class="spiral-ring-layer" id="spiral-ring-layer">
+              <div class="spiral-ring__head">UMBER &amp; STEAM</div>
+
+              <!-- Glowing orbital SVG ribbon + curved neighbor textPath labels -->
+              <svg class="spiral-orbital-svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <path id="spiral-curve-left" d="M 65 142 Q 235 42 405 84"/>
+                  <path id="spiral-curve-right" d="M 595 84 Q 765 42 935 142"/>
+                </defs>
+                <ellipse cx="500" cy="232" rx="340" ry="118" fill="none" stroke="rgba(182,118,68,0.28)" stroke-width="18"/>
+                <ellipse cx="500" cy="232" rx="340" ry="118" fill="none" stroke="rgba(218,166,112,0.52)" stroke-width="2.2"/>
+                <text class="spiral-curve-text"><textPath href="#spiral-curve-left" startOffset="50%" text-anchor="middle" id="spiral-lbl-left">Sidamo · Jasmine</textPath></text>
+                <text class="spiral-curve-text"><textPath href="#spiral-curve-right" startOffset="50%" text-anchor="middle" id="spiral-lbl-right">Tarrazú · Honey / Citrus</textPath></text>
+              </svg>
+
+              <!-- Depth-of-field bokeh beans -->
+              <span class="spiral-bean spiral-bean--1" aria-hidden="true"></span>
+              <span class="spiral-bean spiral-bean--2" aria-hidden="true"></span>
+              <span class="spiral-bean spiral-bean--3" aria-hidden="true"></span>
+
+              <!-- Vertical double-concentric pagination dots -->
+              <div class="spiral-dots" id="spiral-dots" role="tablist" aria-label="Select coffee origin"></div>
+
+              <!-- 5 Orbital coffee bags -->
+              <div class="spiral-ring-track" id="spiral-ring-track"></div>
+
+              <div class="spiral-ring__foot">
+                <div>
+                  <div class="spiral-active-name" id="spiral-active-name">Huila · Caramel &amp; Cocoa</div>
+                  <div class="spiral-active-meta" id="spiral-active-meta">Medium Roast · Single Origin</div>
+                </div>
+                <button type="button" class="spiral-taste-btn" id="spiral-taste-btn">Taste the Spiral →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-row">
+            <span class="cap-badge"><b>Drawn with:</b> Canvas 2D Vortex · clip-path Iris · SVG textPath</span>
+            <span class="cap-badge"><b>Responds to:</b> Scrub · Stage Pills · Origin Dots · Auto-Play</span>
+            <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CHAPTER 09 (DARK): LIVING WEBSITE CONCEPTS ("WHAT'S POSSIBLE")
+         ================================================================ -->
+    <section id="concepts-lab" class="band band--dark band--curved-dark" data-theme-section="dark" style="margin-top: 28px;">
       <div class="container">
         <div class="section-header" style="margin-bottom: 24px;">
           <div>
-            <span class="eyebrow" style="color: var(--accent-alt);">07 · Living Website Concepts · Real Imagery + Motion</span>
+            <span class="eyebrow" style="color: var(--accent-alt);">09 · Living Website Concepts · Real Imagery + Motion</span>
             <h2>What's possible, at a glance</h2>
             <p class="lead">
               Hover each real-world editorial, architectural, and product concept to feel its signature motion,
@@ -1246,13 +1652,88 @@
             </div>
           </article>
 
-          <!-- Card 6: Inline Universal Agent Kit Card -->
+          <!-- Concept 6: KINETA (Hover-Inflate Mega-Typography) -->
+          <article class="concept-card" data-concept-cat="hero">
+            <div class="concept-preview concept-kineta">
+              <div class="concept-kineta__word" aria-label="KINETA">
+                <span data-kineta-letter>K</span><span data-kineta-letter>I</span><span data-kineta-letter>N</span><span data-kineta-letter>E</span><span data-kineta-letter>T</span><span data-kineta-letter>A</span>
+              </div>
+              <span class="concept-hover-pill">Hover-Inflate Type · Elastic</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">KINETA</div>
+                <div class="concept-meta__cat">Typography · Elastic Hover Puff</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-kineta" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 7: NOCTURNE (Cursor Ink-Hole Spotlight Reveal) -->
+          <article class="concept-card" data-concept-cat="spatial">
+            <div class="concept-preview concept-nocturne" data-nocturne-stage>
+              <div class="concept-nocturne__base" aria-hidden="true">NOCTURNE</div>
+              <div class="concept-nocturne__reveal" aria-hidden="true">
+                <img src="./assets/images/cinema-pavilion.jpg" alt="Twilight glass pavilion revealed by spotlight" loading="lazy" />
+              </div>
+              <span class="concept-hover-pill">Cursor Ink-Hole · Spotlight</span>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">NOCTURNE</div>
+                <div class="concept-meta__cat">Portfolio · Radial Mask Reveal</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-nocturne" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Concept 8: AERO DRIFT (Colorway Flood Configurator) -->
+          <article class="concept-card" data-concept-cat="product">
+            <div class="concept-preview concept-aero" data-aero-stage style="--aero-accent: #D95B38;">
+              <div class="concept-aero__flood" aria-hidden="true"></div>
+              <span class="concept-aero__bgword" aria-hidden="true">AERO</span>
+              <span class="concept-aero__badge" data-aero-label>AERO · CLAY</span>
+              <svg class="concept-aero__shoe" viewBox="0 0 320 170" aria-label="Sculptural minimalist running sneaker">
+                <ellipse cx="160" cy="148" rx="112" ry="11" fill="rgba(0,0,0,0.18)"/>
+                <!-- Ribbed Sculpted Midsole -->
+                <path d="M36 118 C48 134 114 140 198 136 C250 134 282 124 292 108 L280 96 C236 108 164 112 44 102 Z" fill="#F6F4EF" stroke="#1E1E22" stroke-opacity="0.16" stroke-width="1.5"/>
+                <!-- Dynamic Air Unit Accent -->
+                <path d="M56 122 C88 128 132 128 158 124 L154 114 C122 117 86 116 58 112 Z" fill="var(--aero-accent, #D95B38)"/>
+                <!-- Chalk Knit Upper -->
+                <path d="M44 102 L68 50 C88 64 124 68 154 44 L172 64 C206 78 250 86 286 96 L280 100 C222 112 132 114 44 102 Z" fill="#EAE6DE" stroke="#1E1E22" stroke-opacity="0.2" stroke-width="1.5"/>
+                <!-- Dynamic Heel Clip & Side Swoosh Accent -->
+                <path d="M54 98 L68 54 L86 64 L78 102 Z" fill="var(--aero-accent, #D95B38)" opacity="0.92"/>
+                <path d="M126 94 Q188 92 238 82 L226 96 Q174 102 120 100 Z" fill="var(--aero-accent, #D95B38)" opacity="0.92"/>
+                <!-- Laces & Eyelet ribs -->
+                <g stroke="#2C2C32" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+                  <line x1="168" y1="62" x2="180" y2="56"/>
+                  <line x1="184" y1="69" x2="196" y2="62"/>
+                  <line x1="201" y1="76" x2="213" y2="69"/>
+                </g>
+              </svg>
+              <div class="concept-aero__swatches" role="group" aria-label="Choose sneaker colorway">
+                <button type="button" class="aero-swatch is-active" data-aero-color="#D95B38" data-aero-name="CLAY" aria-label="Solar Clay" aria-pressed="true" style="background: #D95B38;"></button>
+                <button type="button" class="aero-swatch" data-aero-color="#2856C8" data-aero-name="COBALT" aria-label="Cobalt Ice" aria-pressed="false" style="background: #2856C8;"></button>
+                <button type="button" class="aero-swatch" data-aero-color="#4E7A51" data-aero-name="MOSS" aria-label="Matcha Moss" aria-pressed="false" style="background: #4E7A51;"></button>
+                <button type="button" class="aero-swatch" data-aero-color="#1B1C20" data-aero-name="NOIR" aria-label="Obsidian" aria-pressed="false" style="background: #1B1C20;"></button>
+              </div>
+            </div>
+            <div class="concept-meta">
+              <div>
+                <div class="concept-meta__title">AERO DRIFT</div>
+                <div class="concept-meta__cat">Configurator · Colorway Flood</div>
+              </div>
+              <button type="button" class="concept-free-badge" data-open-recipe="concept-aero" data-open-tab="prompt">Free · Prompt →</button>
+            </div>
+          </article>
+
+          <!-- Card 9: Inline Universal Agent Kit Card -->
           <article class="concept-studio-card" data-concept-cat="all">
             <div>
               <span class="eyebrow" style="color: #7ee8ff; margin-bottom: 10px;">Universal AI Skill Kit · $0</span>
               <h3>Use Motion Craft in Antigravity, Claude Code, Codex &amp; Grok Build.</h3>
               <p style="margin: 10px 0 0; font-size: 0.88rem; color: rgba(245, 244, 240, 0.72);">
-                Zero paywalls. Download the complete 9-skill bundle (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>plugin.json</code>, <code>.claude-plugin/</code>) or copy the 16-Point Blueprint prompt.
+                Zero paywalls. Download the complete 12-skill bundle (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>plugin.json</code>, <code>.claude-plugin/</code>) or copy the 16-Point Blueprint prompt.
               </p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
@@ -1293,10 +1774,10 @@
       <div class="container">
         <div class="install-grid">
           <div>
-            <span class="eyebrow" style="color: var(--accent-alt);">Decided Before You Code · Universal Kit v1.1 · $0</span>
+            <span class="eyebrow" style="color: var(--accent-alt);">Decided Before You Code · Universal Kit v1.3 · $0</span>
             <h2 style="max-width: 18ch;">Any AI coding agent builds it. Motion Craft gives it the blueprint.</h2>
             <p class="lead" style="color: rgba(245, 244, 240, 0.74);">
-              Download one lightweight ZIP containing all <strong>9 modular <code>SKILL.md</code> skills</strong>, ready-to-drop code examples,
+              Download one lightweight ZIP containing all <strong>12 modular <code>SKILL.md</code> skills</strong>, ready-to-drop code examples,
               <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>plugin.json</code>, <code>.claude-plugin/</code>, and the <code>motion-director</code> agent.
             </p>
             <div class="controls-row" style="margin-top: 24px;">
@@ -1317,7 +1798,7 @@
             </div>
             <div class="blueprint-pills" aria-label="16-point blueprint pillars">
               <span class="blueprint-pill">MIT Open Source</span>
-              <span class="blueprint-pill">9 Modular Skills</span>
+              <span class="blueprint-pill">12 Modular Skills</span>
               <span class="blueprint-pill">AGENTS.md + CLAUDE.md</span>
               <span class="blueprint-pill">Antigravity + Claude Plugin</span>
               <span class="blueprint-pill">Codex &amp; Grok Build Ready</span>
@@ -1336,11 +1817,11 @@
               <button type="button" class="btn btn--sm btn--primary" id="copy-install-cmd-btn">Copy Steps</button>
             </div>
             <p class="install-card__summary" id="install-agent-summary">
-              Native plugin bundle — extract into your global Antigravity plugins folder to enable all 9 skills, guardrails, and the motion-director agent automatically.
+              Native plugin bundle — extract into your global Antigravity plugins folder to enable all 12 skills, guardrails, and the motion-director agent automatically.
             </p>
             <pre class="code-preview" id="install-agent-code"></pre>
             <div class="install-card__foot" id="install-agent-files">
-              Included: plugin.json · rules/AGENTS.md · agents/motion-director.md · skills/* (9)
+              Included: plugin.json · rules/AGENTS.md · agents/motion-director.md · skills/* (12)
             </div>
           </div>
         </div>

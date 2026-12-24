@@ -22,7 +22,7 @@ $mime = @{
   ".zip"  = "application/zip"
 }
 
-Write-Host "Awwwards Motion Playground running at $prefix (Ctrl+C to stop)"
+Write-Host "Motion Craft Playground running at $prefix (Ctrl+C to stop)"
 try {
   while ($listener.IsListening) {
     $ctx = $listener.GetContext()

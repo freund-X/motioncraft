@@ -1,8 +1,15 @@
 /**
  * Zero-Dependency Atmospheric Shader & Canvas Studio (Inspired by Scrolltide)
- * Each palette now carries its OWN complete visual identity (primary accent, secondary accent,
- * high-contrast ink-on-accent, and curated display typography) so Motion Craft's orange never
- * clashes with Lime+Teal, Magenta+Gold, or Silver+Bone themes.
+ * 6 live presets:
+ *  - "nebula"   : Dual-Tone Particle Nebula (Canvas 2D)
+ *  - "aurora"   : Fluid GLSL Aurora Mesh (Raw WebGL fragment shader)
+ *  - "halftone" : Interactive Halftone Dot Matrix (Canvas 2D)
+ *  - "horizon"  : Liquid Specular Horizon (Canvas 2D)
+ *  - "reeded"   : Reeded / Fluted Glass Refraction + Clear Cursor Lens (Raw WebGL texture shader)
+ *  - "dither"   : 1-Bit Ordered 4x4 Bayer Dither Morphing Orb (Canvas 2D)
+ *
+ * Each palette carries its OWN complete visual identity (accent, secondary, ink-on-accent,
+ * display typography) so Motion Craft's brand orange never clashes with other themes.
  */
 
 export const SHADER_PALETTES = {
@@ -98,6 +105,65 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
+const REEDED_FRAG_SRC = `
+precision mediump float;
+uniform sampler2D uTex;
+uniform vec2 uRes;
+uniform float uImgAspect;
+uniform float uTime;
+uniform vec2 uMouse;
+uniform float uIntensity;
+uniform vec3 uRimColor;
+
+vec2 coverUv(vec2 uv, float canvasAspect, float imgAspect) {
+  vec2 scale = vec2(1.0);
+  if (canvasAspect > imgAspect) scale.y = imgAspect / canvasAspect;
+  else scale.x = canvasAspect / imgAspect;
+  return (uv - 0.5) * scale + 0.5;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float aspect = uRes.x / max(uRes.y, 1.0);
+
+  vec2 d = (uv - uMouse) * vec2(aspect, 1.0);
+  float dist = length(d);
+  float lensRadius = 0.23;
+  float lensMask = 1.0 - smoothstep(lensRadius - 0.045, lensRadius + 0.025, dist);
+
+  float ribs = mix(14.0, 42.0, clamp(uIntensity, 0.2, 1.4) / 1.4);
+  float flutePhase = uv.x * ribs * 6.2831853 + sin(uTime * 0.75 + uv.y * 2.1) * 0.38;
+  float refractAmt = sin(flutePhase) * 0.019 * uIntensity * (1.0 - lensMask);
+  float spec = pow(max(0.0, cos(flutePhase)), 6.0) * 0.14 * (1.0 - lensMask);
+
+  vec2 baseUv = coverUv(uv + vec2(refractAmt, 0.0), aspect, uImgAspect);
+  vec2 rUv = coverUv(uv + vec2(refractAmt * 1.32, 0.0), aspect, uImgAspect);
+  vec2 bUv = coverUv(uv + vec2(refractAmt * 0.70, 0.0), aspect, uImgAspect);
+
+  vec3 refracted = vec3(
+    texture2D(uTex, clamp(rUv, 0.0, 1.0)).r,
+    texture2D(uTex, clamp(baseUv, 0.0, 1.0)).g,
+    texture2D(uTex, clamp(bUv, 0.0, 1.0)).b
+  ) + spec * vec3(0.95, 0.98, 1.0);
+
+  vec3 sharp = texture2D(uTex, clamp(coverUv(uv, aspect, uImgAspect), 0.0, 1.0)).rgb;
+  float rim = exp(-pow((dist - lensRadius) / 0.013, 2.0)) * 0.52;
+  vec3 col = mix(refracted, sharp, lensMask) + uRimColor * rim;
+
+  // Keep subtle bottom-left readability depth for overlaid headline
+  float fade = smoothstep(0.0, 0.75, length((uv - vec2(0.18, 0.22)) * vec2(aspect, 1.0)));
+  col *= mix(0.68, 1.0, fade);
+
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const BAYER_4X4 = [
+  0, 8, 2, 10,
+  12, 4, 14, 6,
+  3, 11, 1, 9,
+  15, 7, 13, 5,
+];
+
 export function createShaderStudio(container, { onStatus } = {}) {
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -115,8 +181,18 @@ export function createShaderStudio(container, { onStatus } = {}) {
   const ctx = canvas2d.getContext("2d");
   const gl = canvasGl.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
 
+  // Offscreen buffer for crisp 1-bit Bayer dither
+  const ditherCanvas = document.createElement("canvas");
+  const ditherCtx = ditherCanvas.getContext("2d");
+  let ditherImgData = null;
+
   let glProg = null;
   let glLocs = null;
+  let glReededProg = null;
+  let glReededLocs = null;
+  let reededTex = null;
+  let reededImgAspect = 16 / 9;
+
   if (gl) {
     const compile = (type, src) => {
       const s = gl.createShader(type);
@@ -124,19 +200,25 @@ export function createShaderStudio(container, { onStatus } = {}) {
       gl.compileShader(s);
       return s;
     };
-    glProg = gl.createProgram();
-    gl.attachShader(glProg, compile(gl.VERTEX_SHADER, VERT_SRC));
-    gl.attachShader(glProg, compile(gl.FRAGMENT_SHADER, AURORA_FRAG_SRC));
-    gl.linkProgram(glProg);
-    gl.useProgram(glProg);
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const pos = gl.getAttribLocation(glProg, "aPos");
-    gl.enableVertexAttribArray(pos);
-    gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
 
+    const buildProg = (fragSrc) => {
+      const p = gl.createProgram();
+      gl.attachShader(p, compile(gl.VERTEX_SHADER, VERT_SRC));
+      gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fragSrc));
+      gl.linkProgram(p);
+      return p;
+    };
+
+    // Program 1: Fluid GLSL Aurora
+    glProg = buildProg(AURORA_FRAG_SRC);
+    const posAurora = gl.getAttribLocation(glProg, "aPos");
+    gl.useProgram(glProg);
+    gl.enableVertexAttribArray(posAurora);
+    gl.vertexAttribPointer(posAurora, 2, gl.FLOAT, false, 0, 0);
     glLocs = {
       uRes: gl.getUniformLocation(glProg, "uRes"),
       uTime: gl.getUniformLocation(glProg, "uTime"),
@@ -144,6 +226,42 @@ export function createShaderStudio(container, { onStatus } = {}) {
       uColorA: gl.getUniformLocation(glProg, "uColorA"),
       uColorB: gl.getUniformLocation(glProg, "uColorB"),
       uIntensity: gl.getUniformLocation(glProg, "uIntensity"),
+    };
+
+    // Program 2: Reeded Glass Refraction + Clear Cursor Lens
+    glReededProg = buildProg(REEDED_FRAG_SRC);
+    const posReeded = gl.getAttribLocation(glReededProg, "aPos");
+    gl.useProgram(glReededProg);
+    gl.enableVertexAttribArray(posReeded);
+    gl.vertexAttribPointer(posReeded, 2, gl.FLOAT, false, 0, 0);
+    glReededLocs = {
+      uTex: gl.getUniformLocation(glReededProg, "uTex"),
+      uRes: gl.getUniformLocation(glReededProg, "uRes"),
+      uImgAspect: gl.getUniformLocation(glReededProg, "uImgAspect"),
+      uTime: gl.getUniformLocation(glReededProg, "uTime"),
+      uMouse: gl.getUniformLocation(glReededProg, "uMouse"),
+      uIntensity: gl.getUniformLocation(glReededProg, "uIntensity"),
+      uRimColor: gl.getUniformLocation(glReededProg, "uRimColor"),
+    };
+
+    // Same-origin studio photography texture
+    reededTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, reededTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([14, 15, 20, 255]));
+
+    const texImg = new Image();
+    texImg.src = "./assets/images/studio-reel.jpg";
+    texImg.onload = () => {
+      reededImgAspect = texImg.naturalWidth / Math.max(texImg.naturalHeight, 1);
+      gl.bindTexture(gl.TEXTURE_2D, reededTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texImg);
+      if (cfg.preset === "reeded") drawOneFrame(0.016);
     };
   }
 
@@ -161,7 +279,7 @@ export function createShaderStudio(container, { onStatus } = {}) {
   let rafId = 0;
   let elapsed = 0;
   let lastNow = performance.now();
-  const pointer = { tx: 0.5, ty: 0.5, x: 0.5, y: 0.5 };
+  const pointer = { tx: 0.5, ty: 0.5, x: 0.5, y: 0.5, inside: false };
 
   const particles = Array.from({ length: 135 }, () => ({
     x: Math.random(),
@@ -174,8 +292,10 @@ export function createShaderStudio(container, { onStatus } = {}) {
     phase: Math.random() * Math.PI * 2,
   }));
 
+  const isGlPreset = () => (cfg.preset === "aurora" && Boolean(gl && glProg)) || (cfg.preset === "reeded" && Boolean(gl && glReededProg));
+
   const emitStatus = () => {
-    const engine = cfg.preset === "aurora" && gl ? "WEBGL GLSL" : "CANVAS 2D";
+    const engine = isGlPreset() ? "WEBGL GLSL" : "CANVAS 2D";
     const runState = reduced()
       ? "STATIC (REDUCED)"
       : isVisible
@@ -185,7 +305,7 @@ export function createShaderStudio(container, { onStatus } = {}) {
   };
 
   const syncCanvasVisibility = () => {
-    const useGl = cfg.preset === "aurora" && Boolean(gl && glProg);
+    const useGl = isGlPreset();
     canvasGl.style.display = useGl ? "block" : "none";
     canvas2d.style.display = useGl ? "none" : "block";
     emitStatus();
@@ -200,6 +320,11 @@ export function createShaderStudio(container, { onStatus } = {}) {
     canvas2d.width = Math.round(width * dpr2d);
     canvas2d.height = Math.round(height * dpr2d);
     ctx?.setTransform(dpr2d, 0, 0, dpr2d, 0, 0);
+
+    // Resize low-res Bayer dither buffer
+    ditherCanvas.width = Math.max(48, Math.round(width / 4));
+    ditherCanvas.height = Math.max(32, Math.round(height / 4));
+    ditherImgData = ditherCtx ? ditherCtx.createImageData(ditherCanvas.width, ditherCanvas.height) : null;
 
     if (gl) {
       const dprGl = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -335,6 +460,76 @@ export function createShaderStudio(container, { onStatus } = {}) {
     }
   };
 
+  // Preset 6: 1-Bit Ordered 4x4 Bayer Dither morphing between sphere & torus ring
+  const drawDither = (pal) => {
+    if (!ditherCtx || !ditherImgData) return;
+    const dw = ditherCanvas.width;
+    const dh = ditherCanvas.height;
+    const data = ditherImgData.data;
+    const [ar, ag, ab] = pal.aRgb;
+    const [br, bg, bb] = pal.bRgb;
+    const aspect = dw / Math.max(dh, 1);
+
+    const lx = (cfg.pointerReactive && pointer.inside ? pointer.x - 0.5 : Math.sin(elapsed * 0.65) * 0.35) * 1.8;
+    const ly = (cfg.pointerReactive && pointer.inside ? 0.5 - pointer.y : Math.cos(elapsed * 0.45) * 0.3) * 1.4;
+    const morph = 0.5 + 0.5 * Math.sin(elapsed * 0.85);
+    const rotA = elapsed * 0.7;
+    const cosA = Math.cos(rotA);
+    const sinA = Math.sin(rotA);
+
+    let idx = 0;
+    for (let y = 0; y < dh; y++) {
+      const ny = (0.5 - y / dh) * 2.0;
+      const by = (y & 3) * 4;
+      for (let x = 0; x < dw; x++) {
+        // Place hero sculpture slightly right of headline text
+        const nx = (x / dw - 0.62) * 2.0 * aspect;
+        const r = Math.hypot(nx, ny);
+
+        // Morphing shaded sphere <-> tilted Saturn/torus ring
+        const rx = nx * cosA - ny * sinA;
+        const ry = nx * sinA + ny * cosA;
+        const sphereMask = r < 0.74 ? Math.sqrt(Math.max(0, 0.74 * 0.74 - r * r)) / 0.74 : 0;
+        const ringDist = Math.abs(Math.hypot(rx * 0.82, ry * 1.65) - 0.88);
+        const ringMask = Math.max(0, 1 - ringDist / 0.14);
+
+        let lum = 0.04;
+        if (sphereMask > 0) {
+          const nz = sphereMask;
+          const dot = Math.max(0, (nx * lx + ny * ly + nz * 0.85) / 1.18);
+          lum = Math.max(lum, dot * 0.92 * cfg.intensity + (1 - nz) * 0.16 * morph);
+        }
+        if (ringMask > 0) {
+          const band = ringMask * (0.55 + 0.45 * morph);
+          lum = Math.max(lum, band * 0.82 * cfg.intensity);
+        }
+        // Subtle ambient halo
+        lum += Math.exp(-r * 2.2) * 0.18 * cfg.intensity;
+
+        const threshold = (BAYER_4X4[by + (x & 3)] + 0.5) / 16.0;
+        const on = lum > threshold;
+
+        if (on) {
+          const useB = nx > 0.08 + Math.sin(elapsed * 0.5) * 0.18;
+          data[idx++] = useB ? br : ar;
+          data[idx++] = useB ? bg : ag;
+          data[idx++] = useB ? bb : ab;
+          data[idx++] = 255;
+        } else {
+          data[idx++] = 7;
+          data[idx++] = 8;
+          data[idx++] = 12;
+          data[idx++] = 255;
+        }
+      }
+    }
+
+    ditherCtx.putImageData(ditherImgData, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(ditherCanvas, 0, 0, width, height);
+    ctx.imageSmoothingEnabled = true;
+  };
+
   const drawAuroraGl = (pal) => {
     if (!gl || !glProg) {
       drawHorizon(pal);
@@ -354,14 +549,38 @@ export function createShaderStudio(container, { onStatus } = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
+  const drawReededGl = (pal) => {
+    if (!gl || !glReededProg || !reededTex) {
+      drawHorizon(pal);
+      return;
+    }
+    const usePointer = cfg.pointerReactive && pointer.inside;
+    const mx = usePointer ? pointer.x : 0.56 + Math.sin(elapsed * 0.65) * 0.18;
+    const my = usePointer ? 1.0 - pointer.y : 0.52 + Math.cos(elapsed * 0.48) * 0.14;
+
+    gl.useProgram(glReededProg);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, reededTex);
+    gl.uniform1i(glReededLocs.uTex, 0);
+    gl.uniform2f(glReededLocs.uRes, canvasGl.width, canvasGl.height);
+    gl.uniform1f(glReededLocs.uImgAspect, reededImgAspect);
+    gl.uniform1f(glReededLocs.uTime, elapsed);
+    gl.uniform2f(glReededLocs.uMouse, mx, my);
+    gl.uniform1f(glReededLocs.uIntensity, cfg.intensity);
+    gl.uniform3fv(glReededLocs.uRimColor, pal.aGl);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
   const drawOneFrame = (dt) => {
-    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5);
-    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5);
-    const pal = SHADER_PALETTES[cfg.palette] || SHADER_PALETTES.tide;
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 6);
+    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 6);
+    const pal = SHADER_PALETTES[cfg.palette] || SHADER_PALETTES.emerald;
 
     if (cfg.preset === "aurora") drawAuroraGl(pal);
+    else if (cfg.preset === "reeded") drawReededGl(pal);
     else if (cfg.preset === "halftone") drawHalftone(pal);
     else if (cfg.preset === "horizon") drawHorizon(pal);
+    else if (cfg.preset === "dither") drawDither(pal);
     else drawNebula(dt, pal);
   };
 
@@ -386,11 +605,13 @@ export function createShaderStudio(container, { onStatus } = {}) {
 
   const onPointerMove = (e) => {
     const r = container.getBoundingClientRect();
+    pointer.inside = true;
     pointer.tx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(r.width, 1)));
     pointer.ty = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(r.height, 1)));
   };
 
   const onPointerLeave = () => {
+    pointer.inside = false;
     pointer.tx = 0.5;
     pointer.ty = 0.5;
   };

@@ -1,8 +1,8 @@
 ﻿{
   "name": "motion-craft",
   "displayName": "Motion Craft",
-  "version": "1.1.0",
-  "description": "Zero-cost studio-grade design blueprints, scroll choreography, section transitions, atmospheric shaders, physics sliders, kinetic typography, and micro-interactions using GSAP, Lenis, Smooothy, WebGL, and native CSS.",
+  "version": "1.3.0",
+  "description": "Zero-cost studio-grade design blueprints, 12 modular skills covering scroll choreography, tactile 3D vinyl/archive themes, SVG ink masks, frame sequences, interactive 3D/physics, section transitions, atmospheric shaders, physics sliders, kinetic typography, and micro-interactions.",
   "homepage": "https://freund-x.github.io/motioncraft/",
   "repository": "https://github.com/freund-X/motioncraft",
   "logo": "assets/logo.png",

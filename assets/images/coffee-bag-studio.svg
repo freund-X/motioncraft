@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460">
+  <defs>
+    <linearGradient id="pouchBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D2C0AA"/>
+      <stop offset="16%" stop-color="#EFE6DA"/>
+      <stop offset="52%" stop-color="#F6F0E7"/>
+      <stop offset="84%" stop-color="#E4D6C4"/>
+      <stop offset="100%" stop-color="#C8B29A"/>
+    </linearGradient>
+    <linearGradient id="pouchShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(78,52,32,0.06)"/>
+      <stop offset="12%" stop-color="rgba(255,255,255,0.2)"/>
+      <stop offset="84%" stop-color="rgba(78,52,32,0.08)"/>
+      <stop offset="100%" stop-color="rgba(58,36,20,0.26)"/>
+    </linearGradient>
+    <linearGradient id="crimp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CBB69D"/>
+      <stop offset="50%" stop-color="#ECE2D4"/>
+      <stop offset="100%" stop-color="#BDA68B"/>
+    </linearGradient>
+    <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DFD7CC"/>
+      <stop offset="32%" stop-color="#F9F6F2"/>
+      <stop offset="78%" stop-color="#EBE4DA"/>
+      <stop offset="100%" stop-color="#C7BDB0"/>
+    </linearGradient>
+    <radialGradient id="crema" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#D69E67"/>
+      <stop offset="58%" stop-color="#8B542E"/>
+      <stop offset="100%" stop-color="#3F2414"/>
+    </radialGradient>
+    <radialGradient id="contact" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(42,26,16,0.34)"/>
+      <stop offset="70%" stop-color="rgba(42,26,16,0.08)"/>
+      <stop offset="100%" stop-color="rgba(42,26,16,0)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft grounded studio contact shadows -->
+  <ellipse cx="164" cy="416" rx="116" ry="20" fill="url(#contact)"/>
+  <ellipse cx="268" cy="422" rx="64" ry="13" fill="url(#contact)"/>
+
+  <!-- Stand-up Kraft Foil Coffee Pouch -->
+  <g>
+    <!-- Main pouch body silhouette -->
+    <path d="M72 48 L256 48 L266 108 L262 396 Q262 414 236 416 L92 416 Q66 414 66 396 L62 108 Z" fill="url(#pouchBody)"/>
+    <path d="M72 48 L256 48 L266 108 L262 396 Q262 414 236 416 L92 416 Q66 414 66 396 L62 108 Z" fill="url(#pouchShade)"/>
+
+    <!-- Side gusset creases -->
+    <path d="M76 92 L82 408" stroke="rgba(90,62,40,0.14)" stroke-width="1.5"/>
+    <path d="M252 92 L246 408" stroke="rgba(90,62,40,0.14)" stroke-width="1.5"/>
+
+    <!-- Heat-sealed top crimp band -->
+    <rect x="68" y="34" width="192" height="32" rx="5" fill="url(#crimp)"/>
+    <line x1="68" y1="54" x2="260" y2="54" stroke="rgba(92,64,42,0.22)" stroke-width="1.5"/>
+    <line x1="74" y1="42" x2="254" y2="42" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+    <!-- Tear notches -->
+    <path d="M68 62 L75 65 L68 68 Z" fill="#C4B099"/>
+    <path d="M260 62 L253 65 L260 68 Z" fill="#C4B099"/>
+
+    <!-- Embossed degassing valve -->
+    <circle cx="164" cy="126" r="18" fill="rgba(214,198,178,0.5)" stroke="rgba(120,88,60,0.24)" stroke-width="1.5"/>
+    <circle cx="164" cy="126" r="10" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+    <circle cx="164" cy="126" r="2.2" fill="rgba(96,68,44,0.35)"/>
+
+    <!-- Minimal embossed pouch wordmark -->
+    <text x="164" y="198" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="1.2" fill="#3B2719">UMBER</text>
+    <text x="164" y="224" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" letter-spacing="1.6" fill="#5A3D29">&amp; STEAM</text>
+    <line x1="128" y1="238" x2="200" y2="238" stroke="#8B5E3C" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="164" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.2" fill="#6F513B">SMALL BATCH · ROASTERY</text>
+
+    <!-- Bottom blank label inset outline (DOM badge sits smoothly near lower band) -->
+    <rect x="86" y="280" width="156" height="84" rx="10" fill="rgba(255,255,255,0.28)" stroke="rgba(120,86,58,0.16)" stroke-width="1"/>
+  </g>
+
+  <!-- Ceramic Espresso Cup (foreground right) -->
+  <g transform="translate(216, 306)">
+    <!-- Handle -->
+    <path d="M84 36 C108 36 110 74 78 78" fill="none" stroke="#E8E0D5" stroke-width="10" stroke-linecap="round"/>
+    <path d="M84 36 C108 36 110 74 78 78" fill="none" stroke="rgba(110,85,65,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Cup vessel -->
+    <path d="M12 20 L92 20 C90 76 78 108 52 110 C26 108 14 76 12 20 Z" fill="url(#cupGrad)"/>
+    <!-- Rim + espresso surface -->
+    <ellipse cx="52" cy="20" rx="40" ry="11" fill="#F8F5F0" stroke="rgba(120,96,74,0.18)" stroke-width="1"/>
+    <ellipse cx="52" cy="21" rx="34" ry="8" fill="url(#crema)"/>
+    <ellipse cx="44" cy="19" rx="10" ry="2.2" fill="rgba(248,224,192,0.45)"/>
+  </g>
+</svg>

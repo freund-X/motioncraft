@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="charcoal" cx="42%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#282522"/>
+      <stop offset="58%" stop-color="#151412"/>
+      <stop offset="100%" stop-color="#0B0A09"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1D08A"/>
+      <stop offset="35%" stop-color="#C69747"/>
+      <stop offset="72%" stop-color="#7D5821"/>
+      <stop offset="100%" stop-color="#E6C070"/>
+    </linearGradient>
+    <radialGradient id="hornBell" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFE6A8"/>
+      <stop offset="28%" stop-color="#C79646"/>
+      <stop offset="68%" stop-color="#3C2A12"/>
+      <stop offset="100%" stop-color="#0E0B08"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="21" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g" result="a">
+        <feFuncA type="linear" slope="0.09"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="a" mode="overlay"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <rect width="600" height="600" fill="url(#charcoal)"/>
+
+    <!-- Concentric acoustic basalt ripples -->
+    <g fill="none" stroke-linecap="round">
+      <circle cx="300" cy="300" r="244" stroke="#B5893D" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="300" cy="300" r="210" stroke="#F0D49B" stroke-opacity="0.12" stroke-width="1"/>
+      <circle cx="300" cy="300" r="176" stroke="#B5893D" stroke-opacity="0.22" stroke-width="1.5"/>
+      <circle cx="300" cy="300" r="142" stroke="#F0D49B" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="300" cy="300" r="108" stroke="#B5893D" stroke-opacity="0.34" stroke-width="1.5"/>
+      <circle cx="300" cy="300" r="74" stroke="#FFE29E" stroke-opacity="0.28" stroke-width="1.2"/>
+    </g>
+
+    <!-- Sculptural brushed brass horn curve -->
+    <path d="M126 472 C152 380 210 318 282 288 C326 270 358 214 358 142 C412 162 466 226 462 308 C458 386 396 420 336 426 C272 434 218 452 174 500 Z" fill="url(#brass)" opacity="0.92"/>
+    <ellipse cx="386" cy="288" rx="92" ry="126" transform="rotate(-18 386 288)" fill="url(#hornBell)" stroke="#F6DBA0" stroke-opacity="0.5" stroke-width="2"/>
+    <ellipse cx="378" cy="288" rx="46" ry="72" transform="rotate(-18 378 288)" fill="#0D0B09" opacity="0.88"/>
+    <circle cx="372" cy="288" r="14" fill="url(#brass)"/>
+
+    <!-- Specular glint -->
+    <path d="M294 188 Q 372 132 444 218" fill="none" stroke="#FFF2CC" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Minimal sleeve accent bars -->
+    <line x1="48" y1="54" x2="132" y2="54" stroke="#D1A654" stroke-width="2"/>
+    <circle cx="52" cy="542" r="5" fill="#D1A654"/>
+    <line x1="68" y1="542" x2="180" y2="542" stroke="#F4EDE1" stroke-opacity="0.28" stroke-width="1"/>
+    <rect x="0" y="0" width="14" height="600" fill="#000" fill-opacity="0.32"/>
+  </g>
+</svg>

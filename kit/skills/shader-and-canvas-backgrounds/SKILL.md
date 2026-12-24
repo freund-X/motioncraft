@@ -12,12 +12,14 @@ description: >-
 
 Deliver Scrolltide-grade atmospheric backgrounds with **0 KB of paid libraries** using pure Canvas 2D or raw WebGL fragment shaders.
 
-## Four Signature Presets
+## Six Signature Presets
 
 1. **Dual-Tone Particle Nebula (Canvas 2D):** Warm coral/amber radial bloom on the left + electric cyan bloom on the right over obsidian ink, layered with softly drifting depth-sorted luminous dust that shifts subtly with pointer parallax. See [dual-tone-nebula.js](./examples/dual-tone-nebula.js).
 2. **Fluid Aurora Mesh (Raw WebGL GLSL):** Fullscreen triangle (`gl.TRIANGLES`, 3 vertices — zero vertex buffer boilerplate) evaluating layered organic sine/cosine interference bands mixed with smooth specular highlights. See [glsl-aurora-shader.js](./examples/glsl-aurora-shader.js).
 3. **Interactive Halftone Dot Matrix (Canvas 2D):** Calibrated grid of dots whose radius and luminance ripple radially outward from pointer coordinates and scroll velocity.
 4. **Liquid Specular Horizon (Canvas 2D / CSS):** Low-intensity radial horizon glow rising from deep black above footers or dark CTA sections — pairs effortlessly with 1px top-edge specular card rims.
+5. **Reeded / Fluted Glass Refraction + Clear Cursor Lens (Raw WebGL):** Renders real photography (`TEXTURE_2D`, `UNPACK_FLIP_Y_WEBGL = true`, cover-fit aspect UVs) through breathing vertical fluted ribs with subtle R/G/B chromatic split, opening a crisp undistorted circular lens around the pointer (gently wandering when idle). See [reeded-glass-lens.js](./examples/reeded-glass-lens.js).
+6. **1-Bit Ordered 4×4 Bayer Dither (Canvas 2D):** Renders a shaded low-resolution morphing 3D sphere/torus offscreen (`width / 4 × height / 4`, drawn back with `imageSmoothingEnabled = false`) and thresholds pixels through a 4×4 Bayer matrix into crisp high-contrast 1-bit palette tones.
 
 ## Non-Negotiable Performance & A11y Guardrails
 1. **DPR Cap:** Clamp `Math.min(window.devicePixelRatio || 1, 1.75)` (use `<= 1.5` for fullscreen fragment shaders) so 4K/Retina laptops stay at 60–120fps.

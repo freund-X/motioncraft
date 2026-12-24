@@ -36,6 +36,10 @@ Typography carries 80% of the perceived polish on Awwwards sites. Favor crisp ma
 - Ideal for active slide titles, telemetry readouts, or hoverable navigation codes.
 - Progressively lock characters left-to-right over `300ms–500ms` while cycling unresolved slots through a restrained glyph set (`"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"`), preserving string length to avoid horizontal layout jitter (`font-variant-numeric: tabular-nums` or monospace).
 
+## 5. Blur-to-Crisp Streaming Text Reveal (AI / Editorial Pattern)
+- Wrap each word in an inline-block span initialized at `opacity: 0; filter: blur(10px); transform: translateY(6px);` and stagger cleanly to `opacity: 1; filter: blur(0px); transform: translateY(0px);` (`duration: 0.48`, `stagger: 0.045`, `ease: "power2.out"`).
+- Clear `filter` after completion so settled text stays GPU-crisp; under `prefers-reduced-motion: reduce`, render all words immediately at `opacity: 1; filter: none;`.
+
 ## Code & Font References
 - See [text-reveals-and-odometer.js](./examples/text-reveals-and-odometer.js) for ready-to-adapt implementations of all four patterns with `prefers-reduced-motion` fallbacks.
 - See [typography-pairings.md](./references/typography-pairings.md) for 6 curated \$0 Awwwards-caliber font pairings (Google Fonts + Fontshare) and motion-safe runtime font-swap rules.

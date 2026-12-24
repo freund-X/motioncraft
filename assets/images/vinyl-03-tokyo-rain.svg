@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071212"/>
+      <stop offset="55%" stop-color="#0E1C1C"/>
+      <stop offset="100%" stop-color="#090D10"/>
+    </linearGradient>
+    <radialGradient id="emerald1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#17D4AD" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#0E9F83" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0E9F83" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vermilion1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF6A4A" stop-opacity="0.9"/>
+      <stop offset="48%" stop-color="#E04A32" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#E04A32" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD479" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFD479" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flute" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.48)"/>
+      <stop offset="28%" stop-color="rgba(255,255,255,0.14)"/>
+      <stop offset="52%" stop-color="rgba(255,255,255,0.03)"/>
+      <stop offset="80%" stop-color="rgba(0,0,0,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.18)"/>
+    </linearGradient>
+    <pattern id="ribbedGlass" width="24" height="600" patternUnits="userSpaceOnUse">
+      <rect width="24" height="600" fill="url(#flute)"/>
+      <line x1="0" y1="0" x2="0" y2="600" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    </pattern>
+    <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#night)"/>
+
+  <!-- Wet midnight bokeh columns -->
+  <g filter="url(#blurGlow)">
+    <ellipse cx="145" cy="240" rx="110" ry="220" fill="url(#emerald1)"/>
+    <ellipse cx="420" cy="300" rx="120" ry="240" fill="url(#vermilion1)"/>
+    <ellipse cx="290" cy="430" rx="140" ry="130" fill="url(#emerald1)" opacity="0.65"/>
+    <ellipse cx="260" cy="170" rx="90" ry="90" fill="url(#amber1)"/>
+    <ellipse cx="485" cy="135" rx="75" ry="75" fill="url(#amber1)" opacity="0.6"/>
+  </g>
+
+  <!-- Crisp neon horizontal horizon reflections -->
+  <g opacity="0.5">
+    <rect x="64" y="294" width="170" height="4" rx="2" fill="#46F5D1"/>
+    <rect x="330" y="318" width="190" height="4" rx="2" fill="#FF7B59"/>
+    <rect x="190" y="422" width="220" height="2" fill="#FFFFFF" opacity="0.4"/>
+  </g>
+
+  <!-- Ribbed architectural glass overlay -->
+  <rect width="600" height="600" fill="url(#ribbedGlass)" opacity="0.88"/>
+
+  <!-- Subtle diagonal rain sheen -->
+  <g stroke="#E9FFF9" stroke-opacity="0.16" stroke-width="1.2">
+    <line x1="90" y1="60" x2="90" y2="180"/>
+    <line x1="210" y1="140" x2="210" y2="310"/>
+    <line x1="354" y1="88" x2="354" y2="240"/>
+    <line x1="474" y1="220" x2="474" y2="380"/>
+  </g>
+
+  <!-- Spine shadow edge -->
+  <rect x="0" y="0" width="14" height="600" fill="#000" fill-opacity="0.28"/>
+  <rect x="14" y="0" width="1.5" height="600" fill="#FFF" fill-opacity="0.1"/>
+</svg>

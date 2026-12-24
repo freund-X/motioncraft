@@ -23,6 +23,8 @@ import {
   ensureStylesheet,
 } from "./fonts.js";
 import { createShaderStudio, SHADER_PALETTES } from "./shaders.js";
+import { mountSpatialWall, initArcAndExplodeLab } from "./spatial.js";
+import { initSignatureThemes, initExtraConcepts } from "./themes.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin);
 
@@ -68,15 +70,20 @@ function showToast(msg) {
 let lenisInstance = null;
 let marqueeTween = null;
 let hideCursorBubble = () => {};
+let closeMobileNav = null;
 
 function initFoundation() {
   const root = document.documentElement;
   const telemetryEl = document.getElementById("nav-telemetry");
+  const drawerThemeEl = document.getElementById("mobile-drawer-theme");
   const sections = gsap.utils.toArray("[data-theme-section]");
 
   const updateTelemetryBadge = () => {
-    if (!telemetryEl) return;
     const theme = (root.dataset.navTheme || "light").toUpperCase();
+    if (drawerThemeEl) {
+      drawerThemeEl.textContent = `${theme} MODE`;
+    }
+    if (!telemetryEl) return;
     const dir =
       root.dataset.scrollingStarted === "true"
         ? (root.dataset.scrollingDirection || "down").toUpperCase()
@@ -155,12 +162,141 @@ function initFoundation() {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
+      if (anchor.closest("#mobile-nav-drawer")) {
+        closeMobileNav?.({ restoreFocus: false });
+      }
       if (lenisInstance) lenisInstance.scrollTo(target, { offset: -16 });
       else target.scrollIntoView({ behavior: "smooth" });
     });
   });
 
   if (sections[0]) applyTheme(sections[0]);
+}
+
+function initMobileNav() {
+  const burger = document.getElementById("nav-burger");
+  const drawer = document.getElementById("mobile-nav-drawer");
+  if (!burger || !drawer) return;
+
+  const backdrop = drawer.querySelector(".mobile-drawer__backdrop");
+  const panel = drawer.querySelector(".mobile-drawer__panel");
+  const links = gsap.utils.toArray(".mobile-drawer__link", drawer);
+  const footer = drawer.querySelector(".mobile-drawer__footer");
+  const staggerItems = footer ? [...links, footer] : links;
+
+  let isOpen = false;
+  let activeTl = null;
+
+  const getFocusable = () => {
+    const inside = Array.from(
+      panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+    return [burger, ...inside];
+  };
+
+  const openMenu = () => {
+    if (isOpen) return;
+    isOpen = true;
+    activeTl?.kill();
+
+    document.documentElement.dataset.mobileMenu = "open";
+    document.documentElement.classList.add("is-menu-open");
+    drawer.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    drawer.removeAttribute("inert");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Close navigation menu");
+    hideCursorBubble();
+    lenisInstance?.stop();
+
+    gsap.killTweensOf([backdrop, panel, ...staggerItems]);
+
+    if (prefersReduced()) {
+      gsap.set([backdrop, panel, ...staggerItems], { opacity: 1, y: 0, scale: 1 });
+      return;
+    }
+
+    gsap.set(backdrop, { opacity: 0 });
+    gsap.set(panel, { opacity: 0, y: -12, scale: 0.97 });
+    gsap.set(staggerItems, { opacity: 0, y: 10 });
+
+    activeTl = gsap.timeline();
+    activeTl
+      .to(backdrop, { opacity: 1, duration: 0.24, ease: "power2.out" }, 0)
+      .to(panel, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out" }, 0)
+      .to(
+        staggerItems,
+        { opacity: 1, y: 0, duration: 0.3, stagger: 0.032, ease: "power3.out" },
+        0.06
+      );
+  };
+
+  const closeMenu = ({ restoreFocus = true, instant = false } = {}) => {
+    if (!isOpen) return;
+    isOpen = false;
+    activeTl?.kill();
+
+    delete document.documentElement.dataset.mobileMenu;
+    document.documentElement.classList.remove("is-menu-open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open navigation menu");
+    lenisInstance?.start();
+
+    const finalize = () => {
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("inert", "");
+      if (restoreFocus) {
+        burger.focus({ preventScroll: true });
+      }
+    };
+
+    gsap.killTweensOf([backdrop, panel, ...staggerItems]);
+
+    if (instant || prefersReduced()) {
+      gsap.set([backdrop, panel], { opacity: 0 });
+      finalize();
+      return;
+    }
+
+    activeTl = gsap.timeline({ onComplete: finalize });
+    activeTl
+      .to(backdrop, { opacity: 0, duration: 0.2, ease: "power2.in" }, 0)
+      .to(panel, { opacity: 0, y: -8, scale: 0.98, duration: 0.2, ease: "power2.in" }, 0);
+  };
+
+  closeMobileNav = closeMenu;
+
+  burger.addEventListener("click", () => (isOpen ? closeMenu() : openMenu()));
+  backdrop?.addEventListener("click", () => closeMenu());
+
+  document.addEventListener("keydown", (e) => {
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = getFocusable();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  window.matchMedia("(min-width: 921px)").addEventListener("change", (e) => {
+    if (e.matches && isOpen) {
+      closeMenu({ restoreFocus: false, instant: true });
+    }
+  });
 }
 
 /* ============================================================================
@@ -449,6 +585,70 @@ function initTypographyLab() {
 
   // Initialize digits cleanly if reduced motion is on
   if (prefersReduced()) updateOdometer();
+
+  // 4th Beat: Blur-to-Crisp Streaming Text Reveal
+  const streamStage = document.getElementById("blur-stream-stage");
+  const streamOut = document.getElementById("blur-stream-output");
+  const streamPill = document.getElementById("stream-status-pill");
+  const streamBtns = [...document.querySelectorAll("[data-stream-preset]")];
+  const STREAM_TEXTS = {
+    reasoning: "Analyzing grid rhythm, optical kerning, and easing inertia — composing 11 zero-cost motion skills ready for instant export.",
+    editorial: "Quiet typography earns attention before a single pixel moves. Mask cleanly, respect descenders, and choreograph with restraint.",
+    shader: "Compiling raw WebGL fluted glass refraction with chromatic RGB split, clear pointer lens, and 1.5x DPR thermal protection.",
+  };
+  let activeStreamKey = "reasoning";
+
+  const playStream = (key = activeStreamKey) => {
+    if (!streamOut) return;
+    activeStreamKey = key;
+    streamBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.streamPreset === key));
+    const text = STREAM_TEXTS[key] || STREAM_TEXTS.reasoning;
+    const words = text.split(" ");
+    streamOut.innerHTML = words.map((w) => `<span class="blur-stream-word">${w}</span>`).join(" ");
+    const els = streamOut.querySelectorAll(".blur-stream-word");
+
+    if (prefersReduced()) {
+      gsap.set(els, { opacity: 1, y: 0, filter: "none" });
+      if (streamPill) streamPill.textContent = "STATIC · REDUCED MOTION";
+      return;
+    }
+
+    if (streamPill) streamPill.textContent = "STREAMING · BLUR → CRISP";
+    gsap.fromTo(
+      els,
+      { opacity: 0, y: 8, filter: "blur(9px)" },
+      {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.48,
+        stagger: 0.042,
+        ease: "power2.out",
+        overwrite: true,
+        clearProps: "filter,transform",
+        onComplete: () => {
+          if (streamPill) streamPill.textContent = "SETTLED · 0.042s STAGGER";
+        },
+      }
+    );
+  };
+
+  streamBtns.forEach((btn) => btn.addEventListener("click", () => playStream(btn.dataset.streamPreset)));
+  document.getElementById("replay-stream-btn")?.addEventListener("click", () => playStream(activeStreamKey));
+  bindStageActivation(streamStage, () => {
+    const keys = Object.keys(STREAM_TEXTS);
+    const next = keys[(keys.indexOf(activeStreamKey) + 1) % keys.length];
+    playStream(next);
+  });
+
+  if (streamStage) {
+    ScrollTrigger.create({
+      trigger: streamStage,
+      start: "top 86%",
+      once: true,
+      onEnter: () => playStream(activeStreamKey),
+    });
+  }
 }
 
 /* ============================================================================
@@ -1330,6 +1530,18 @@ function initShaderLab() {
       sub: "Sweeping translucent obsidian waves rising out of a soft radial bloom — built for bold dark CTAs and footers.",
       cta: "Launch Horizon →",
     },
+    reeded: {
+      label: "Reeded Glass + Clear Cursor Lens",
+      titleHtml: 'Refracted <span class="shader-accent-word">Reeded Glass</span> lens.',
+      sub: "Real studio photography distorted through breathing vertical flutes with chromatic split and a crisp cursor-tracking clear lens.",
+      cta: "Move Lens →",
+    },
+    dither: {
+      label: "1-Bit Ordered 4×4 Bayer Dither",
+      titleHtml: 'Crisp <span class="shader-accent-word">1-Bit Dither</span> geometry.',
+      sub: "Low-resolution morphing sphere and Saturn ring lit by your pointer, thresholded cleanly through a 4×4 Bayer matrix.",
+      cta: "Inspect Dither →",
+    },
   };
 
   // Preload matching theme fonts quietly when a palette needs them
@@ -1485,8 +1697,8 @@ function initUniversalInstaller() {
   const GUIDES = {
     antigravity: {
       summary:
-        "Native Antigravity plugin — clone from GitHub (or unzip the kit) into your global plugins folder to activate all 9 skills, guardrails, and the motion-director agent immediately.",
-      files: "Uses: kit/plugin.json · rules/AGENTS.md · agents/motion-director.md · skills/* (9)",
+        "Native Antigravity plugin — clone from GitHub (or unzip the kit) into your global plugins folder to activate all 12 skills, guardrails, and the motion-director agent immediately.",
+      files: "Uses: kit/plugin.json · rules/AGENTS.md · agents/motion-director.md · skills/* (12)",
       code: `# Clone directly from GitHub
 git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
 cp -r /tmp/mc/kit ~/.gemini/config/plugins/motion-craft
@@ -1496,8 +1708,8 @@ Expand-Archive motion-craft-kit.zip "$env:USERPROFILE\\.gemini\\config\\plugins\
     },
     claude: {
       summary:
-        "Claude Code native support — includes .claude-plugin/plugin.json, CLAUDE.md guardrails, all 9 SKILL.md skills, and the motion-director subagent.",
-      files: "Uses: kit/.claude-plugin/plugin.json · CLAUDE.md · skills/* (9) · agents/motion-director.md",
+        "Claude Code native support — includes .claude-plugin/plugin.json, CLAUDE.md guardrails, all 12 SKILL.md skills, and the motion-director subagent.",
+      files: "Uses: kit/.claude-plugin/plugin.json · CLAUDE.md · skills/* (12) · agents/motion-director.md",
       code: `# Clone & install into your project
 git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
 cp /tmp/mc/kit/CLAUDE.md ./CLAUDE.md
@@ -1506,7 +1718,7 @@ mkdir -p .claude && cp -r /tmp/mc/kit/skills /tmp/mc/kit/agents .claude/`,
     codex: {
       summary:
         "OpenAI Codex CLI reads root AGENTS.md automatically and discovers every SKILL.md inside .agents/skills/ or ~/.codex/skills/.",
-      files: "Uses: kit/AGENTS.md · skills/* (9 modular SKILL.md folders + examples)",
+      files: "Uses: kit/AGENTS.md · skills/* (12 modular SKILL.md folders + examples)",
       code: `# Per-project (works in any Git repo)
 git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
 cp /tmp/mc/kit/AGENTS.md ./AGENTS.md
@@ -1517,7 +1729,7 @@ mkdir -p .agents/skills && cp -r /tmp/mc/kit/skills/* .agents/skills/
     grokbuild: {
       summary:
         "Grok Build reads AGENTS.md at your project root and can reference every SKILL.md recipe and example file on demand.",
-      files: "Uses: kit/AGENTS.md · skills/* (9 modular recipes + React/Vanilla examples)",
+      files: "Uses: kit/AGENTS.md · skills/* (12 modular recipes + React/Vanilla examples)",
       code: `# Clone & drop into your project workspace
 git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
 cp /tmp/mc/kit/AGENTS.md ./AGENTS.md
@@ -1723,13 +1935,46 @@ function initFontSwitcher() {
    BOOTSTRAP
    ============================================================================ */
 initFoundation();
+initMobileNav();
 initFontSwitcher();
 initTypographyLab();
 initEaseVisualizer();
 initSmooothyPlayground();
 initScrollChoreography();
 initMicroInteractions();
+/* ============================================================================
+   7C2. CHAPTER 07: SPATIAL 2D WALL & 3D CARD ARC / EXPLODED LAYERS
+   ============================================================================ */
+function initSpatialLab() {
+  const viewport = document.getElementById("spatial-wall-viewport");
+  const hud = document.getElementById("spatial-hud");
+  const driftBtn = document.getElementById("spatial-drift-btn");
+  const resetBtn = document.getElementById("spatial-reset-btn");
+
+  if (viewport) {
+    let driftOn = true;
+    const wall = mountSpatialWall(viewport, {
+      onTelemetry: ({ x, y, drift }) => {
+        if (hud) hud.textContent = `X: ${x} · Y: ${y} · ${drift ? "DRIFT ON" : "PAUSED"}`;
+      },
+    });
+    driftBtn?.addEventListener("click", () => {
+      driftOn = !driftOn;
+      driftBtn.classList.toggle("is-active", driftOn);
+      driftBtn.setAttribute("aria-pressed", String(driftOn));
+      driftBtn.textContent = `Auto-Drift: ${driftOn ? "ON" : "OFF"}`;
+      wall?.setAutoDrift(driftOn);
+    });
+    resetBtn?.addEventListener("click", () => wall?.resetView());
+  }
+
+  initArcAndExplodeLab();
+}
+
 initShaderLab();
+initSpatialLab();
+initSignatureThemes();
+initExtraConcepts();
 initConceptsShowcase();
 initUniversalInstaller();
 initRecipeDrawer();

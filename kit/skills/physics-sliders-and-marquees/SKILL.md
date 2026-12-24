@@ -36,6 +36,11 @@ Why Smooothy stands out:
 - **Scroll-Velocity Acceleration:** Track Lenis scroll `velocity` and temporarily boost a GSAP `timeScale` tween (`gsap.to(marqueeTween, { timeScale: 1 + Math.abs(velocity) * 0.25, duration: 0.3, overwrite: true })`), returning to `1` (or reversing direction to `-1` when scrolling up).
 - **Radial Card Arc:** Arrange cards around a large off-center circle (`transform-origin: 50% 180%`, evenly distributed `rotate(calc(var(--i) * var(--step)))`) inside a clipped hero stage, rotating the parent container continuously and accelerating with scroll velocity.
 
+## 4. Infinite 2D Spatial Parallax Wall (Zero-Clone Panning Canvas)
+- Extend frame-rate-independent `damp()` and `symmetricMod(value, base)` into **two axes (`x`, `y`)** over a virtual wrapping tile (`wrapW × wrapH`).
+- Assign each card a depth multiplier (`0.68` background, `1.0` mid, `1.32` foreground) so pointer dragging drifts layers at authentic parallax speeds without cloning DOM nodes.
+- Lock `document.body.classList.add("is-dragging-slider")` (`user-select: none`) during active drags, suppress accidental link clicks after `>8px` movement, and pause RAF offscreen via `IntersectionObserver`.
+
 ## Verification Checklist
 - Dragging a slide containing an `<a>` link never triggers accidental navigation.
 - Infinite loop shows zero seam jump at desktop (`1440px`), tablet, and mobile widths.

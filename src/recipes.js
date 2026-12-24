@@ -40,7 +40,8 @@ Implement:
 1. Hero SplitText overflow line-mask reveal with descender-safe 0.2em bottom mask padding.
 2. Section heading Block-Mask Sweep (duration: ${state.blockDuration ?? 0.36}s, mask color: ${state.blockColor ?? "#ff4d2e"}, transform-origin flip left -> right).
 3. Rolling 0-9 vertical tabular-nums odometer for pricing/KPIs with expo.out easing.
-4. Full prefers-reduced-motion fallback.`,
+4. Blur-to-Crisp streaming text reveal (word-by-word opacity 0->1 + filter blur(10px)->0px, cleared on settle).
+5. Full prefers-reduced-motion fallback.`,
     },
     ease: {
       title: "Ease & Spring Visualizer Export",
@@ -250,6 +251,132 @@ mountFluidAurora(canvas, { colorA: [1.0, 0.24, 0.6], colorB: [1.0, 0.83, 0.23] }
       prompt: `Use the Motion Craft plugin (design-blueprint-first + shader-and-canvas-backgrounds + kinetic-typography).
 Build a creative-tech landing page ("PRISMA LABS") combining a DPR-capped raw WebGL Fluid Aurora hero with refractive studio photography:
 - Character-scramble telemetry labels, magnetic dual-layer rolling pill CTAs, 1px top-edge specular glow cards, and full prefers-reduced-motion static fallbacks.`,
+    },
+    spatial: {
+      title: "Infinite 2D Spatial Parallax Wall (Zero-Clone)",
+      badge: "DOM + damp() + symmetricMod()",
+      notes: "Extends Smooothy's 1D wrapping math to X and Y across 3 depth planes with body user-select lock during drags and IntersectionObserver pausing.",
+      code: `import { damp, symmetricMod } from "./spring-math.js";
+
+// Wrap each card independently inside wrapW x wrapH with depth multiplier
+const px = symmetricMod(item.x + currentX * item.depth - vw * 0.5, wrapW) + vw * 0.5 - item.w * 0.5;
+const py = symmetricMod(item.y + currentY * item.depth - vh * 0.5, wrapH) + vh * 0.5 - item.h * 0.5;
+el.style.transform = \`translate3d(\${px.toFixed(1)}px, \${py.toFixed(1)}px, 0)\`;
+
+// Smooth pointer velocity with frame-rate-independent exponential damping
+currentX = damp(currentX, targetX, 7, dt);
+currentY = damp(currentY, targetY, 7, dt);`,
+      prompt: `Use the Motion Craft plugin (physics-sliders-and-marquees).
+Build an infinite 2D draggable parallax gallery wall:
+- Arrange 8-12 art-directed photographic cards across 3 depth multipliers (0.68, 1.0, 1.32).
+- Wrap positions seamlessly using 2D symmetricMod() over a virtual tile with frame-rate-independent damp().
+- Lock body user-select during drags, pause RAF offscreen via IntersectionObserver, and add a Center View reset control.`,
+    },
+    "arc-explode": {
+      title: "CSS 3D Fanned Card Arc & Z-Axis Exploded Layers",
+      badge: "Pure CSS 3D · Zero WebGL Weight",
+      notes: "Delivers tactile 3D showcase depth using GPU perspective, rotateY, and translateZ — ideal before reaching for Three.js.",
+      code: `// 3D Fanned Card Arc
+const rel = i - activeIndex;
+card.style.transform = \`translate3d(\${tx}px, \${ty}px, \${-Math.abs(rel) * 58}px) rotateY(\${-rel * spreadDeg}deg)\`;
+
+// Z-Axis Exploded Layers (inside rotateX(54deg) rotateZ(-28deg) rig)
+const gap = (explodePct / 100) * 54;
+layer.style.transform = \`translateZ(\${(layers.length - 1 - i) * gap - gap * 1.4}px)\`;`,
+      prompt: `Use the Motion Craft plugin (interactive-3d-and-physics + design-blueprint-first).
+Create a lightweight CSS 3D product & portfolio showcase with zero WebGL overhead:
+1. 3D Fanned Card Arc (perspective: 1100px, rotateY fan, hover/click focus forward, live spread control).
+2. Z-Axis Exploded Layer inspector (4 isometric planes separated by translateZ with interactive layer readouts).
+3. Add capability micro-badges (Drawn with, Responds to, Reduced motion: Supported).`,
+    },
+    "theme-vinyl": {
+      title: "KISSA GROOVE — 3D Vinyl LP Crate & SVG Ink-Bleed Mask",
+      badge: "Skill: tactile-themes-and-masks · $0",
+      notes: "Pure CSS 3D preserve-3d sleeves (spine + perpendicular cover + spinning pull-out disc) with zero Three.js overhead and SVG feTurbulence ink-bleed detail sheets.",
+      code: `// 3D Sleeve Prism + Pull-Out Disc
+.lp-sleeve { transform-style: preserve-3d; }
+.lp-face--spine { transform: translateZ(calc(var(--lp-size) / 2)); }
+.lp-face--cover { transform: rotateY(90deg) translateZ(calc(var(--lp-spine) / 2)); }
+.lp-sleeve.is-active .lp-disc { transform: rotateY(90deg) translateX(38%); }
+
+// Organic SVG Ink-Bleed Reveal
+gsap.to("#vinyl-ink-mask circle", {
+  attr: { r: (i) => [190, 170, 165, 175, 220][i] },
+  duration: 0.92,
+  stagger: 0.065,
+  ease: "power3.out"
+});`,
+      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + design-blueprint-first).
+Build an original Japanese listening-bar 3D Vinyl LP Crate ("KISSA GROOVE") using the 13-Block Numerical Spec:
+1. Brief: Warm archival paper (#EFE9DE) + vermilion (#C83E2B) + brass (#B5893D), signature 3D record crate.
+2. Stack: Pure CSS preserve-3d + GSAP 3.13+ (zero Three.js).
+3. Typography: Newsreader serif titles + IBM Plex Mono catalog numbers (KG-014, 33⅓ RPM).
+4. Textures: Full-stage SVG feTurbulence paper grain overlay (multiply, low opacity).
+5. Crate Mechanics: 8 perpendicular spine/cover sleeves; active LP rotates rotateY(-86deg) and slides out a spinning grooved vinyl disc (paused under prefers-reduced-motion).
+6. Filter Tabs: Sliding single indicator pill (transform translate3d + width) filtering Jazz, Ambient, Soul, Electronic.
+7. Detail Sheet: Modal with SVG <filter><feTurbulence/><feDisplacementMap scale="95"/></filter> ink-bleed <mask> expanding over the album sleeve.`,
+    },
+    "theme-spiral": {
+      title: "UMBER & STEAM — Crema Vortex, Iris Wipe & Curved textPath Ring",
+      badge: "Skill: tactile-themes-and-masks · $0",
+      notes: "Single DPR-capped Canvas 2D vortex paused offscreen via IntersectionObserver, driven by a normalized progress scalar (0..1) into a clip-path iris wipe and curved SVG textPath ring.",
+      code: `// Normalized 4-stage timeline mapping
+const iris = clamp01((progress - 0.72) / 0.24);
+ringLayer.style.clipPath = \`circle(\${(iris * 130).toFixed(1)}% at 50% 50%)\`;
+
+// Curved SVG neighbor labels hugging orbital path
+lblLeft.textContent = origins[prevIdx].name + " · " + origins[prevIdx].note;
+lblRight.textContent = origins[nextIdx].name + " · " + origins[nextIdx].note;`,
+      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + scroll-choreography).
+Build an artisanal espresso showcase ("UMBER & STEAM") with a 4-stage continuous sequence:
+- Stage 1 (0–28%): Travertine linen (#F3EDE4), vertical glossy pour stream, Fraunces 800 headline ("STEEP IN SPIRALS.").
+- Stage 2 (28–56%): DPR-capped Canvas 2D tiger-stripe crema vortex zooming in behind hollow stroked "VORTEX" mega-type.
+- Stage 3 (56–76%): 4 angled espresso pill callouts fanning radially outward.
+- Stage 4 (76–100%): clip-path circle(0% -> 130% at 50% 50%) iris wipe revealing an orbital ring of 5 origin bags, glowing caramel SVG ribbon, curved <textPath> neighbor labels, and vertical double-concentric pagination dots.
+Honor prefers-reduced-motion and pause canvas RAF offscreen via IntersectionObserver.`,
+    },
+    "concept-kineta": {
+      title: "KINETA — Hover-Inflate Mega-Typography",
+      badge: "Concept · Elastic Type-as-Media",
+      notes: "Wraps each glyph in an inline-block span and drives GPU scaleY/scaleX/y/rotation with neighboring letter ripple.",
+      code: `gsap.to(letter, {
+  scaleY: 1.4, scaleX: 0.86, y: -8, rotation: -4,
+  duration: 0.28, ease: "power3.out", overwrite: "auto"
+});
+// Settle elastically on pointerleave
+gsap.to(allLetters, {
+  scaleY: 1, scaleX: 1, y: 0, rotation: 0,
+  duration: 0.65, ease: "elastic.out(1, 0.55)"
+});`,
+      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + kinetic-typography).
+Build a minimal bone-white hero ("KINETA") dominated by giant Syne 800 display letters:
+- Each letter inflates elastically on pointerenter (scaleY 1.4, scaleX 0.86, y -8px) with softer neighbor falloff and settles back via elastic.out(1, 0.55).
+- Zero layout reflow (transform only); instant static fallback under prefers-reduced-motion.`,
+    },
+    "concept-nocturne": {
+      title: "NOCTURNE — Cursor Ink-Hole Spotlight Portfolio",
+      badge: "Concept · Radial Mask Reveal",
+      notes: "Steers CSS variables --spot-x / --spot-y inside a mask-image radial-gradient, with subtle auto-orbit drift when idle so touch devices stay lively.",
+      code: `stage.style.setProperty("--spot-x", \`\${x}%\`);
+stage.style.setProperty("--spot-y", \`\${y}%\`);
+// CSS: mask-image: radial-gradient(circle 88px at var(--spot-x) var(--spot-y), #000 0%, transparent 100%);`,
+      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + cursor-and-microinteractions).
+Build an obsidian portfolio hero ("NOCTURNE") where muted giant display typography sits behind a pointer-tracked radial spotlight mask revealing twilight architectural photography.
+Include gentle offscreen-paused auto-orbit drift when idle and static fallback under prefers-reduced-motion.`,
+    },
+    "concept-aero": {
+      title: "AERO DRIFT — Colorway Flood Product Configurator",
+      badge: "Concept · Expanding Flood Wipe",
+      notes: "Updates --aero-accent to tint the product SVG live while expanding an absolute circular flood backdrop from center.",
+      code: `stage.style.setProperty("--aero-accent", color);
+gsap.fromTo(flood, { scale: 0, opacity: 1 }, {
+  scale: 3.1, duration: 0.62, ease: "power3.out",
+  onComplete: () => { stage.style.background = color; }
+});`,
+      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + cursor-and-microinteractions).
+Build a saturated product configurator ("AERO DRIFT"):
+- Floating side-profile sneaker over giant faint background wordmark.
+- 4 circular colorway swatches (Clay, Cobalt, Moss, Noir) that ripple an expanding circular backdrop flood, tint the shoe accent via CSS variable, and trigger an elastic tilt lift.`,
     },
     blueprint: {
       title: "16-Point Studio Starter Blueprint Prompt",

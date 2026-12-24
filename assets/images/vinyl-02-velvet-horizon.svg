@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="48%" stop-color="#1A3263"/>
+      <stop offset="70%" stop-color="#2D5597"/>
+      <stop offset="76%" stop-color="#E79E52"/>
+      <stop offset="80%" stop-color="#1B2845"/>
+      <stop offset="100%" stop-color="#0B1020"/>
+    </linearGradient>
+    <radialGradient id="amberRim" cx="50%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#FFD089" stop-opacity="0.88"/>
+      <stop offset="28%" stop-color="#E08B3E" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#1A3263" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#162344"/>
+      <stop offset="60%" stop-color="#0F1830"/>
+      <stop offset="100%" stop-color="#0A1021"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#213561"/>
+      <stop offset="45%" stop-color="#121E3A"/>
+      <stop offset="100%" stop-color="#0A0F1D"/>
+    </linearGradient>
+    <radialGradient id="ring" cx="50%" cy="50%" r="46%">
+      <stop offset="86%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="91%" stop-color="rgba(255,244,224,0.06)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+    <filter id="film">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g" result="a">
+        <feFuncA type="linear" slope="0.08"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="a" mode="soft-light"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#film)">
+    <rect width="600" height="600" fill="url(#sky)"/>
+    <ellipse cx="300" cy="368" rx="340" ry="120" fill="url(#amberRim)"/>
+
+    <!-- Crescent celestial disc -->
+    <circle cx="300" cy="204" r="78" fill="#E8EEF8" fill-opacity="0.1"/>
+    <circle cx="300" cy="204" r="46" fill="none" stroke="#F4CFA0" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="300" cy="204" r="8" fill="#FFD9A0" fill-opacity="0.9"/>
+
+    <!-- Razor-thin molten amber horizon line -->
+    <rect x="0" y="366" width="600" height="2.5" fill="#FFCA7A" fill-opacity="0.9"/>
+
+    <!-- Distant dune ridge -->
+    <path d="M0 370 Q 150 326 310 364 T 600 342 L 600 600 L 0 600 Z" fill="url(#dune2)"/>
+    <!-- Mid glowing crest -->
+    <path d="M0 426 Q 210 368 380 412 T 600 390 L 600 600 L 0 600 Z" fill="url(#dune1)"/>
+    <path d="M0 426 Q 210 368 380 412 T 600 390" fill="none" stroke="#E8A256" stroke-opacity="0.48" stroke-width="2"/>
+
+    <!-- Foreground sculpted curve -->
+    <path d="M0 492 Q 190 448 360 496 T 600 462 L 600 600 L 0 600 Z" fill="#070B16"/>
+    <path d="M0 492 Q 190 448 360 496 T 600 462" fill="none" stroke="#6B92D6" stroke-opacity="0.28" stroke-width="1.5"/>
+
+    <!-- Minimal ECM gallery frame -->
+    <rect x="36" y="36" width="528" height="528" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <circle cx="300" cy="300" r="272" fill="url(#ring)"/>
+    <rect x="0" y="0" width="14" height="600" fill="#000" fill-opacity="0.25"/>
+  </g>
+</svg>

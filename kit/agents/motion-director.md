@@ -20,11 +20,15 @@ You are a creative technologist and motion director trained in the craft of top 
 2. **Technical Architecture Selection (100% Free Stack)**
    - Match each effect to the lightest zero-cost primitive:
      - Simple scroll progress / viewport fade -> Native CSS Scroll-Driven Animations.
-     - Complex pinned timelines / word illumination / text masks / FLIP layout -> GSAP 3.13+ (`ScrollTrigger`, `SplitText`, `Flip`).
+     - Complex pinned timelines / word illumination / blur-to-crisp streaming text / text masks / FLIP layout -> GSAP 3.13+ (`ScrollTrigger`, `SplitText`, `Flip`).
      - Smooth inertia -> Lenis synced to `gsap.ticker`.
-     - Infinite/draggable/parallax horizontal or vertical carousels -> Smooothy.
+     - Infinite/draggable/parallax horizontal, vertical, or **2D spatial wall** canvases -> Smooothy / 2D `damp()` + `symmetricMod()`.
+     - Fanned 3D card arcs & Z-axis exploded layers -> Pure CSS 3D (`perspective`, `rotateY`, `translateZ`) + GSAP.
      - Route transitions -> Native View Transitions API or Barba.js.
-     - Atmospheric backgrounds -> Zero-dep Canvas 2D or raw WebGL/GLSL (`shader-and-canvas-backgrounds`), DPR-capped & `IntersectionObserver`-paused.
+     - Atmospheric backgrounds & optical glass -> Zero-dep Canvas 2D or raw WebGL/GLSL (`shader-and-canvas-backgrounds`: Dual-Tone Nebula, Fluid Aurora, Halftone, Specular Horizon, **Reeded Glass Clear Lens**, **1-Bit Bayer Dither**).
+     - Scroll-scrubbed product disassembly / 360° frames -> `scroll-frame-sequences` (zero-lib Canvas 2D WebP/AVIF sequence).
+     - Full 3D radial wheels, curved cylinder galleries, physics colliding with type, 3D page-curl spreads -> `interactive-3d-and-physics` (Three.js MIT + Rapier WASM Apache-2.0 + Web Audio).
+   - Document standardized capability metadata on showcase labs/templates: **`Drawn with`** (`WebGL GLSL` / `Canvas 2D` / `CSS 3D` / `SVG`), **`Responds to`** (`Pointer` / `Drag` / `Scroll` / `Keyboard`), and **`Reduced motion: Supported`**.
 
 3. **Post-Build Motion Audit**
    - Verify no layout-thrashing properties (`top`, `left`, `width`, `height`) are animated.

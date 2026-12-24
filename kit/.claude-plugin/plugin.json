@@ -1,7 +1,7 @@
 ﻿{
   "name": "motion-craft",
-  "version": "1.1.0",
-  "description": "Zero-cost studio-grade design blueprints, GSAP 3.13+ scroll choreography, Smooothy sliders, kinetic typography, and WebGL/Canvas shaders.",
+  "version": "1.3.0",
+  "description": "Zero-cost studio-grade design blueprints, 12 modular skills covering GSAP 3.13+ scroll choreography, tactile 3D vinyl/archive themes, SVG ink masks, frame sequences, Three.js/Rapier 3D physics, Smooothy sliders, kinetic typography, and WebGL/Canvas shaders.",
   "homepage": "https://freund-x.github.io/motioncraft/",
   "repository": "https://github.com/freund-X/motioncraft",
   "skills": "./skills",
