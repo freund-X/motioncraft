@@ -1,0 +1,99 @@
+{
+  "name": "motion-craft",
+  "displayName": "Motion Craft",
+  "version": "1.3.0",
+  "license": "MIT",
+  "cost": "$0",
+  "isAccessibleForFree": true,
+  "description": "Free open-source interactive web motion playground and 12-skill universal AI coding kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build.",
+  "homepage": "https://freund-x.github.io/motioncraft/",
+  "repository": "https://github.com/freund-X/motioncraft",
+  "downloadUrl": "https://freund-x.github.io/motioncraft/assets/downloads/motion-craft-kit.zip",
+  "llmsTxt": "https://freund-x.github.io/motioncraft/llms.txt",
+  "llmsFullTxt": "https://freund-x.github.io/motioncraft/llms-full.txt",
+  "supportUrl": "https://ko-fi.com/taroons",
+  "supportedAgents": [
+    "Google Antigravity",
+    "Claude Code",
+    "OpenAI Codex CLI",
+    "Grok Build"
+  ],
+  "engines": [
+    "GSAP 3.13+ (ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin)",
+    "Lenis (MIT)",
+    "Smooothy (MIT)",
+    "Raw WebGL/GLSL & Canvas 2D",
+    "Three.js (MIT) & Rapier WASM (Apache-2.0)",
+    "Native CSS Scroll-Driven Animations & View Transitions API"
+  ],
+  "pages": [
+    {
+      "path": "index.html",
+      "url": "https://freund-x.github.io/motioncraft/",
+      "title": "Overview & Universal Starter Vault",
+      "summary": "Preloader curtain, SplitText hero, live 6-pairing free font switcher, 3-card directory, FAQ, and 4-agent installer."
+    },
+    {
+      "path": "components.html",
+      "url": "https://freund-x.github.io/motioncraft/components.html",
+      "title": "Motion Components Lab",
+      "summary": "Four clustered labs: Type & Timing, Scroll & Sliders, Micro-UI, and Shaders & 3D."
+    },
+    {
+      "path": "themes.html",
+      "url": "https://freund-x.github.io/motioncraft/themes.html",
+      "title": "Signature Style Themes",
+      "summary": "SIDE A smoked-walnut 3D Vinyl Pressing Vault and YUGEN TEA full-bleed ceremonial tea brewing atelier."
+    },
+    {
+      "path": "concepts.html",
+      "url": "https://freund-x.github.io/motioncraft/concepts.html",
+      "title": "Living Website Concepts",
+      "summary": "Dark-polarity 3x3 interactive showcase with 8 real-imagery concepts and 1-click Universal AI Prompts."
+    }
+  ],
+  "clusters": [
+    { "id": "cluster-type", "title": "Type & Timing", "labs": ["Kinetic Typography", "Live Ease & Spring Visualizer"] },
+    { "id": "cluster-scroll", "title": "Scroll & Sliders", "labs": ["Smooothy Physics Slider", "Scroll Choreography"] },
+    { "id": "cluster-micro", "title": "Micro-UI", "labs": ["Cursor Zones", "Magnetic Rolling Pills", "Flick-Card Stack", "GSAP Flip Vault", "CSS Accordions"] },
+    { "id": "cluster-shaders", "title": "Shaders & 3D", "labs": ["Atmospheric Shader Studio (6 presets)", "Infinite 2D Spatial Wall", "CSS 3D Card Arc & Exploded Layers"] }
+  ],
+  "themes": [
+    {
+      "id": "side-a",
+      "name": "SIDE A — Analog Pressing Vault",
+      "anchor": "themes.html#vinyl-stage",
+      "techniques": ["CSS preserve-3d sleeves", "pull-out spinning vinyl disc", "sliding amber tab indicator", "5-bar VU meter & Web Audio chord", "SVG feTurbulence ink-bleed liner notes"]
+    },
+    {
+      "id": "yugen-tea",
+      "name": "YŪGEN TEA — Single-Estate Steep Atelier",
+      "anchor": "themes.html#tea-stage",
+      "techniques": ["full-bleed photography crossfades", "transparent Canvas 2D steam overlay", "SVG circular steep timer ring", "shoji double-shutter clip-path wipe", "GPU scaleX aroma meters"]
+    }
+  ],
+  "concepts": [
+    { "id": "concept-fashion", "name": "MAISON KŌRO", "category": "hero", "summary": "Editorial split-type parting hero" },
+    { "id": "concept-rotunda", "name": "ATELIER SOLSTICE", "category": "spatial", "summary": "3D pointer-tilt architectural gallery" },
+    { "id": "concept-hardware", "name": "MONO·01", "category": "product", "summary": "Hardware callout & odometer product hero" },
+    { "id": "concept-lookbook", "name": "VERRE & LUMIÈRE", "category": "product", "summary": "Editorial serif spread lookbook" },
+    { "id": "concept-optics", "name": "PRISMA LABS", "category": "spatial", "summary": "Specular sheen & WebGL optics landing" },
+    { "id": "concept-kineta", "name": "KINETA", "category": "hero", "summary": "Elastic hover-inflate mega typography" },
+    { "id": "concept-nocturne", "name": "NOCTURNE", "category": "spatial", "summary": "Cursor radial ink-hole spotlight reveal" },
+    { "id": "concept-aero", "name": "AERO DRIFT", "category": "product", "summary": "Photorealistic sneaker radial clip-path colorway configurator" }
+  ],
+  "skills": [
+    { "name": "design-blueprint-first", "path": "kit/skills/design-blueprint-first/SKILL.md", "summary": "16-point pre-build blueprint, motion budget, typography ratios, z-index ladder, and 13-block prompt template." },
+    { "name": "motion-foundation", "path": "kit/skills/motion-foundation/SKILL.md", "summary": "Lenis + GSAP ticker sync, scroll telemetry attributes, lifecycle cleanup, and easing tokens." },
+    { "name": "scroll-choreography", "path": "kit/skills/scroll-choreography/SKILL.md", "summary": "Pinned narrative stages, word illumination, opaque stacked cards, horizontal tracks, and CSS Scroll-Driven Animations." },
+    { "name": "section-and-page-transitions", "path": "kit/skills/section-and-page-transitions/SKILL.md", "summary": "Scroll-driven light/dark polarity switching, curved dark seams, clip-path wipes, View Transitions API, and Barba.js." },
+    { "name": "physics-sliders-and-marquees", "path": "kit/skills/physics-sliders-and-marquees/SKILL.md", "summary": "Smooothy zero-clone infinite sliders, velocity parallax, and infinite 2D spatial parallax walls." },
+    { "name": "kinetic-typography", "path": "kit/skills/kinetic-typography/SKILL.md", "summary": "Descender-safe SplitText line masks, block sweeps, odometers, scrambles, streaming text, and 6 free font pairings." },
+    { "name": "cursor-and-microinteractions", "path": "kit/skills/cursor-and-microinteractions/SKILL.md", "summary": "QuickTo cursor zones, magnetic rolling pills, Flip tabs, velocity flick-card stacks, and CSS accordions." },
+    { "name": "shader-and-canvas-backgrounds", "path": "kit/skills/shader-and-canvas-backgrounds/SKILL.md", "summary": "Zero-dep Canvas 2D and raw WebGL/GLSL shaders including reeded glass lens and 1-bit Bayer dither." },
+    { "name": "preloaders-and-webgl-spice", "path": "kit/skills/preloaders-and-webgl-spice/SKILL.md", "summary": "Purposeful preloaders coordinated with hero entrances and lightweight WebGL visual depth." },
+    { "name": "scroll-frame-sequences", "path": "kit/skills/scroll-frame-sequences/SKILL.md", "summary": "Zero-library Canvas 2D WebP/AVIF scroll-scrubbed frame sequences and chunked preloading." },
+    { "name": "interactive-3d-and-physics", "path": "kit/skills/interactive-3d-and-physics/SKILL.md", "summary": "Free Three.js, Rapier WASM rigid-body physics, and Web Audio foley patterns." },
+    { "name": "tactile-themes-and-masks", "path": "kit/skills/tactile-themes-and-masks/SKILL.md", "summary": "CSS 3D vinyl/archive shelves, SVG ink-bleed displacement masks, steam & shoji wipes, spotlights, and colorway wipes." }
+  ]
+}

@@ -5302,6 +5302,72 @@ dialog.recipe-dialog::backdrop {
   }
 }
 
+/* AEO Plain-HTML FAQ Section (<details> zero-JS accessible) */
+.aeo-faq {
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.aeo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.faq-item {
+  border: 1px solid rgba(18, 18, 20, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--accent);
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--muted-light);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.faq-item a {
+  color: var(--ink-light);
+  font-weight: 600;
+}
+
 /* Reduced motion overrides */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

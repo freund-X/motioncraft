@@ -1,0 +1,29 @@
+# Motion Craft — Robots & AI Crawler Policy
+# AI Agent Index: https://freund-x.github.io/motioncraft/llms.txt
+# Full Skill Bundle: https://freund-x.github.io/motioncraft/llms-full.txt
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://freund-x.github.io/motioncraft/sitemap.xml

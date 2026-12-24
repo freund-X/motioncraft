@@ -4,6 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Motion Craft — Interactive Playground &amp; Starter Vault</title>
+  <meta name="description" content="Free open-source (MIT) web motion playground and 12-skill universal AI kit for Antigravity, Claude Code, Codex CLI, and Grok Build. Built on GSAP 3.13+, Lenis, Smooothy, WebGL, and native CSS." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="Motion Craft LLM & AI Agent Index" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Motion Craft" />
+  <meta property="og:title" content="Motion Craft — Free Web Motion Playground &amp; 12-Skill AI Kit" />
+  <meta property="og:description" content="Interactive motion labs, full-world themes, living concepts, and a zero-cost MIT skill bundle for Antigravity, Claude Code, Codex CLI, and Grok Build." />
+  <meta property="og:url" content="https://freund-x.github.io/motioncraft/" />
+  <meta property="og:image" content="https://freund-x.github.io/motioncraft/assets/images/studio-reel.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Motion Craft — Free Web Motion Playground &amp; 12-Skill AI Kit" />
+  <meta name="twitter:description" content="Zero-cost GSAP 3.13+, Lenis, Smooothy, WebGL shaders, and a 12-skill AI kit." />
+  <meta name="twitter:image" content="https://freund-x.github.io/motioncraft/assets/images/studio-reel.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Motion Craft",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "softwareVersion": "1.3.0",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://freund-x.github.io/motioncraft/",
+        "codeRepository": "https://github.com/freund-X/motioncraft",
+        "downloadUrl": "https://freund-x.github.io/motioncraft/assets/downloads/motion-craft-kit.zip",
+        "description": "Free open-source interactive web motion playground and 12-skill universal AI coding kit built on GSAP 3.13+, Lenis, Smooothy, raw WebGL/GLSL, Canvas 2D, and native CSS.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Motion Craft completely free for commercial use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Motion Craft is MIT-licensed and strictly uses zero-cost commercial engines: GSAP 3.13+ (all plugins free), Lenis (MIT), Smooothy (MIT), raw WebGL/GLSL, Canvas 2D, Three.js (MIT), Rapier WASM (Apache-2.0), and native CSS Scroll-Driven Animations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI coding tools support the Motion Craft kit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The kit includes native configurations for Google Antigravity (plugin.json + rules/AGENTS.md), Claude Code (.claude-plugin/plugin.json + CLAUDE.md), OpenAI Codex CLI (AGENTS.md + .agents/skills/), and Grok Build (AGENTS.md + .agents/skills/)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can an AI agent ingest all 12 Motion Craft skills in one fetch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fetch https://freund-x.github.io/motioncraft/llms-full.txt for the complete concatenated Markdown bundle, llms.txt for the structured directory index, or catalog.json for machine-readable metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the playground demos require Node.js or a build step?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The playground runs on zero-build native ES Modules with an import map, served locally via serve.ps1 on Windows or python3 -m http.server on macOS and Linux."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are animations accessible and safe for reduced-motion preferences?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every lab respects prefers-reduced-motion: reduce, pauses offscreen canvases via IntersectionObserver, disables custom cursors on coarse touch pointers, and keeps above-the-fold copy fail-safe visible."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -278,6 +363,50 @@
           <span>16-POINT BLUEPRINT</span><span class="marquee-sep">✦</span>
         </div>
       </div>
+    </div>
+
+    <!-- Plain-HTML FAQ & Direct AI Agent Index (AEO + Zero-JS Readability) -->
+    <section id="faq" class="band band--light aeo-faq" data-theme-section="light">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div>
+            <span class="eyebrow">FAQ &amp; AI Agent Access</span>
+            <h2>Answers for developers &amp; coding agents</h2>
+            <p class="lead">
+              Every detail below is plain semantic HTML and mirrored as <code>FAQPage</code> JSON-LD so search engines, answer engines, and autonomous coding agents can read and cite it directly.
+            </p>
+          </div>
+          <div class="aeo-links" aria-label="Machine-readable agent resources">
+            <a href="./llms.txt" class="btn btn--sm">llms.txt</a>
+            <a href="./llms-full.txt" class="btn btn--sm">llms-full.txt</a>
+            <a href="./catalog.json" class="btn btn--sm">catalog.json</a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is Motion Craft completely free for commercial use?</summary>
+            <p>Yes. Motion Craft is MIT-licensed and strictly uses zero-cost commercial engines: GSAP 3.13+ (all plugins free), Lenis (MIT), Smooothy (MIT), raw WebGL/GLSL, Canvas 2D, Three.js (MIT), Rapier WASM (Apache-2.0), and native CSS Scroll-Driven Animations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which AI coding tools support the Motion Craft kit?</summary>
+            <p>The kit includes native configurations for Google Antigravity (<code>plugin.json</code> + <code>rules/AGENTS.md</code>), Claude Code (<code>.claude-plugin/plugin.json</code> + <code>CLAUDE.md</code>), OpenAI Codex CLI (<code>AGENTS.md</code> + <code>.agents/skills/</code>), and Grok Build (<code>AGENTS.md</code> + <code>.agents/skills/</code>).</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can an AI agent ingest all 12 Motion Craft skills in one fetch?</summary>
+            <p>Fetch <a href="./llms-full.txt">llms-full.txt</a> for the complete concatenated Markdown bundle, <a href="./llms.txt">llms.txt</a> for the structured directory index, or <a href="./catalog.json">catalog.json</a> for machine-readable metadata.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do the playground demos require Node.js or a build step?</summary>
+            <p>No. The playground runs on zero-build native ES Modules with an import map, served locally via <code>serve.ps1</code> on Windows or <code>python3 -m http.server</code> on macOS and Linux.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are animations accessible and safe for reduced-motion preferences?</summary>
+            <p>Yes. Every lab respects <code>prefers-reduced-motion: reduce</code>, pauses offscreen canvases via <code>IntersectionObserver</code>, disables custom cursors on coarse touch pointers, and keeps above-the-fold copy fail-safe visible.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
     <footer id="install-kit" class="horizon-footer" data-theme-section="dark">
       <div class="container">
@@ -328,7 +457,12 @@
             <p class="install-card__summary" id="install-agent-summary">
               Native plugin bundle — extract into your global Antigravity plugins folder to enable all 12 skills, guardrails, and the motion-director agent automatically.
             </p>
-            <pre class="code-preview" id="install-agent-code"></pre>
+            <pre class="code-preview" id="install-agent-code"># Clone directly from GitHub
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp -r /tmp/mc/kit ~/.gemini/config/plugins/motion-craft
+
+# Or Windows PowerShell (from downloaded .zip)
+Expand-Archive motion-craft-kit.zip "$env:USERPROFILE\.gemini\config\plugins\motion-craft" -Force</pre>
             <div class="install-card__foot" id="install-agent-files">
               Included: plugin.json · rules/AGENTS.md · agents/motion-director.md · skills/* (12)
             </div>
@@ -338,6 +472,10 @@
         <div class="footer-colophon">
           <span>Motion Craft · Open Source under MIT License · Built on free engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL)</span>
           <div class="footer-colophon__links">
+            <a href="./llms.txt">llms.txt</a>
+            <span aria-hidden="true">·</span>
+            <a href="./catalog.json">catalog.json</a>
+            <span aria-hidden="true">·</span>
             <a href="https://github.com/freund-X/motioncraft" target="_blank" rel="noopener noreferrer">GitHub</a>
             <span aria-hidden="true">·</span>
             <a href="https://ko-fi.com/taroons" target="_blank" rel="noopener noreferrer">Ko-fi</a>

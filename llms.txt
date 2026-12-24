@@ -1,0 +1,67 @@
+# Motion Craft
+
+> A 100% free, MIT-licensed interactive web motion playground and 12-skill universal AI coding kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build — built strictly on zero-cost commercial engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL/GLSL, Canvas 2D, Three.js, Rapier WASM, and Native CSS Scroll-Driven Animations).
+
+- Version: `1.3.0`
+- License: MIT (`$0` free for commercial use)
+- Live Playground: https://freund-x.github.io/motioncraft/
+- GitHub Repository: https://github.com/freund-X/motioncraft
+- Full Single-Fetch Bundle for LLMs: https://freund-x.github.io/motioncraft/llms-full.txt
+- Machine-Readable Catalog: https://freund-x.github.io/motioncraft/catalog.json
+- Direct Kit Download (.zip): https://freund-x.github.io/motioncraft/assets/downloads/motion-craft-kit.zip
+- Support (Optional): https://ko-fi.com/taroons
+
+## Playground Pages
+
+- [Overview & Font Studio](https://freund-x.github.io/motioncraft/index.html): Preloader curtain, SplitText hero, live 6-pairing free studio font switcher (persisted across pages), 3-card directory, FAQ, and 4-agent installer.
+- [Motion Components Lab](https://freund-x.github.io/motioncraft/components.html): Four clustered interactive labs — Type & Timing (Kinetic Typography + Ease/Spring Oscilloscope), Scroll & Sliders (Smooothy + Scroll Choreography), Micro-UI (Cursor Zones, Magnetic Pills, Flick-Card Stack, Flip Vault, CSS Accordions), and Shaders & 3D (6 zero-dep WebGL/Canvas presets + 2D Spatial Wall + CSS 3D Arc/Exploded Layers).
+- [Signature Style Themes](https://freund-x.github.io/motioncraft/themes.html): Full-world tactile motion showcases — SIDE A (smoked-walnut 3D Vinyl Pressing Vault with VU meter & SVG ink-bleed liner notes) and YŪGEN TEA (4-stage full-bleed brewing pour, macro underwater infusion, SVG steep timer ring & shoji double-shutter atelier).
+- [Living Website Concepts](https://freund-x.github.io/motioncraft/concepts.html): Dark-polarity 3x3 interactive gallery of 8 real-imagery editorial, spatial, typography, and configurator hero concepts (MAISON KŌRO, ATELIER SOLSTICE, MONO·01, VERRE & LUMIÈRE, PRISMA LABS, KINETA, NOCTURNE, AERO DRIFT) with 1-click AI build prompts.
+
+## Universal AI Skill Kit
+
+- [AGENTS.md (Root Pointer)](https://freund-x.github.io/motioncraft/AGENTS.md): Quick entrypoint for Codex CLI, Grok Build, and coding agents inspecting this repo.
+- [Kit Rules (AGENTS.md)](https://freund-x.github.io/motioncraft/kit/rules/AGENTS.md): Always-on motion guardrails (GPU-only properties, Motion Budget, zero white-flash, reduced-motion safety, Lenis+GSAP sync).
+- [Claude Code Rules (CLAUDE.md)](https://freund-x.github.io/motioncraft/kit/CLAUDE.md): Identical guardrails formatted for Claude Code projects.
+- [Craft Standards & 13-Block Prompt Template](https://freund-x.github.io/motioncraft/kit/skills/design-blueprint-first/references/craft-standards.md): Quantitative typography ratios, z-index ladder, motion budget tiers, anti-slop checklist, and numerical spec template.
+- [Antigravity Manifest (plugin.json)](https://freund-x.github.io/motioncraft/kit/plugin.json): Native plugin metadata.
+- [Claude Code Manifest (.claude-plugin/plugin.json)](https://freund-x.github.io/motioncraft/kit/.claude-plugin/plugin.json): Native Claude plugin metadata.
+- [Motion Director Agent](https://freund-x.github.io/motioncraft/kit/agents/motion-director.md): Specialized agent for pre-build blueprints and live motion QA.
+- [Install Guide (INSTALL.md)](https://freund-x.github.io/motioncraft/kit/INSTALL.md): Setup instructions for all 4 AI tools.
+
+## 12 Modular Skills
+
+- [design-blueprint-first](https://freund-x.github.io/motioncraft/kit/skills/design-blueprint-first/SKILL.md): 16-point pre-build architectural & motion blueprint preventing generic AI templates.
+- [motion-foundation](https://freund-x.github.io/motioncraft/kit/skills/motion-foundation/SKILL.md): Lenis + GSAP 3.13+ single-ticker sync, scroll telemetry attributes, lifecycle cleanup, and easing tokens.
+- [scroll-choreography](https://freund-x.github.io/motioncraft/kit/skills/scroll-choreography/SKILL.md): Pinned stages, word illumination, opaque stacked cards, horizontal tracks, SVG draws, and CSS Scroll-Driven Animations.
+- [section-and-page-transitions](https://freund-x.github.io/motioncraft/kit/skills/section-and-page-transitions/SKILL.md): Light/dark `[data-theme-section]` polarity shifts, curved dark seams, specular rims, clip-path wipes, View Transitions API, and Barba.js.
+- [physics-sliders-and-marquees](https://freund-x.github.io/motioncraft/kit/skills/physics-sliders-and-marquees/SKILL.md): MIT Smooothy sliders (zero-clone infinite loop, clamped velocity parallax, drag-vs-click links) and infinite 2D spatial parallax walls.
+- [kinetic-typography](https://freund-x.github.io/motioncraft/kit/skills/kinetic-typography/SKILL.md): Descender-safe SplitText line masks, block-mask sweeps, 0-9 odometers, character scrambles, blur-to-crisp streaming text, and 6 free font pairings.
+- [cursor-and-microinteractions](https://freund-x.github.io/motioncraft/kit/skills/cursor-and-microinteractions/SKILL.md): Single `gsap.quickTo` `[data-cursor-zone]` bubbles (`overwrite: "auto"`), magnetic rolling pills, Flip tabs, velocity flick-card stacks, and CSS accordions.
+- [shader-and-canvas-backgrounds](https://freund-x.github.io/motioncraft/kit/skills/shader-and-canvas-backgrounds/SKILL.md): Zero-dependency Canvas 2D & raw WebGL/GLSL shaders (Dual-Tone Nebula, Fluid Aurora, Halftone Matrix, Specular Horizon, Reeded Glass Lens, 1-Bit Bayer Dither).
+- [preloaders-and-webgl-spice](https://freund-x.github.io/motioncraft/kit/skills/preloaders-and-webgl-spice/SKILL.md): Purposeful preloaders coordinated with hero entrances and lightweight WebGL depth effects.
+- [scroll-frame-sequences](https://freund-x.github.io/motioncraft/kit/skills/scroll-frame-sequences/SKILL.md): Zero-library Canvas 2D WebP/AVIF scroll-scrubbed frame sequences, chunked preloading, and hotspots.
+- [interactive-3d-and-physics](https://freund-x.github.io/motioncraft/kit/skills/interactive-3d-and-physics/SKILL.md): Free Three.js + Rapier WASM + Web Audio foley patterns for 3D product wheels, cylinder galleries, and physics headlines.
+- [tactile-themes-and-masks](https://freund-x.github.io/motioncraft/kit/skills/tactile-themes-and-masks/SKILL.md): Pure CSS 3D vinyl/archive shelves, SVG fractal-noise ink-bleed displacement masks, steam & infusion canvas physics, shoji shutter wipes, cursor ink-hole spotlights, and colorway wipes.
+
+## Quick Install Commands
+
+### Antigravity
+```bash
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp -r /tmp/mc/kit ~/.gemini/config/plugins/motion-craft
+```
+
+### Claude Code
+```bash
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp /tmp/mc/kit/CLAUDE.md ./CLAUDE.md
+mkdir -p .claude && cp -r /tmp/mc/kit/skills /tmp/mc/kit/agents .claude/
+```
+
+### OpenAI Codex CLI & Grok Build
+```bash
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp /tmp/mc/kit/AGENTS.md ./AGENTS.md
+mkdir -p .agents/skills && cp -r /tmp/mc/kit/skills/* .agents/skills/
+```

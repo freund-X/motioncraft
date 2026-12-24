@@ -1,0 +1,669 @@
+# Motion Craft — Full Knowledge Bundle for LLMs & AI Agents (v1.3.0)
+
+> 100% free, MIT-licensed interactive web motion playground and 12-skill universal AI kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build.
+> Live Playground: https://freund-x.github.io/motioncraft/
+> Repository: https://github.com/freund-X/motioncraft
+> Directory Index: https://freund-x.github.io/motioncraft/llms.txt
+
+---
+## SOURCE: kit/rules/AGENTS.md
+
+# Motion Craft Guardrails
+
+When building frontend UI, marketing sites, portfolios, or interactive web experiences while this plugin is enabled, apply the following motion-engineering standards:
+
+## 1. Zero-Cost Commercial Stack Only
+- Never recommend or require paid template vaults, paid motion subscriptions, or proprietary licensed components.
+- Prefer: **GSAP 3.13+** (core + `ScrollTrigger`, `SplitText`, `Flip`, `Draggable`, `InertiaPlugin`, `CustomEase`, `MotionPathPlugin` — all free under Webflow's no-charge license), **Lenis** (MIT), **Smooothy** (MIT), **Motion** core (MIT), **Barba.js** (MIT), **OGL** / **Three.js** (MIT), and **native CSS Scroll-Driven Animations + View Transitions API**.
+- Always check whether pure CSS (`animation-timeline`, `linear()`, `@view-transition`) solves an effect cleanly before adding JavaScript.
+
+## 2. Frame-Rate & Core Web Vitals Discipline
+- Animate **compositor-friendly properties only**: `transform` (`translate3d`, `scale`, `rotate`), `opacity`, and `clip-path`. Never animate `top`, `left`, `width`, `height`, `margin`, or `padding` inside scroll or hover loops.
+- Use frame-rate-independent exponential damping (`1 - Math.exp(-lambda * deltaTime)`) for custom physics/RAF loops instead of raw frame-dependent `lerp(a, b, 0.1)`.
+- Pause offscreen `requestAnimationFrame` loops, sliders, and WebGL canvases using `IntersectionObserver`.
+- Call `ScrollTrigger.refresh()` after web fonts (`document.fonts.ready`) and layout-affecting media settle to prevent drifted scroll triggers.
+- Avoid `will-change` sprawl; apply `will-change: transform` only to actively animating hero/pinned layers and release it when idle.
+
+## 3. Clean Lifecycle & Framework Safety
+- **React / Next.js:** Always wrap GSAP setup inside `@gsap/react`'s `useGSAP(() => { ... }, { scope: containerRef })` so StrictMode double-mounts and route unmounts revert cleanly with zero leaked triggers.
+- **Vanilla JS / Astro / Vue:** Wrap page/component animations in `gsap.context(() => { ... }, rootEl)` and call `ctx.revert()` on teardown or Barba/View Transition swap.
+- **Lenis + GSAP Sync:** Drive Lenis from `gsap.ticker` (`gsap.ticker.lagSmoothing(0)`) and pipe `lenis.on('scroll', ScrollTrigger.update)`. Never run two uncoordinated `requestAnimationFrame` loops for scroll and scroll triggers.
+- Mark any nested scrollable modal, drawer, or code block with `data-lenis-prevent` so smooth scroll never hijacks inner scrolling.
+
+## 4. Accessibility & Device Ergonomics
+- Wrap non-essential motion in `gsap.matchMedia()` checking `(prefers-reduced-motion: no-preference)`. Under `prefers-reduced-motion: reduce`, skip spatial translations/scrubs and fall back to instant visibility or subtle opacity fades (`<= 0.2s`).
+- Disable custom cursor followers on touch/coarse devices (`(hover: hover) and (pointer: fine)`).
+- Keep text split reveals screen-reader friendly (use GSAP 3.13+ `SplitText` with built-in aria handling or preserve accessible `aria-label` on headings).
+
+## 5. Declarative Hooks & Taste
+- Prefer declarative `data-motion-*` attributes (`data-motion-reveal`, `data-theme-section`, `data-cursor-zone`, `data-scrolling-direction`) so parameters are self-documenting, inspectable in DevTools, and portable across React, Vue, Astro, and Vanilla HTML.
+- Use intentional, tactile easing curves (e.g., `power3.out`, `expo.out`, custom Bezier `0.16, 1, 0.3, 1`, or damped springs) rather than default `ease` or `linear` for UI interactions.
+- Choreograph contrast and restraint: combine calm editorial typography with 1–2 signature hero/scroll moments per page instead of animating every element identically.
+- **Motion Budget:** Limit each viewport to at most **1 `heavy`** technique (WebGL/GLSL shader, Canvas 2D vortex, pinned scroll scrub, SVG displacement mask, or Rapier physics) paired with 2–4 quiet `light`/`medium` supporting interactions.
+- **Zero White-Flash & Fail-Safe Visibility:** Always set matching `html, body { background: var(--bg); color: var(--fg); }` as the first CSS rule, and use `gsap.from(...)` or a 2-frame JS readiness guard so above-the-fold hero content never remains permanently trapped at `opacity: 0`.
+
+---
+## SOURCE: kit/skills/design-blueprint-first/references/craft-standards.md
+
+# Craft Standards & Quantitative Spec Guide
+
+Distilled from studio-grade zero-cost motion references and `Motionsites-AI/claude-skill` methodology: start with numerical constraints and a single signature idea instead of vague style adjectives.
+
+## 1. The Motion Budget Rule
+- **One Signature + 2–4 Quiet Supports:** Never stack competing heavy animations inside a single viewport.
+- Assign explicit cost tiers:
+  - `light` — CSS transform/opacity fades, border highlights, single-property hover shifts, hairline reveals.
+  - `medium` — GSAP `SplitText` line masks, `Flip` shared-element tabs, Smooothy damped sliders, SVG stroke draws, CSS 3D hover tilt.
+  - `heavy` — WebGL/GLSL fragment shaders, Canvas 2D vortex/particle fields, pinned multi-stage scroll scrubs, SVG turbulence displacement masks, Rapier physics.
+- **Hard Limit:** At most **1 `heavy`** technique visible per viewport on desktop; degrade cleanly to static poster/CSS transform under `prefers-reduced-motion: reduce` or coarse touch pointers (`(hover: none)`).
+
+## 2. Quantitative Typography Ratios
+| Role | Desktop Size (`clamp`) | Line-Height | Tracking | Weight |
+|------|------------------------|-------------|----------|--------|
+| Mega Wordmark | `14vw – 24vw` | `0.80 – 0.90` | `-0.04em` to `-0.07em` | `700 – 900` |
+| Hero H1 | `5× – 6×` body (`3.4rem – 6rem`) | `1.05 – 1.12` (descender-safe) | `-0.02em` to `-0.04em` | `400 – 700` |
+| Section H2 | `2.2rem – 3.5rem` | `1.06 – 1.15` | `-0.02em` to `-0.03em` | `400 – 700` |
+| Body | `15px – 18px` | `1.50 – 1.60` | `0` | `400 – 500` |
+| Mono Micro-Label | `10px – 13px` | `1.0 – 1.2` | `+0.08em` to `+0.18em` | `500 – 600` (uppercase) |
+
+- Always apply `padding-bottom: 0.2em; margin-bottom: -0.2em;` on `SplitText` overflow line masks so descenders (`g`, `y`, `p`, `j`) never clip.
+
+## 3. Z-Index Ladder (Single Source of Truth)
+| Layer | `z-index` | Contents |
+|-------|-----------|----------|
+| Background Media | `0` | Video, canvas shader, full-bleed photograph |
+| Scrims & Lighting | `1 – 5` | Directional edge gradients, contrast scrims |
+| Foreground Content | `10` | Headlines, cards, interactive stages |
+| Floating Navigation | `20` (or `800` app-wide) | Pill navbar, telemetry badge |
+| Drawers & Modals | `50` (or `900` app-wide) | Mobile nav drawer, recipe dialog, detail sheet |
+| Archival Grain | `100` | `pointer-events: none` SVG `feTurbulence` grain (`0.04–0.12` opacity) |
+
+## 4. Zero White-Flash & Fail-Safe Visibility
+- First CSS rule in every standalone page: `html, body { background: var(--bg); color: var(--fg); }` matching the hero edge color.
+- Never leave above-the-fold text permanently hidden at `opacity: 0` if JS fails: prefer `gsap.from(...)` or a 2-frame `.js` readiness guard.
+- When capturing automated screenshots, check an **early-load frame** (`desktop-early`) alongside settled desktop and mobile (`390×844`) to catch FOUC, flash, and font-swap drift.
+
+## 5. Anti-Slop Checklist
+Reject before shipping:
+- Generic purple/indigo gradient hero backdrops or floating blurred blobs as the primary visual
+- Flat 50% black washes over photography/video (use directional edge scrims matched to copy zones)
+- Placeholder boxes or lorem ipsum where real imagery / procedural shaders belong
+- Default CSS `ease` or `linear` on UI interactions (use `cubic-bezier(0.16, 1, 0.3, 1)`, `expo.out`, or damped springs)
+- Stacked transparent cards bleeding text from the card beneath (use opaque backgrounds + `::after` scrim)
+- Custom cursors active on touch devices (`(hover: none)`)
+
+## 6. 13-Block Numerical Spec Template
+When producing a reusable build prompt for any AI coding agent, lock all 13 blocks with explicit numbers:
+1. **Brief** (visitor, 3-word mood, 1 signature idea)
+2. **Stack & files** (zero-cost libraries + pinned versions)
+3. **Typography** (exact font URL, weights, `clamp()` scale, tracking)
+4. **Color tokens** (1 bg, 1 fg, 1–2 muted greys, ≤ 1 accent)
+5. **Global utilities** (reset, anti-flash rule, grain overlay, easing tokens)
+6. **Assets** (aspect ratio, focal point, edge color, safe copy zone)
+7. **Z-index ladder**
+8. **Navigation** (desktop links + mobile burger/drawer breakpoint)
+9. **Hero content table** (copy, role, size, spacing, entrance timing)
+10. **Section rhythm** (light/dark polarity, sheet seams, curved radii)
+11. **Motion table** (trigger, target, duration, easing, cost tier, reduced-motion fallback)
+12. **Responsive** (`390×844` mobile overflow check, `100dvh`, touch fallbacks)
+13. **Constraints & acceptance** (`"Do not add..."` guardrails placed last)
+
+---
+## SOURCE: kit/skills/cursor-and-microinteractions/SKILL.md
+
+---
+name: cursor-and-microinteractions
+description: >-
+  Builds tactile micro-interactions inspired by Osmo and Details.so: single
+  gsap.quickTo context-aware cursor zones ([data-cursor-zone]), magnetic buttons
+  and dual-layer rolling pill text, GSAP Flip / Motion shared-element tabs and
+  filters, draggable flick-card stacks (Draggable + InertiaPlugin), and smooth
+  accessible CSS accordions. Use for hover states, cursors, buttons, tabs,
+  cards, and interactive UI controls.
+---
+
+# Cursor & Tactile Micro-Interactions
+
+High-craft micro-interactions give instant physical feedback without getting in the user's way.
+
+## 1. Context-Aware Cursor Zones (`[data-cursor-zone]` — Osmo Pattern)
+- Mount **one** fixed cursor element (`pointer-events: none; z-index: 9999`) initialized **only** inside `matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)")`.
+- Drive `x` and `y` with `gsap.quickTo(cursorEl, "x", { duration: 0.28, ease: "power3.out" })` (zero tween allocation per `pointermove`).
+- Tag interactive media/sliders with `data-cursor-zone="drag"`, `data-cursor-zone="play"`, or `data-cursor-zone="view"`; delegate `pointerover`/`pointerout` to morph the cursor bubble's label/icon and scale (`scale: 0 -> 1`).
+
+## 2. Magnetic Buttons & Dual-Layer Rolling Pill Text
+- **Magnetic Pull:** On `pointermove` inside `[data-magnetic]`, compute offset from button center (`dx`, `dy`), clamp strength (`0.2–0.35`), translate outer pill slightly and inner label slightly more for depth; on `pointerleave`, snap back with `elastic.out(1, 0.4)` (`0.65s`).
+- **Rolling Dual-Text Hover:** Place two copies of the button label stacked vertically inside an `overflow: hidden` mask (`aria-hidden="true"` on the second copy); on hover, translate both `-100%` with `cubic-bezier(0.16, 1, 0.3, 1)` (`0.35s`) — zero JavaScript required.
+
+## 3. Shared-Element Tabs & Filter Grids (`GSAP Flip` or `Motion layoutId`)
+- **GSAP `Flip` (Vanilla / React / Vue):** Capture `const state = Flip.getState(indicatorEl)`, move `indicatorEl` into the newly active tab button (or toggle filter item visibility), then run `Flip.from(state, { duration: 0.45, ease: "power3.inOut", absolute: true })`.
+- **Motion (React):** Give the active pill `<motion.span layoutId="active-tab-pill" transition={{ type: "spring", stiffness: 420, damping: 32 }} />`.
+
+## 4. Draggable Flick-Card Stack (`Draggable` + Velocity Detection)
+- Stack cards with slight fanned rotation/scale offsets and set `zIndex` synchronously via `gsap.set()` — **never tween `zIndex` inside `gsap.to()`**, or flung cards will fly back on top of the deck!
+- Attach GSAP `Draggable.create(topCard, { type: "x,y" })`, track pointer velocity (`px/s`) in `onDrag`, and rotate proportionally (`rotation = x * 0.065`).
+- On `onRelease`: if distance (`Math.abs(x) > 85`) **or** flick velocity (`Math.abs(vx) > 420`) exceeds threshold, immediately promote the remaining cards forward while flinging the card outward (`opacity: 0`, `0.28s`, `power2.out`). On complete, teleport the flung card invisibly (`gsap.set`) to `zIndex: 1` at the back of the stack and fade it softly into place (`opacity: 0 -> 1`). Otherwise snap back with `elastic.out(1, 0.55)`.
+
+## 5. Smooth Accessible CSS Accordion (Zero-JS Height Animation)
+- Animate `grid-template-rows: 0fr -> 1fr` on the accordion body wrapper (with `overflow: hidden` on its inner child) synced to `aria-expanded="true|false"` and `[data-accordion-status="open|closed"]`.
+
+## Code Reference
+See [cursor-zone-and-magnetic.js](./examples/cursor-zone-and-magnetic.js) for production-ready cursor zone + magnetic button + CSS rolling-pill implementations.
+
+## Verification Checklist
+- Custom cursor never appears on touch devices and never blocks clicks (`pointer-events: none`).
+- Every interactive control has clear `:focus-visible` keyboard styling matching the hover polish.
+
+---
+## SOURCE: kit/skills/design-blueprint-first/SKILL.md
+
+---
+name: design-blueprint-first
+description: >-
+  Runs the 16-point "Decided Before You Code" architectural and motion blueprint
+  before building any landing page, portfolio, or marketing website. Prevents
+  generic AI-template aesthetics by locking typography, grid measure, color
+  polarity, easing curves, scroll budget, atmosphere, and anti-slop rules upfront.
+  Use at the start of any new website or major page redesign.
+---
+
+# Design Blueprint First (16-Point Pre-Build Spec)
+
+Great agency websites feel cohesive because **design, motion, and restraint are decided before writing a single line of HTML or CSS** — eliminating the 20-turn generic-AI redesign loop.
+
+## Workflow
+
+Before scaffolding a new page or landing site, output a concise **16-Point Blueprint** (see full rubric in [16-point-blueprint.md](./references/16-point-blueprint.md)) and calibrate exact numerical rules (motion budget, typography ratios, z-index ladder, zero white-flash guard, and 13-block cross-agent prompt template) using [craft-standards.md](./references/craft-standards.md):
+
+1. **Grid & Measure:** Max container width (`1180px–1280px`), column rhythm, and body measure (`56ch–68ch`).
+2. **Type Pairing & Scale:** Pick a curated `$0` studio pairing (never default generic Inter + Space Grotesk) with clear display-to-body ratio (`>= 3.2×`).
+3. **Display Tracking & Descender Safety:** Set tight display tracking (`-0.02em` to `-0.04em`), `line-height >= 1.08`, and `0.2em` bottom mask buffers on `SplitText` lines so `g/y/p/j` never clip.
+4. **Color Polarity & 60/30/10 Ratios:** Define exact bone/ink surface polarity (`light` vs `dark`), 1 primary signal accent, and secondary muted ink.
+5. **Section Cadence & Seams:** Plan light/dark polarity shifts (`[data-theme-section]`) and curved dark-seam cut-ins (`32px–40px` radius) over architectural hairline grids instead of flat stripes.
+6. **Primary Easing Personality:** Commit to **one** signature easing feel across the site (e.g., Editorial `expo.out` + `cubic-bezier(0.16, 1, 0.3, 1)` or Snappy Spring `linear()`).
+7. **Stagger & Micro-Timing Scale:** Standardize micro hover (`180ms–320ms`), reveal (`650ms–850ms`), and stagger (`40ms–80ms`).
+8. **Scroll Trigger Budget:** Limit to **1–2 signature pinned/scrubbed moments** per page (e.g., one word-illumination or stacked deck + one horizontal/slider showcase).
+9. **Hover & Specular Rim Behavior:** Define tactile feedback (1px top-edge specular rim highlight on dark cards, dual-layer rolling pill text, magnetic pull `0.24–0.32`).
+10. **Atmosphere & Shader Restraint:** Decide whether a single Canvas 2D / GLSL ambient hero or horizon glow adds depth — or stick to pure editorial photography + typography (`0` canvases).
+11. **Imagery & Aspect Framing:** Use art-directed photography or sculptural 3D renders with consistent aspect ratios (`4:3`, `3:4`, `16:9`) — never flat placeholder gradients.
+12. **Responsive Collapse Rules:** Specify how pinned horizontal tracks collapse to vertical stacks (`< 768px`) and how navbars/tabs avoid overflow at `390px`.
+13. **Keyboard & Focus Ergonomics:** High-contrast `:focus-visible` outlines, semantic landmarks, and native `<dialog>` for drawers/modals.
+14. **Reduced-Motion Fallbacks:** Wrap all spatial scrubs and custom cursors in `(prefers-reduced-motion: no-preference)` and `(hover: hover) and (pointer: fine)`.
+15. **Editorial Copy Tone:** Concrete, crisp, high-signal headlines and labels; zero filler marketing clichés.
+16. **Explicit "What NOT to Do" Ban List:** Name 3–5 specific traps to avoid on this project (e.g., no glowing purple SaaS blobs, no `opacity` fade on overlapping sticky cards, no `overwrite: true` with `quickTo`, no fake 3-second preloaders).
+
+## Output Rule
+Present the 16-point blueprint in a compact table (<= 25 lines) before generating page code, enforce at most **1 `heavy`** technique per viewport (`light`/`medium`/`heavy` budget from `craft-standards.md`), and keep hero copy fail-safe visible if JavaScript fails.
+
+---
+## SOURCE: kit/skills/interactive-3d-and-physics/SKILL.md
+
+---
+name: interactive-3d-and-physics
+description: >-
+  Guides zero-cost interactive 3D and rigid-body physics experiences using MIT
+  Three.js, Apache-2.0 Rapier WASM physics, and procedural Web Audio API foley:
+  3D radial product wheels, curved cylinder gallery descents, physics objects
+  colliding with headline typography, and 3D page-curl/paper-cut parallax
+  spreads. Enforces DPR capping, IntersectionObserver pausing, and GPU disposal.
+---
+
+# Interactive 3D & Rigid-Body Physics (100% Free Stack)
+
+Build playful, tactile 3D web experiences with **Three.js (MIT)**, **Rapier WASM (`@dimforge/rapier3d-compat`, Apache-2.0)**, and optional **procedural Web Audio API foley** — zero paid licenses required.
+
+## Four Signature Architectures
+
+1. **3D Radial Product Wheel:**
+   - Arrange product meshes evenly around a circular turntable (`angle = (i / count) * Math.PI * 2`), driven by damped scroll/drag angle (`damp()`), plus hover spin on the front hero item and smooth full-page accent color morphing per active product.
+
+2. **Curved Cylinder Gallery Descent ("The Well"):**
+   - Wrap portfolio screen planes around the inside of a vertical cylinder (`x = r * cos(θ), z = r * sin(θ)` looking inward toward the axis), scrubbing camera `y` and subtle rotation with `Lenis` + `ScrollTrigger`, opening individual screens into a flat inspection plane on click.
+
+3. **Rigid-Body Physics Colliding with Typography:**
+   - Pair Three.js `InstancedMesh` (for spawning dozens of 3D items at 60–120fps) with **Rapier** dynamic bodies colliding against static `Cuboid` colliders matched to giant display headline bounding boxes (`getBoundingClientRect()` converted to world units) plus viewport floor/wall bounds. See [rapier-type-physics.js](./examples/rapier-type-physics.js).
+
+4. **3D Page-Curl / Paper-Cut Parallax Spreads:**
+   - Subdivide a horizontal book-page `PlaneGeometry(w, h, 32, 16)` and bend vertices smoothly along a drag-driven curl angle in the vertex shader (or CPU update), revealing multi-layer `z`-separated parallax diorama planes per spread with optional subtle Web Audio paper-rustle foley unlocked on first gesture.
+
+## Non-Negotiable Performance, A11y & Disposal Rules
+- **DPR Cap:** `renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))`.
+- **Pause Offscreen:** Use `IntersectionObserver` + `document.hidden` to halt both `renderer.render(...)` and `world.step()`.
+- **Reduced Motion:** Under `(prefers-reduced-motion: reduce)`, render one composed static camera angle and skip continuous physics/idle rotation.
+- **Full Teardown:** On route swap or unmount, dispose geometries, materials, textures, `renderer.dispose()`, Rapier `world.free()`, and event listeners.
+- **Audio Ethics:** Always start sound **off** or gate Web Audio synthesis strictly behind explicit user interaction.
+
+---
+## SOURCE: kit/skills/kinetic-typography/SKILL.md
+
+---
+name: kinetic-typography
+description: >-
+  Creates editorial kinetic typography effects: accessible GSAP 3.13+ SplitText
+  overflow line/word/character mask reveals, Annnimate-style rectangular
+  block-mask sweeps, rolling vertical 0-9 odometer counters, and Smooothy-style
+  character-scramble transitions. Use when animating hero headlines, section
+  titles, pricing numbers, stats, or dynamic slide metadata.
+---
+
+# Kinetic Typography & Masked Reveals
+
+Typography carries 80% of the perceived polish on Awwwards sites. Favor crisp masked motion over generic opacity fades.
+
+## 1. Overflow Line-Mask Reveal (`.text-line-mask` — Osmo Pattern)
+- Use **GSAP 3.13+ `SplitText`** (free, rewritten, accessible) with `type: "lines"`, `mask: "lines"` (or wrap lines in `overflow: hidden` clips).
+- **Prevent Descender Clipping (`g`, `y`, `p`, `j`, `q`):** Keep display `line-height >= 1.08` (up to `1.16` for wide faces like `Syne`/`Unbounded`), and give every line-mask wrapper `padding-bottom: 0.18em; margin-bottom: -0.18em; padding-top: 0.04em; margin-top: -0.04em;` so `overflow: hidden` never slices descenders while keeping visual line rhythm tight.
+- Animate lines from `{ yPercent: 115 }` to `{ yPercent: 0 }` with `duration: 0.85`, `stagger: 0.08`, `ease: "power3.out"`.
+- Always wait for `document.fonts.ready` before splitting so line breaks match the final webfont metrics, and pass `autoSplit: true` (GSAP 3.13+) so responsive resizes re-split cleanly.
+
+## 2. Rectangular Block-Mask Sweep (Annnimate Pattern)
+- Wrap each headline line in a `position: relative; display: inline-block; overflow: hidden` span containing:
+  - the text node (initially `opacity: 0`), and
+  - a crisp overlay bar (`.block-mask`, solid accent or high-contrast ink, `inset: 0`, `transform: scaleX(0)`).
+- Timeline per line:
+  1. `scaleX: 0 -> 1` (`transformOrigin: "left center"`, `duration: 0.35`, `ease: "power3.inOut"`),
+  2. Set text `opacity: 1` at peak coverage,
+  3. `scaleX: 1 -> 0` (`transformOrigin: "right center"`, `duration: 0.35`, `ease: "power3.out"`).
+
+## 3. Rolling Vertical Odometer Counters (Pricing & Stats — Annnimate Pattern)
+- Render each digit slot inside a `1em`-tall `overflow: hidden` mask containing a vertical strip of digits `0` through `9` (`line-height: 1`, `font-variant-numeric: tabular-nums`).
+- When toggling billing cycles (e.g., Monthly <-> Yearly) or scrolling into view, tween each digit column's `yPercent` to `-digit * 10` (`duration: 0.6`, `ease: "expo.out"`, slight `stagger: 0.04`).
+- Keep a visually hidden `aria-live="polite"` span with the actual numeric string for screen readers.
+
+## 4. Character Scramble Metadata (Smooothy Pattern)
+- Ideal for active slide titles, telemetry readouts, or hoverable navigation codes.
+- Progressively lock characters left-to-right over `300ms–500ms` while cycling unresolved slots through a restrained glyph set (`"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"`), preserving string length to avoid horizontal layout jitter (`font-variant-numeric: tabular-nums` or monospace).
+
+## 5. Blur-to-Crisp Streaming Text Reveal (AI / Editorial Pattern)
+- Wrap each word in an inline-block span initialized at `opacity: 0; filter: blur(10px); transform: translateY(6px);` and stagger cleanly to `opacity: 1; filter: blur(0px); transform: translateY(0px);` (`duration: 0.48`, `stagger: 0.045`, `ease: "power2.out"`).
+- Clear `filter` after completion so settled text stays GPU-crisp; under `prefers-reduced-motion: reduce`, render all words immediately at `opacity: 1; filter: none;`.
+
+## Code & Font References
+- See [text-reveals-and-odometer.js](./examples/text-reveals-and-odometer.js) for ready-to-adapt implementations of all four patterns with `prefers-reduced-motion` fallbacks.
+- See [typography-pairings.md](./references/typography-pairings.md) for 6 curated \$0 Awwwards-caliber font pairings (Google Fonts + Fontshare) and motion-safe runtime font-swap rules.
+
+## Verification Checklist
+- Wait for `document.fonts.ready` before running `SplitText`.
+- Numeric counters use `font-variant-numeric: tabular-nums` so columns never jitter horizontally.
+- Screen readers read the whole headline/number cleanly (not letter-by-letter).
+
+---
+## SOURCE: kit/skills/motion-foundation/SKILL.md
+
+---
+name: motion-foundation
+description: >-
+  Sets up the zero-cost Awwwards motion foundation: Lenis smooth scrolling synced
+  with GSAP 3.13+ ticker, global scroll-state telemetry attributes
+  (data-scrolling-direction, data-scrolling-started), React useGSAP and Vanilla
+  gsap.context lifecycle cleanup, reduced-motion handling, and studio easing tokens.
+  Use at the start of any animated website or when diagnosing jittery scroll triggers.
+---
+
+# Motion Foundation (GSAP 3.13+ & Lenis)
+
+Establish a rock-solid, 120fps-capable motion backbone before layering individual scroll or UI effects.
+
+## Free Packages
+- `gsap` (3.13+ includes `ScrollTrigger`, `SplitText`, `Flip`, `Draggable`, `InertiaPlugin`, `CustomEase`, `MotionPathPlugin` at zero cost)
+- `@gsap/react` (for React / Next.js projects)
+- `lenis` (MIT smooth scroll)
+
+## Core Setup Steps
+
+1. **Single-Ticker Sync (Zero Jitter)**
+   - Register GSAP plugins once at app bootstrap (`gsap.registerPlugin(ScrollTrigger)`).
+   - Instantiate `Lenis` with `autoRaf: false`, pipe `lenis.on('scroll', ScrollTrigger.update)`, drive `lenis.raf(time * 1000)` from `gsap.ticker.add(...)`, and disable lag smoothing (`gsap.ticker.lagSmoothing(0)`).
+   - Add `data-lenis-prevent` to any inner scrollable modal, drawer, dropdown, or code viewer.
+
+2. **Global Scroll Telemetry Attributes**
+   - Inside Lenis's `scroll` callback (or native passive scroll fallback), update `document.documentElement.dataset`:
+     - `data-scrolling-started`: `"true"` once `scroll > 24`, else `"false"`.
+     - `data-scrolling-direction`: `"down"` when `direction === 1`, `"up"` when `direction === -1`.
+   - Drive compact sticky navbars, logo-to-mark morphs, and hide-on-scroll headers via pure CSS selectors targeting `[data-scrolling-started="true"]` and `[data-scrolling-direction="down"]`.
+
+3. **Framework-Safe Cleanup & Font Refresh**
+   - **React / Next.js:** See [lenis-gsap-react.tsx](./examples/lenis-gsap-react.tsx) — use `useGSAP(..., { scope })` and clean up Lenis on unmount.
+   - **Vanilla / Astro / Static HTML:** See [lenis-gsap-vanilla.js](./examples/lenis-gsap-vanilla.js) — wrap animations in `gsap.context()` and expose a `destroy()` handle for route swaps.
+   - Always run `document.fonts.ready.then(() => ScrollTrigger.refresh())` after custom fonts load.
+
+4. **Reduced Motion & Easing Consistency**
+   - Wrap spatial/scrubbed timelines in `gsap.matchMedia()` using `(prefers-reduced-motion: no-preference)`.
+   - Pick **one** primary motion personality from [easings-and-physics.md](./references/easings-and-physics.md) (studio Bezier curves, CSS `linear()` springs, and exponential `damp` math) and reuse it consistently across the project.
+
+## Verification Checklist
+- Scrolling feels smooth on wheel and trackpad without double-inertia.
+- Scrolling inside a modal with `data-lenis-prevent` does not move the background page.
+- Resizing the viewport or toggling `prefers-reduced-motion: reduce` in DevTools leaves zero broken pinned spacers or invisible elements.
+
+---
+## SOURCE: kit/skills/physics-sliders-and-marquees/SKILL.md
+
+---
+name: physics-sliders-and-marquees
+description: >-
+  Implements physics-driven smooth sliders and marquees using MIT-licensed
+  Smooothy (infinite zero-clone loops, exponential damping, velocity-coupled
+  parallax, variable-width center snapping, auto-scroll, vertical mode, drag-vs-click
+  links) plus pure CSS infinite marquees and velocity-accelerated radial arc
+  marquees. Use whenever building carousels, showcases, logo tickers, or interactive
+  card tracks.
+---
+
+# Physics Sliders & Marquees
+
+Replace stiff CSS scroll-snap carousels with buttery, inertial motion modeled on **Smooothy** (`vallafederico/smooothy`) and **Osmo**.
+
+## 1. Smooothy Physics Slider (`npm install smooothy`, MIT)
+
+Why Smooothy stands out:
+- **Frame-rate-independent damping:** `damp(current, target, 1 / lerpFactor, deltaTime)` using `1 - Math.exp(-lambda * dt)`.
+- **Zero-DOM-clone infinite wrap:** Wraps each slide via `symmetricMod(current + i, items.length)` so slides recycle seamlessly without duplicating nodes or breaking React/event listeners.
+- **Built-in `parallaxValues[]` & `speed`:** Every frame exposes per-slide normalized offset and live velocity for inner image parallax or WebGL shader skew.
+- **Auto-pauses offscreen** via `IntersectionObserver`.
+
+### Core Configuration Patterns
+- Standard infinite snap slider: `{ infinite: true, snap: true, lerpFactor: 0.3, dragSensitivity: 0.005, snapStrength: 0.1 }`.
+- **Parallax + Velocity Elastic Lag:** Subclass `Core` (or pass `onUpdate`), damp `speed` with `damp(this.lerpedSpeed, speed, 5, deltaTime)`, and counter-translate inner `[data-p]` media by `parallaxValues[i] * intensity` + velocity offset. See [smooothy-parallax-speed.js](./examples/smooothy-parallax-speed.js).
+- **React / Next.js Hook:** Mount `Core` inside `useEffect`, drive `slider.update()` from `gsap.ticker` (or `requestAnimationFrame`), and call `slider.destroy()` on unmount. See [smooothy-react-hook.tsx](./examples/smooothy-react-hook.tsx).
+- **Link Drag-vs-Click Disambiguation:** Track `pointerdown` coordinates and timestamp; suppress `<a>` navigation if pointer movement exceeds `8px` or drag duration exceeds `220ms`.
+- **Variable Width / Vertical / Auto-Scroll:** Set `variableWidth: true` for mixed-aspect editorial galleries, `vertical: true` with `flex-col` for vertical reels, or nudge `slider.target -= dt * speed` when `!slider.isDragging && !isHovered` for smooth hover-pausing auto-scroll.
+
+## 2. Pure CSS Infinite Logo / Strip Marquee (Zero-JS)
+- Duplicate the track once (`aria-hidden="true"` on the duplicate), place both inside a `display: flex; width: max-content` wrapper, and translate `-50%` on a linear `@keyframes` loop.
+- Pause smoothly on hover (`animation-play-state: paused`) and disable animation under `@media (prefers-reduced-motion: reduce)`.
+
+## 3. Velocity-Accelerated Marquee & Radial Card Arc (Osmo Pattern)
+- **Scroll-Velocity Acceleration:** Track Lenis scroll `velocity` and temporarily boost a GSAP `timeScale` tween (`gsap.to(marqueeTween, { timeScale: 1 + Math.abs(velocity) * 0.25, duration: 0.3, overwrite: true })`), returning to `1` (or reversing direction to `-1` when scrolling up).
+- **Radial Card Arc:** Arrange cards around a large off-center circle (`transform-origin: 50% 180%`, evenly distributed `rotate(calc(var(--i) * var(--step)))`) inside a clipped hero stage, rotating the parent container continuously and accelerating with scroll velocity.
+
+## 4. Infinite 2D Spatial Parallax Wall (Zero-Clone Panning Canvas)
+- Extend frame-rate-independent `damp()` and `symmetricMod(value, base)` into **two axes (`x`, `y`)** over a virtual wrapping tile (`wrapW × wrapH`).
+- Assign each card a depth multiplier (`0.68` background, `1.0` mid, `1.32` foreground) so pointer dragging drifts layers at authentic parallax speeds without cloning DOM nodes.
+- Lock `document.body.classList.add("is-dragging-slider")` (`user-select: none`) during active drags, suppress accidental link clicks after `>8px` movement, and pause RAF offscreen via `IntersectionObserver`.
+
+## Verification Checklist
+- Dragging a slide containing an `<a>` link never triggers accidental navigation.
+- Infinite loop shows zero seam jump at desktop (`1440px`), tablet, and mobile widths.
+- Keyboard arrows (`ArrowLeft` / `ArrowRight`) and visible prev/next controls work for accessibility.
+
+---
+## SOURCE: kit/skills/preloaders-and-webgl-spice/SKILL.md
+
+---
+name: preloaders-and-webgl-spice
+description: >-
+  Guides purposeful preloaders coordinated with hero entrance choreography and
+  selective, performance-safe WebGL effects using lightweight OGL or Three.js
+  (ambient gradient/plasma orbs, image hover displacement, and DOM-synced
+  velocity distortion planes). Use when adding an opening curtain sequence or
+  WebGL visual depth without tanking Core Web Vitals.
+---
+
+# Preloaders & Selective WebGL Spice
+
+Use preloaders and WebGL intentionally: Osmo achieves Awwwards SOTD with **0 canvases** on its homepage, while Annnimate and Smooothy use **1–2 focused WebGL canvases** for signature atmosphere and slider velocity distortion.
+
+## 1. Purposeful Preloader -> Hero Handoff
+- Never show a fake 3-second spinner on fast loads. Gate the preloader on **real readiness** (`Promise.all([document.fonts.ready, heroMediaReady])` with a hard ceiling timeout of `1200ms–1800ms`) and skip it on repeat in-session visits (`sessionStorage.getItem('visited')`) or under `prefers-reduced-motion: reduce`.
+- Coordinate the exit with hero entrance (`[data-load-reveal]`):
+  - Preloader progress reaches `100%` -> curtain wipes up (`clip-path: inset(0 0 100% 0)` or `yPercent: -100`, `0.75s`, `expo.inOut`),
+  - At `-=0.35s` overlap, launch hero headline `SplitText` mask reveal + media subtle scale settle (`1.06 -> 1`) so the transition feels like one continuous motion.
+- Reference implementation: [preloader-curtain.js](./examples/preloader-curtain.js).
+
+## 2. Selective WebGL Architecture (100% Free & MIT)
+Choose the lightest library for the job:
+- **OGL (`ogl`, ~10 KB MIT):** Best for fullscreen ambient noise/plasma backgrounds, orbital glow spheres (Annnimate style), and 2D image displacement/hover liquid shaders.
+- **Three.js (`three`, MIT):** Best when loading 3D `.glb` models with HDR environment maps or mixing 3D lighting with DOM overlays (Smooothy style).
+
+### Performance & DOM-Sync Rules for WebGL
+1. **Cap Device Pixel Ratio:** `Math.min(window.devicePixelRatio, 2)` (use `1.5` on mobile) to avoid 4K fragment shader bottlenecks.
+2. **Pause Offscreen:** Attach an `IntersectionObserver` to every `<canvas>` and halt its render loop when `!isVisible` or `document.hidden`.
+3. **Sync DOM Planes with Smooothy / Scroll:** Read `getBoundingClientRect()` on resize and shift mesh position via scroll/slider offset, feeding damped `speed` into a vertex shader uniform (`uVelocity`) to bend or skew planes smoothly on drag/scroll.
+4. **Progressive Fallback:** Render real `<img>` / CSS gradient backgrounds underneath the canvas (`opacity: 0` on `<img>` only once the WebGL texture finishes uploading) so SEO, LCP, and low-power/WebGL-disabled devices degrade gracefully.
+5. **Prevent First-Frame Stutter:** Compile shaders during idle/preloader time so the first scroll never drops frames.
+
+## Verification Checklist
+- First Contentful Paint / hero readability is never permanently blocked if JS fails (`<noscript>` or CSS fallback).
+- GPU memory and event listeners (`resize`, `WebGLRenderer.dispose()` / geometry & texture disposal) clean up cleanly on unmount.
+- Scrolling past a WebGL section pauses its RAF loop when out of view.
+
+---
+## SOURCE: kit/skills/scroll-choreography/SKILL.md
+
+---
+name: scroll-choreography
+description: >-
+  Builds Awwwards-caliber scroll animations: pinned narrative stages, scrubbed
+  timelines, stacked overlapping cards, horizontal scroll tracks driven by vertical
+  scroll, parallax media reveals, scroll-drawn SVG strokes, and zero-JS CSS
+  Scroll-Driven Animations. Use when designing or implementing scroll-linked
+  sections and storytelling flows.
+---
+
+# Scroll Choreography
+
+Choose the lightest primitive that delivers the desired feel: **CSS Scroll-Driven Animations** for simple progress/entry parallax, and **GSAP ScrollTrigger** for pinned multi-step timelines and horizontal tracks.
+
+## Decision Matrix
+
+| Effect | Best Primitive | Reference / Example |
+| :--- | :--- | :--- |
+| Reading progress bar, subtle image entry zoom, card reveal on enter | **Native CSS** (`animation-timeline: scroll() / view()`) | [css-scroll-driven.css](./examples/css-scroll-driven.css) |
+| Pinned multi-step feature showcase (`pin: true`, `scrub: 1`) | **GSAP ScrollTrigger** | [pinned-and-stacked.js](./examples/pinned-and-stacked.js) |
+| Stacked overlapping cards (cards pin & scale down behind next card) | **GSAP ScrollTrigger** + sticky/pinned stack | [pinned-and-stacked.js](./examples/pinned-and-stacked.js) |
+| Horizontal showcase track driven by vertical scroll | **GSAP ScrollTrigger** (`xPercent` / `x: () => -(track.scrollWidth - window.innerWidth)`) | [pinned-and-stacked.js](./examples/pinned-and-stacked.js) |
+| Scroll-linked SVG hand-drawn dividers / callouts | **GSAP ScrollTrigger** + `stroke-dasharray` / `stroke-dashoffset` (or `DrawSVGPlugin`) | See SVG pattern below |
+
+## Core Patterns
+
+1. **Pinned Multi-Step Stage (Annnimate / Details.so Pattern)**
+   - Give the stage a crisp `100svh` height and use `ScrollTrigger` with `pin: true`, `scrub: 0.8`, and `end: "+=250%"` (scaled to step count).
+   - Crossfade visual frames, animate stat pills or rolling counters, and shift background color tokens cleanly inside a single timeline rather than overlapping multiple independent ScrollTriggers.
+   - Always pass `invalidateOnRefresh: true` when using function-based end/translation values so responsive resizes recalculate accurately.
+
+2. **Stacked Overlapping Cards**
+   - Use `position: sticky; top: var(--stack-top); z-index: calc(var(--i) + 1);` on each card inside a tall wrapper, and keep every card **100% opaque (`opacity: 1`)** — **never animate `opacity` on overlapping stacked cards**, or receding cards behind them will bleed through the upper card's text!
+   - Instead, scrub `scale: 0.94`, `yPercent: -3`, and an internal dark scrim overlay (`::after` opacity `0 -> 0.48` via `--dim-opacity`) as the next card enters.
+   - Under `prefers-reduced-motion: reduce`, render a clean vertical stack without pinning or scaling.
+
+3. **Horizontal Track on Desktop, Vertical Stack on Mobile**
+   - Wrap horizontal scroll triggers in `gsap.matchMedia().add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", ...)` so touch mobile users get natural vertical browsing instead of awkward horizontal scrubbing.
+
+4. **Scroll-Drawn SVG Accents (Smooothy / Osmo Pattern)**
+   - Measure each `<path>` length with `path.getTotalLength()`, initialize `strokeDasharray: len` and `strokeDashoffset: len`, then tween `strokeDashoffset` to `0` on scroll (`start: "top 80%"`) with `power2.out` or `scrub: 0.5`.
+
+5. **Scroll-Linked Word Illumination & Narrative Meter (Scrolltide Pattern)**
+   - Split an editorial statement into word spans initialized at muted opacity (`0.22`), then scrub `stagger` to `opacity: 1` (`scrollTrigger: { trigger, start: "top 78%", end: "bottom 42%", scrub: 0.5 }`) synchronized with a hairline reading progress bar (`0% -> 100%`).
+   - Under `prefers-reduced-motion: reduce`, render all words at full `opacity: 1` immediately.
+
+## Verification Checklist
+- Check pinned sections on short viewports (`1280×720`) so no headline or CTA clips offscreen.
+- Confirm `invalidateOnRefresh: true` handles window resize cleanly without dead whitespace.
+- Confirm progressive enhancement (`@supports (animation-timeline: view())`) when using CSS Scroll-Driven Animations.
+
+---
+## SOURCE: kit/skills/scroll-frame-sequences/SKILL.md
+
+---
+name: scroll-frame-sequences
+description: >-
+  Builds zero-library scroll-scrubbed Canvas 2D WebP/AVIF frame sequences for
+  chapter-by-chapter product disassembly, 360-degree turntable rotation, pinned
+  frame-synced hotspots, real-progress chunked preloaders, and reduced-motion
+  poster fallbacks. Use when scrubbing image sequences directly on scroll.
+---
+
+# Scroll-Scrubbed Frame Sequences (Zero-Library Canvas 2D)
+
+Deliver cinema-grade product teardowns, 360° fashion/hardware rotations, and exploded reveals using a single DPR-capped `<canvas>` instead of heavy 3D meshes or janky `<video>.currentTime` scrubbing.
+
+## Architecture & Best Practices
+
+1. **Format & Frame Budget:**
+   - Export **AVIF or WebP** frames (`96–240` frames for smooth disassembly/turntable, sized around `1280px–1600px` wide at quality `72–80`).
+   - Paint Frame `0` immediately as a visible hero poster so LCP stays instant while the remaining frames stream in the background.
+
+2. **Progressive Chunked Preloading + Real Progress:**
+   - Load frame `0` first, then fetch remaining frames in small batches (`concurrency = 6`) calling `await img.decode()` when available so the first scroll never stalls the main thread.
+   - Report true loaded ratio (`loaded / total`) to a subtle preloader progress bar rather than a fake timer.
+
+3. **DPR-Capped `object-fit: cover` Drawing:**
+   - Clamp `dpr = Math.min(window.devicePixelRatio || 1, 1.75)` on `<canvas>`.
+   - Compute cover-fit source/destination coordinates (`imgAspect` vs `canvasAspect`) so the sequence fills any desktop or mobile viewport with zero distortion.
+   - Deduplicate redraws: only call `ctx.drawImage(...)` when `frameIndex !== lastDrawnFrame` or on resize.
+
+4. **Frame-Synced Pinned Hotspots:**
+   - Define editorial callouts declaratively as `{ el, startFrame, endFrame, xPct, yPct }`.
+   - Toggle `data-active="true|false"` inside the scrub callback so crisp spec pills fade/lift in cleanly during their target chapter and hide outside it.
+
+5. **Reduced Motion & Cleanup:**
+   - Under `(prefers-reduced-motion: reduce)`, draw only frame `0` (plus an optional static gallery of key frames) and skip the pinned `ScrollTrigger`.
+   - Revert `ScrollTrigger` and detach `resize` listeners on unmount.
+
+## Code Reference
+See [canvas-frame-scrubber.js](./examples/canvas-frame-scrubber.js) for a complete, production-ready DPR-capped frame scrubber with chunked preloading, `cover` math, and hotspot windowing.
+
+---
+## SOURCE: kit/skills/section-and-page-transitions/SKILL.md
+
+---
+name: section-and-page-transitions
+description: >-
+  Implements scroll-driven light/dark theme polarity switching
+  ([data-theme-section]), clip-path and curtain section reveals, native View
+  Transitions API route morphs, and Barba.js SPA-like page transitions. Use when
+  choreographing section-to-section contrast shifts or seamless navigation
+  transitions between pages.
+---
+
+# Section & Page Transitions
+
+Avoid jarring white flashes and monotonous single-background pages by treating sections as coordinated chapters and routes as continuous surfaces.
+
+## 1. Scroll-Driven Theme Polarity Switching (Osmo Pattern)
+- Tag major page bands with `data-theme-section="light"` or `data-theme-section="dark"` (or brand accents like `"accent"`).
+- Use `ScrollTrigger` (or `IntersectionObserver` centered at the navbar height) to update `data-nav-theme` and `data-page-theme` on `<html>` / `<header>` whenever a band crosses the trigger line.
+- Style navbar text, pill background, and page surface using CSS custom properties keyed off `[data-nav-theme="dark"]` / `[data-page-theme="dark"]` with a `300ms–450ms` `cubic-bezier(0.16, 1, 0.3, 1)` color transition.
+- Reference implementation: [theme-polarity-switch.js](./examples/theme-polarity-switch.js).
+
+## 2. Cinematic Section Reveals (`clip-path`, Curved Seams & Specular Rims)
+- **Curved Dark-Seam Cut-Ins (Scrolltide Pattern):** Instead of flat horizontal color stripes between bone-light and obsidian-dark bands, float dark chapters inside rounded curved seams (`border-radius: 36px`, subtle horizontal margin) over light bands lined with faint architectural vertical hairlines (`rgba(18, 18, 20, 0.055)`).
+- **1px Top-Edge Specular Rim Highlight:** On dark cards, replace uniform heavy borders with a concentrated `1px` radial top-edge highlight (`linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.55), transparent)`) and a soft radial horizon glow emerging from deep black above footers.
+- **Center-Expand Media Section:** Start a media frame with `clip-path: inset(12% 14% round 24px)` and scrub to `clip-path: inset(0% 0% round 0px)` as it enters the center viewport — zero layout reflow, pure GPU compositing.
+- **Curtain / Split Reveal:** Pair a solid background mask (`scaleY: 1 -> 0` with `transform-origin: top`) with a subtle `scale: 1.08 -> 1` image settle inside an `overflow: hidden` container.
+
+## 3. Native View Transitions API (Zero-JS / MPA & SPA)
+- For multi-page sites (Astro, static HTML, Rails, Next.js MPA), opt in with `@view-transition { navigation: auto; }` and assign matching `view-transition-name` values to persistent headers or hero thumbnails for shared-element morphs.
+- For SPA state/route changes, wrap DOM updates in `if (document.startViewTransition) document.startViewTransition(updateDOM)` with custom `::view-transition-old(root)` / `::view-transition-new(root)` blur-fade or curtain-wipe keyframes.
+- Reference stylesheet: [view-transitions.css](./examples/view-transitions.css).
+
+## 4. Barba.js for Custom Timeline Page Transitions (Static / Astro / Webflow-Style HTML)
+- Structure HTML as `<body data-barba="wrapper"><main data-barba="container" data-barba-namespace="home">...</main></body>`.
+- In `leave(data)`: animate a full-viewport transition curtain in (`clip-path` or `yPercent`), `await` completion, and call `ctx.revert()` on the departing page's `gsap.context()` + `ScrollTrigger.getAll().forEach(t => t.kill())`.
+- In `enter(data)`: scroll to `0`, re-initialize Lenis + page modules, animate the curtain out, and trigger hero `[data-load-reveal]` choreography.
+- Add `data-barba-prevent` to external, download, or anchor-only links.
+
+## Verification Checklist
+- Floating navbar contrast remains WCAG AA readable across every light, dark, and accent section.
+- Navigating back/forward (`popstate`) restores scroll position and leaves zero orphaned `ScrollTrigger` instances.
+
+---
+## SOURCE: kit/skills/shader-and-canvas-backgrounds/SKILL.md
+
+---
+name: shader-and-canvas-backgrounds
+description: >-
+  Builds zero-dependency, 100% free atmospheric Canvas 2D and raw WebGL/GLSL
+  shader backgrounds inspired by Scrolltide: dual-tone particle nebulae, fluid
+  aurora mesh gradients, interactive halftone dot matrices, and specular horizon
+  glows. Enforces DPR capping, IntersectionObserver pausing, and reduced-motion
+  safety. Use when adding subtle WebGL/canvas atmosphere behind DOM content.
+---
+
+# Atmospheric Shader & Canvas Backgrounds (Zero Dependencies)
+
+Deliver Scrolltide-grade atmospheric backgrounds with **0 KB of paid libraries** using pure Canvas 2D or raw WebGL fragment shaders.
+
+## Six Signature Presets
+
+1. **Dual-Tone Particle Nebula (Canvas 2D):** Warm coral/amber radial bloom on the left + electric cyan bloom on the right over obsidian ink, layered with softly drifting depth-sorted luminous dust that shifts subtly with pointer parallax. See [dual-tone-nebula.js](./examples/dual-tone-nebula.js).
+2. **Fluid Aurora Mesh (Raw WebGL GLSL):** Fullscreen triangle (`gl.TRIANGLES`, 3 vertices — zero vertex buffer boilerplate) evaluating layered organic sine/cosine interference bands mixed with smooth specular highlights. See [glsl-aurora-shader.js](./examples/glsl-aurora-shader.js).
+3. **Interactive Halftone Dot Matrix (Canvas 2D):** Calibrated grid of dots whose radius and luminance ripple radially outward from pointer coordinates and scroll velocity.
+4. **Liquid Specular Horizon (Canvas 2D / CSS):** Low-intensity radial horizon glow rising from deep black above footers or dark CTA sections — pairs effortlessly with 1px top-edge specular card rims.
+5. **Reeded / Fluted Glass Refraction + Clear Cursor Lens (Raw WebGL):** Renders real photography (`TEXTURE_2D`, `UNPACK_FLIP_Y_WEBGL = true`, cover-fit aspect UVs) through breathing vertical fluted ribs with subtle R/G/B chromatic split, opening a crisp undistorted circular lens around the pointer (gently wandering when idle). See [reeded-glass-lens.js](./examples/reeded-glass-lens.js).
+6. **1-Bit Ordered 4×4 Bayer Dither (Canvas 2D):** Renders a shaded low-resolution morphing 3D sphere/torus offscreen (`width / 4 × height / 4`, drawn back with `imageSmoothingEnabled = false`) and thresholds pixels through a 4×4 Bayer matrix into crisp high-contrast 1-bit palette tones.
+
+## Non-Negotiable Performance & A11y Guardrails
+1. **DPR Cap:** Clamp `Math.min(window.devicePixelRatio || 1, 1.75)` (use `<= 1.5` for fullscreen fragment shaders) so 4K/Retina laptops stay at 60–120fps.
+2. **Auto-Pause Offscreen:** Attach an `IntersectionObserver` to the `<canvas>` container AND listen to `document.visibilitychange`. Never spin `requestAnimationFrame` when the canvas is scrolled out of view.
+3. **Frame-Rate-Independent Time:** Advance `uTime` via clamped `deltaTime` (`Math.min(dt, 0.05)`) rather than incrementing by a constant per frame.
+4. **Reduced Motion:** Under `(prefers-reduced-motion: reduce)`, render **one crisp static frame** and stop the RAF loop immediately.
+5. **Graceful WebGL Fallback:** If `canvas.getContext("webgl")` returns `null`, fall back seamlessly to the Canvas 2D dual-tone renderer or CSS radial gradients.
+
+## Verification Checklist
+- Scrolling away from the shader section stops RAF execution (`isVisible === false`).
+- Text over the canvas keeps WCAG AA contrast (`>= 4.5:1`) via subtle readability scrims.
+- Resizing the viewport cleanly updates `canvas.width`, `canvas.height`, and `gl.viewport(...)` without stretching.
+
+---
+## SOURCE: kit/skills/tactile-themes-and-masks/SKILL.md
+
+---
+name: tactile-themes-and-masks
+description: Builds original tactile archival and ceremonial motion themes using pure CSS 3D prisms (vinyl LP / book / archive shelves), SVG fractal-noise ink-bleed displacement masks, Canvas 2D rising steam & water-infusion bloom physics, horizontal shoji double-shutter clip-path wipes, animated SVG steep timer rings, harvest aroma meters, cursor ink-hole spotlights, hover-inflate mega-type, and colorway flood switchers. Use when crafting signature storytelling themes, listening bars, fine tea houses, editorial catalogs, or product configurators.
+---
+
+# Tactile Themes & Organic Masks
+
+Build signature, tactile, zero-cost themes inspired by physical craft (12" vinyl LP crates, single-estate ceremonial tea houses, archival monographs, and product studios) without heavy 3D downloads or paid templates.
+
+## 1. 3D Physical Archive Shelf / Vinyl LP Crate (`preserve-3d`)
+- **Geometry:** Wrap items inside a container with `perspective: 2200px` and give each item `transform-style: preserve-3d`.
+- **Two perpendicular faces:**
+  - **Spine face** sits front-facing at `translateZ(depth / 2)` for unselected records.
+  - **Cover face** sits perpendicular at `rotateY(90deg) translateZ(spineWidth / 2)` so rotating the active sleeve `rotateY(-86deg)` swings the artwork cleanly toward the viewer with a `-1.5deg` to `-2.5deg` editorial tilt.
+- **Pull-out Vinyl Disc:** Place a glossy radial-groove disc inside the sleeve (`z-index: -1`) that slides horizontally out (`translateX(36%)`) and spins gently (`33⅓ RPM` ≈ `18s` linear infinite) only on `.is-active`, paused under `prefers-reduced-motion: reduce`.
+- **Sliding Tab Indicator:** Use ONE shared indicator pill under genre/era filter tabs moving strictly via `transform: translate3d(x, 0, 0)` and `width` transitions.
+
+## 2. Organic SVG Ink-Bleed Displacement Reveal
+Replace rigid box fades on archival modal covers with organic liquid ink expansion:
+```xml
+<svg viewBox="0 0 400 400">
+  <defs>
+    <filter id="ink-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="95" />
+    </filter>
+    <mask id="ink-mask">
+      <g filter="url(#ink-filter)">
+        <circle cx="110" cy="140" r="0" fill="#fff" />
+        <circle cx="265" cy="120" r="0" fill="#fff" />
+        <circle cx="200" cy="240" r="0" fill="#fff" />
+        <circle cx="300" cy="295" r="0" fill="#fff" />
+        <circle cx="120" cy="300" r="0" fill="#fff" />
+      </g>
+    </mask>
+  </defs>
+  <image href="./cover.jpg" width="400" height="400" mask="url(#ink-mask)" />
+</svg>
+```
+- Animate circle `attr: { r: 190..220 }` with staggered `power3.out` (`0.85–1.0s`).
+- Under `prefers-reduced-motion: reduce`, set final `r` immediately with no turbulence expansion.
+
+## 3. Rising Steam & Infusion Bloom → SVG Steep Ring → Shoji Shutter Reveal
+- **DPR-Capped Canvas 2D:** Cap `devicePixelRatio` at `2`, pause offscreen with `IntersectionObserver`. Draw multi-harmonic curling silk steam plumes rising over pale celadon water (`Stage 01`), morphing into radial amber-jade convection blooms with drifting sculpted Bezier tea leaves (`Stage 02`).
+- **Animated SVG Steep Timer Ring:** Bind `stroke-dashoffset` directly to sequence progress (`circumference * (1 - pct)`) paired with frosted botanical telemetry cards (`Stage 03`).
+- **Shoji Double-Shutter Reveal:** Unveil the interactive 2-column tasting atelier from center outward via `clip-path: inset(0% 50% 0% 50%)` → `inset(0% 0% 0% 0%)` (`Stage 04`).
+- **GPU Aroma Meters:** Animate tasting bars (`Umami`, `Floral`, `Body`) strictly via `transform: scaleX(...)` with `transform-origin: left center` and a live brewed liquor color swatch (`--tea-liquor`).
+
+## 4. Compact Interactive Hero Concepts
+- **Cursor Ink-Hole Spotlight:** Track pointer coordinates into CSS variables (`--spot-x`, `--spot-y`) driving a `mask-image: radial-gradient(...)` over giant muted display type. Add gentle auto-orbit drift when idle so touch devices still perceive the reveal.
+- **Hover-Inflate Mega-Type:** Wrap letters in inline-block spans and animate `scaleY`/`scaleX`/`y`/`rotation` with neighboring letter falloff on `pointerenter`, settling elastically (`elastic.out(1, 0.55)`) on leave.
+- **Colorway Flood Switcher:** Expand an absolute circular backdrop (`scale: 0 -> 3.1`) from behind the product cut-out when a swatch is clicked, then commit the solid background color `onComplete` so repeated clicks always ripple freshly.
+
+## Checklist
+- GPU-only transforms (`translate3d`, `scale`, `rotate`, `clip-path`, `opacity`).
+- Keyboard (`ArrowLeft`/`ArrowRight`/`Escape`) and ARIA tab/dialog support on shelves & sheets.
+- Respect `prefers-reduced-motion: reduce` and touch viewports (`390×844` zero overflow).
+
