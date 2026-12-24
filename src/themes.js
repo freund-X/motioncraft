@@ -628,6 +628,12 @@ function initTeaAtelier() {
   const harvestList = document.getElementById("tea-harvest-list");
   const harvestCounter = document.getElementById("tea-harvest-counter");
 
+  const shot1 = document.getElementById("tea-shot-1");
+  const shot2 = document.getElementById("tea-shot-2");
+  const shot3 = document.getElementById("tea-shot-3");
+  const shotCaption = document.getElementById("tea-shot-caption");
+  const atelierBg = document.getElementById("tea-atelier-bg");
+
   const activeJp = document.getElementById("tea-active-jp");
   const activeName = document.getElementById("tea-active-name");
   const activeSpecs = document.getElementById("tea-active-specs");
@@ -657,25 +663,24 @@ function initTeaAtelier() {
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const rangeLerp = (v, a, b) => clamp01((v - a) / (b - a));
 
-  // Precomputed drifting sculpted tea leaves
-  const leaves = Array.from({ length: 12 }, (_, i) => ({
-    xFrac: 0.14 + ((i * 29) % 72) / 100,
-    yFrac: 0.18 + ((i * 43) % 68) / 100,
-    scale: 0.65 + (i % 4) * 0.24,
-    angle: (i / 12) * Math.PI * 2,
-    driftSpeed: 0.25 + (i % 5) * 0.08,
-    phase: i * 1.17,
-    hue: i % 2 === 0 ? "#4D7B57" : "#7B9E5C",
+  // Subtle golden sunlit water motes layered over full-bleed photography
+  const motes = Array.from({ length: 24 }, (_, i) => ({
+    xFrac: 0.08 + ((i * 31) % 84) / 100,
+    yFrac: 0.1 + ((i * 47) % 80) / 100,
+    radius: 1.4 + (i % 4) * 1.1,
+    speed: 0.25 + (i % 5) * 0.1,
+    phase: i * 1.29,
+    gold: i % 2 === 0,
   }));
 
-  // 6 multi-harmonic rising steam plumes
-  const plumes = Array.from({ length: 6 }, (_, i) => ({
-    xBase: 0.18 + (i / 5) * 0.64,
-    amp: 14 + (i % 3) * 10,
-    freq: 0.012 + (i % 2) * 0.005,
-    speed: 0.9 + (i % 4) * 0.22,
-    width: 24 + (i % 3) * 12,
-    phase: i * 1.35,
+  // 5 curling translucent silk steam plumes floating optically over photography
+  const plumes = Array.from({ length: 5 }, (_, i) => ({
+    xBase: 0.22 + (i / 4) * 0.52,
+    amp: 16 + (i % 3) * 10,
+    freq: 0.011 + (i % 2) * 0.004,
+    speed: 0.85 + (i % 4) * 0.2,
+    width: 22 + (i % 3) * 12,
+    phase: i * 1.42,
   }));
 
   const resizeCanvas = () => {
@@ -688,85 +693,32 @@ function initTeaAtelier() {
     drawScene();
   };
 
-  function drawTeaLeaf(x, y, scale, angle, color, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.scale(scale, scale);
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.moveTo(-26, 0);
-    ctx.bezierCurveTo(-12, -16, 12, -14, 28, 0);
-    ctx.bezierCurveTo(12, 14, -12, 16, -26, 0);
-    ctx.fillStyle = color;
-    ctx.fill();
-    // Delicate central midrib vein
-    ctx.beginPath();
-    ctx.moveTo(-22, 0);
-    ctx.quadraticCurveTo(0, -2, 22, 0);
-    ctx.strokeStyle = "rgba(232, 240, 222, 0.42)";
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-    ctx.restore();
-  }
-
   function drawScene() {
     if (!ctx) return;
-    const bloom = rangeLerp(progress, 0.16, 0.56);
-    const steamFade = 1 - rangeLerp(progress, 0.28, 0.62);
-    const cx = cw * 0.5;
-    const cy = ch * 0.52;
-    const maxR = Math.max(cw, ch) * 0.78;
-
-    // Stage 1: Porcelain-celadon base transitioning smoothly to deep jade-ink
+    // Always keep canvas transparent so full-bleed brewing/macro photographs shine through!
     ctx.clearRect(0, 0, cw, ch);
-    ctx.fillStyle = "#EDF1EA";
-    ctx.fillRect(0, 0, cw, ch);
 
-    if (bloom > 0.01) {
-      const inkGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, maxR * (0.28 + bloom * 0.92));
-      inkGrad.addColorStop(0, `rgba(182, 141, 76, ${0.45 * bloom})`);
-      inkGrad.addColorStop(0.26, `rgba(47, 93, 70, ${0.88 * bloom})`);
-      inkGrad.addColorStop(0.58, `rgba(21, 38, 31, ${0.96 * bloom})`);
-      inkGrad.addColorStop(1, `rgba(17, 28, 24, ${bloom})`);
-      ctx.fillStyle = inkGrad;
-      ctx.fillRect(0, 0, cw, ch);
-    }
+    const steamAlpha = clamp01(1 - rangeLerp(progress, 0.28, 0.5) + rangeLerp(progress, 0.52, 0.72) * 0.72);
+    const moteAlpha = clamp01(rangeLerp(progress, 0.18, 0.42));
 
-    // Layered water-infusion convection rings (Stage 2–3)
-    if (bloom > 0.04) {
-      for (let k = 0; k < 4; k++) {
-        const ringR = (0.16 + k * 0.13 + bloom * 0.18) * Math.min(cw, ch);
-        const rx = cx + Math.cos(time * 0.4 + k * 1.6) * 20;
-        const ry = cy + Math.sin(time * 0.35 + k * 1.2) * 14;
-        const rg = ctx.createRadialGradient(rx, ry, ringR * 0.1, rx, ry, ringR);
-        rg.addColorStop(0, k % 2 === 0 ? "rgba(189, 211, 122, 0.22)" : "rgba(182, 141, 76, 0.18)");
-        rg.addColorStop(1, "rgba(17, 28, 24, 0)");
-        ctx.fillStyle = rg;
-        ctx.beginPath();
-        ctx.arc(rx, ry, ringR, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // 6 curling translucent rising silk steam plumes (Stage 1)
-    if (steamFade > 0.02) {
+    // Delicate curling steam plumes (Stage 1 & Stage 3)
+    if (steamAlpha > 0.04) {
       plumes.forEach((p) => {
         ctx.save();
         ctx.beginPath();
         const startX = cw * p.xBase;
-        for (let y = ch + 20; y >= -20; y -= 14) {
+        for (let y = ch * 0.88; y >= -20; y -= 16) {
           const norm = 1 - y / ch;
           const sway =
-            Math.sin(y * p.freq - time * p.speed + p.phase) * p.amp * (0.4 + norm * 0.9) +
-            Math.cos(y * p.freq * 0.55 + time * 0.5 + p.phase) * (p.amp * 0.35);
-          if (y === ch + 20) ctx.moveTo(startX + sway, y);
+            Math.sin(y * p.freq - time * p.speed + p.phase) * p.amp * (0.35 + norm * 0.95) +
+            Math.cos(y * p.freq * 0.55 + time * 0.45 + p.phase) * (p.amp * 0.3);
+          if (y === ch * 0.88) ctx.moveTo(startX + sway, y);
           else ctx.lineTo(startX + sway, y);
         }
-        const sg = ctx.createLinearGradient(0, ch, 0, 0);
-        sg.addColorStop(0, "rgba(255, 255, 255, 0)");
-        sg.addColorStop(0.32, `rgba(255, 255, 255, ${0.42 * steamFade})`);
-        sg.addColorStop(0.75, `rgba(220, 234, 222, ${0.26 * steamFade})`);
+        const sg = ctx.createLinearGradient(0, ch * 0.88, 0, 0);
+        sg.addColorStop(0, "rgba(255, 250, 240, 0)");
+        sg.addColorStop(0.35, `rgba(255, 252, 244, ${0.14 * steamAlpha})`);
+        sg.addColorStop(0.75, `rgba(224, 236, 224, ${0.09 * steamAlpha})`);
         sg.addColorStop(1, "rgba(255, 255, 255, 0)");
         ctx.strokeStyle = sg;
         ctx.lineWidth = p.width;
@@ -776,14 +728,20 @@ function initTeaAtelier() {
       });
     }
 
-    // Drifting sculpted whole tea leaves unfurling smoothly in water currents
-    leaves.forEach((lf, i) => {
-      const floatX = cw * lf.xFrac + Math.sin(time * lf.driftSpeed + lf.phase) * (18 + bloom * 26);
-      const floatY = ch * lf.yFrac + Math.cos(time * lf.driftSpeed * 0.8 + lf.phase) * (14 + bloom * 22);
-      const rot = lf.angle + time * (0.14 + bloom * 0.16) * (i % 2 === 0 ? 1 : -1);
-      const alpha = 0.24 + bloom * 0.42;
-      drawTeaLeaf(floatX, floatY, lf.scale * (0.85 + bloom * 0.25), rot, lf.hue, alpha);
-    });
+    // Subtle sunlit micro-motes shimmering over macro infusion & close-up cup
+    if (moteAlpha > 0.02) {
+      motes.forEach((m) => {
+        const mx = cw * m.xFrac + Math.sin(time * m.speed + m.phase) * 18;
+        const my = ch * m.yFrac + Math.cos(time * m.speed * 0.7 + m.phase) * 14;
+        const pulse = 0.5 + 0.5 * Math.sin(time * 1.4 + m.phase);
+        ctx.fillStyle = m.gold
+          ? `rgba(244, 214, 146, ${(0.22 + pulse * 0.22) * moteAlpha})`
+          : `rgba(200, 232, 190, ${(0.18 + pulse * 0.18) * moteAlpha})`;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
   }
 
   // Build 5 harvest selector rows
@@ -832,12 +790,46 @@ function initTeaAtelier() {
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", String(on));
     });
+
+    if (!prefersReduced() && atelierBg) {
+      gsap.fromTo(atelierBg, { scale: 1.04 }, { scale: 1, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+    }
+    if (!prefersReduced() && activeName) {
+      gsap.fromTo(activeName, { y: 8, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out", overwrite: "auto" });
+    }
   };
 
   const applyProgress = (p) => {
     progress = clamp01(p);
     if (scrubber) scrubber.value = String(Math.round(progress * 100));
     if (progressReadout) progressReadout.textContent = `${Math.round(progress * 100)}%`;
+
+    // Crossfaded Full-Bleed Photographic Film Stack (Ken Burns parallax)
+    if (shot1) {
+      const op1 = 1 - rangeLerp(progress, 0.24, 0.4);
+      const sc1 = 1.07 - rangeLerp(progress, 0, 0.4) * 0.07;
+      shot1.style.opacity = String(op1);
+      shot1.style.transform = `scale(${sc1.toFixed(3)})`;
+    }
+    if (shot2) {
+      const enter2 = rangeLerp(progress, 0.22, 0.38);
+      const exit2 = 1 - rangeLerp(progress, 0.52, 0.66);
+      const sc2 = 1.02 + rangeLerp(progress, 0.22, 0.66) * 0.11;
+      shot2.style.opacity = String(enter2 * exit2);
+      shot2.style.transform = `scale(${sc2.toFixed(3)})`;
+    }
+    if (shot3) {
+      const enter3 = rangeLerp(progress, 0.5, 0.64);
+      const sc3 = 1.06 - rangeLerp(progress, 0.5, 0.92) * 0.06;
+      shot3.style.opacity = String(enter3);
+      shot3.style.transform = `scale(${sc3.toFixed(3)})`;
+    }
+    if (shotCaption) {
+      if (progress < 0.31) shotCaption.textContent = "SHOT 01 · KYŪSU POUR";
+      else if (progress < 0.58) shotCaption.textContent = "SHOT 02 · MACRO LEAF BLOOM";
+      else shotCaption.textContent = "SHOT 03 · YUNOMI CLOSE-UP";
+      shotCaption.style.opacity = String(1 - rangeLerp(progress, 0.72, 0.8));
+    }
 
     // Stage 1: Porcelain-celadon hero copy fade
     if (heroLayer) {

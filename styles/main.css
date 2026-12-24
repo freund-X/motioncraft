@@ -4140,6 +4140,10 @@ dialog.recipe-dialog::backdrop {
   margin-bottom: 16px;
 }
 
+.tea-controls .ease-mode-tabs {
+  flex-wrap: wrap;
+}
+
 .tea-controls__right {
   display: flex;
   align-items: center;
@@ -4153,31 +4157,102 @@ dialog.recipe-dialog::backdrop {
 
 .tea-stage {
   position: relative;
-  min-height: clamp(430px, 48vw, 510px);
+  height: clamp(480px, 52vw, 600px);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #edf1ea;
-  border: 1px solid rgba(47, 93, 70, 0.16);
+  background: #141c18;
+  border: 1px solid rgba(47, 93, 70, 0.2);
+}
+
+/* Full-bleed photographic film stack */
+.tea-photo-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tea-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.tea-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tea-shot--pour {
+  opacity: 1;
+}
+
+.tea-shot--pour img {
+  object-position: 36% 52%;
+}
+
+.tea-shot--macro img {
+  object-position: 50% 50%;
+}
+
+/* Intimate macro crop onto the speckled stoneware yunomi teacup */
+.tea-shot--cup img {
+  object-position: 68% 60%;
+  transform-origin: 68% 60%;
+  transform: scale(1.48);
+  filter: brightness(0.76) saturate(1.14) contrast(1.06);
+}
+
+.tea-shot-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    linear-gradient(90deg, rgba(12, 18, 15, 0.08) 0%, rgba(12, 18, 15, 0.22) 52%, rgba(12, 18, 15, 0.68) 100%),
+    linear-gradient(180deg, rgba(12, 18, 15, 0.34) 0%, transparent 28%, transparent 72%, rgba(12, 18, 15, 0.56) 100%);
+  pointer-events: none;
 }
 
 #tea-infusion-canvas {
   position: absolute;
   inset: 0;
+  z-index: 6;
   width: 100%;
   height: 100%;
   display: block;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
-/* Stage 1: Porcelain-Celadon Hero */
+.tea-shot-caption {
+  position: absolute;
+  left: clamp(16px, 2.6vw, 28px);
+  bottom: clamp(14px, 2.4vw, 24px);
+  z-index: 16;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 18, 15, 0.62);
+  border: 1px solid rgba(246, 243, 236, 0.22);
+  color: #f4f1ea;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Stage 1: Full-Bleed Porcelain-Ivory Hero */
 .tea-hero-layer {
   position: absolute;
   inset: 0;
   z-index: 10;
-  padding: clamp(22px, 3.6vw, 40px);
+  padding: clamp(22px, 3.6vw, 42px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #1c3127;
+  color: #f6f3ec;
   pointer-events: none;
 }
 
@@ -4186,14 +4261,15 @@ dialog.recipe-dialog::backdrop {
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
 .tea-brand__jp {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  color: #2f5d46;
+  letter-spacing: 0.18em;
+  color: #e8e0cf;
 }
 
 .tea-brand__en {
@@ -4201,31 +4277,32 @@ dialog.recipe-dialog::backdrop {
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.34em;
-  color: #556b5e;
+  color: rgba(246, 243, 236, 0.78);
 }
 
 .tea-hero-copy {
   margin-left: auto;
   text-align: right;
-  max-width: 340px;
+  max-width: 380px;
 }
 
 .tea-hero-copy h3 {
   font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(2.35rem, 4.8vw, 4rem);
+  font-size: clamp(2.45rem, 5vw, 4.4rem);
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.025em;
   margin: 0;
-  color: #172820;
+  color: #f8f5ee;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
 }
 
 .tea-hero-copy p {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   margin: 12px 0 0;
-  color: #486455;
+  color: #dfc896;
 }
 
 /* Stage 2: Hollow INFUSION Mega Word */
@@ -4316,78 +4393,89 @@ dialog.recipe-dialog::backdrop {
   backdrop-filter: blur(8px);
 }
 
-/* Stage 4: Horizontal Shoji Double-Shutter Atelier */
+/* Stage 4: Full-Bleed Horizontal Shoji Double-Shutter Atelier */
 .tea-atelier-layer {
   position: absolute;
   inset: 0;
   z-index: 22;
   background: #e2e8df;
   color: #18271f;
-  padding: clamp(18px, 3vw, 28px);
+  padding: clamp(20px, 3.2vw, 34px);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   clip-path: inset(0% 50% 0% 50%);
   visibility: hidden;
   pointer-events: none;
-}
-
-.tea-atelier__grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
-  gap: clamp(18px, 3vw, 32px);
-  align-items: center;
-}
-
-.tea-showcase {
-  display: grid;
-  grid-template-columns: 158px 1fr;
-  gap: 18px;
-  align-items: center;
-}
-
-.tea-showcase__frame {
-  position: relative;
-  border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
-  background: #d9e0d5;
-  box-shadow: 0 18px 36px -14px rgba(17, 28, 24, 0.28);
 }
 
-.tea-showcase__aura {
+.tea-atelier__bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(17, 28, 24, 0.42) 100%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 26% 62%;
+  z-index: 0;
+  will-change: transform;
+}
+
+.tea-atelier__wash {
+  position: absolute;
+  inset: 0;
+  background: var(--tea-liquor, #bdd37a);
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  z-index: 1;
+  pointer-events: none;
+  transition: background-color 420ms ease;
+}
+
+.tea-atelier__frost {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(226, 232, 223, 0.08) 0%, rgba(226, 232, 223, 0.28) 44%, rgba(226, 232, 223, 0.86) 100%),
+    linear-gradient(180deg, rgba(226, 232, 223, 0.04) 0%, rgba(226, 232, 223, 0.1) 52%, rgba(226, 232, 223, 0.82) 100%);
   z-index: 2;
   pointer-events: none;
 }
 
-.tea-showcase__frame img {
+.tea-atelier__grid {
+  position: relative;
+  z-index: 5;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(18px, 3vw, 34px);
+  align-items: flex-end;
+}
+
+.tea-atelier__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(242, 245, 239, 0.72);
+  border: 1px solid rgba(24, 39, 31, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  max-width: 400px;
 }
 
 .tea-liquor-chip {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  z-index: 4;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 5px 8px;
+  gap: 7px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(17, 28, 24, 0.72);
+  background: rgba(17, 28, 24, 0.86);
   color: #f2f5ed;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(6px);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
 }
 
 .tea-liquor-swatch {
@@ -4409,31 +4497,38 @@ dialog.recipe-dialog::backdrop {
 
 .tea-showcase__meta h4 {
   font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.35rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.04;
   margin: 4px 0 6px;
 }
 
 .tea-active-specs {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: #5b6e62;
+  color: #465d4f;
 }
 
 .tea-active-notes {
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: #2b3f34;
+  color: #213429;
 }
 
-/* Right Column: 5-Harvest Selector + Aroma Profile Meters */
+/* Right Column: Frosted Glass Tasting Tray */
 .tea-selector-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(242, 245, 239, 0.78);
+  border: 1px solid rgba(24, 39, 31, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 42px -18px rgba(17, 28, 24, 0.24);
 }
 
 .tea-selector-head {
@@ -4746,25 +4841,41 @@ dialog.recipe-dialog::backdrop {
     bottom: 18px;
   }
   .tea-stage {
-    min-height: 620px;
+    height: auto;
+    min-height: 760px;
   }
   .tea-atelier-layer {
-    align-items: flex-start;
+    align-items: flex-end;
+    padding: 230px 14px 16px;
     overflow-y: auto;
+  }
+  .tea-atelier__bg {
+    height: 300px;
+    object-position: 46% 80%;
+  }
+  .tea-atelier__frost {
+    background: linear-gradient(180deg, rgba(226, 232, 223, 0) 0%, rgba(226, 232, 223, 0.08) 28%, rgba(226, 232, 223, 0.94) 38%, #e2e8df 100%);
   }
   .tea-atelier__grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 10px;
   }
-  .tea-showcase {
-    grid-template-columns: 108px 1fr;
-    gap: 12px;
+  .tea-atelier__left {
+    max-width: none;
+    padding: 12px 14px;
+  }
+  .tea-selector-col {
+    padding: 12px;
   }
   .tea-harvest-btn {
     padding: 7px 10px;
   }
   .tea-harvest-btn__right {
     display: none;
+  }
+  .tea-controls .ease-mode-btn {
+    padding: 6px 9px;
+    font-size: 0.68rem;
   }
 }
 

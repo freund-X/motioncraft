@@ -317,27 +317,28 @@ Build an original Japanese listening-bar 3D Vinyl LP Crate ("KISSA GROOVE") usin
 7. Detail Sheet: Modal with SVG <filter><feTurbulence/><feDisplacementMap scale="95"/></filter> ink-bleed <mask> expanding over the album sleeve.`,
     },
     "theme-tea": {
-      title: "YŪGEN TEA — Steam Plumes, Infusion Bloom & Shoji Shutter Atelier",
+      title: "YŪGEN TEA — Full-Bleed Brewing, Macro Infusion & Shoji Atelier",
       badge: "Skill: tactile-themes-and-masks · $0",
-      notes: "100% original fine-tea showcase: DPR-capped Canvas 2D rising steam & jade infusion convection bloom, animated SVG circular steep ring, horizontal shoji double-shutter clip-path reveal, and GPU scaleX aroma meters.",
-      code: `// Horizontal Shoji Double-Shutter Reveal (Stage 4)
+      notes: "Cinema-grade full-bleed photographic film stack with subtle Ken Burns parallax, transparent Canvas 2D steam/motes overlay (mix-blend-mode: screen), animated SVG circular steep ring, and horizontal shoji double-shutter reveal.",
+      code: `// Full-bleed crossfade film stack + Ken Burns scale
+shot1.style.opacity = 1 - rangeLerp(progress, 0.24, 0.40);
+shot2.style.opacity = rangeLerp(progress, 0.22, 0.38) * (1 - rangeLerp(progress, 0.52, 0.66));
+shot2.style.transform = \`scale(\${1.02 + rangeLerp(progress, 0.22, 0.66) * 0.11})\`;
+
+// Horizontal Shoji Double-Shutter Reveal (Stage 4)
 const open = clamp01((progress - 0.74) / 0.22);
 const side = ((1 - open) * 50).toFixed(1);
 atelierLayer.style.clipPath = \`inset(0% \${side}% 0% \${side}%)\`;
 
-// Animated SVG Steep Ring
-const circ = 2 * Math.PI * 52;
-steepRing.style.strokeDashoffset = String(circ * (1 - steepPct));
-
-// GPU-only aroma profile meters
-barEl.style.transform = \`scaleX(\${harvest.bars[key]})\`;`,
+// Transparent Canvas 2D steam plumes over real photography
+ctx.clearRect(0, 0, cw, ch); // mix-blend-mode: screen`,
       prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + design-blueprint-first).
-Build an original single-estate ceremonial tea showcase ("YŪGEN TEA") using a celadon/jade/washi/gold palette (#EDF1EA, #111C18, #E2E8DF, #2F5D46, #B68D4C):
-- Stage 1 (0–28%): Pale porcelain-celadon ground with 6 curling translucent rising Canvas 2D steam plumes and serene Newsreader/Fraunces copy ("STEEP IN SILENCE.").
-- Stage 2 (28–56%): Organic amber-jade water-infusion ink bloom and drifting sculpted Bezier tea leaves behind hollow stroked "INFUSION" typography.
-- Stage 3 (56–76%): Animated SVG circular steep timer ring (stroke-dashoffset) with 3 frosted botanical telemetry cards.
-- Stage 4 (76–100%): Horizontal shoji double-shutter wipe (clip-path: inset(0% 50% 0% 50%) -> inset(0% 0% 0% 0%)) unveiling a 2-column tasting atelier with a chazutsu tea caddy, live brewed liquor color swatch, 5 clickable harvests, and GPU scaleX aroma meters (Umami, Floral, Body).
-Honor prefers-reduced-motion and pause Canvas 2D RAF offscreen via IntersectionObserver.`,
+Build a full-bleed single-estate ceremonial tea experience ("YŪGEN TEA"):
+- Stage 1 (0–28%): Full-bleed dark-clay kyūsu teapot pouring arc over wet emerald leaves (tea-01-brewing-pour.jpg), transparent Canvas 2D curling steam wisps (mix-blend-mode: screen), porcelain-ivory Newsreader copy ("STEEP IN SILENCE.") on the right negative space.
+- Stage 2 (28–56%): Crossfade into extreme macro underwater tea leaves unfurling in golden-jade infusion ribbons (tea-02-macro-infusion.jpg) with slow Ken Burns push behind hollow stroked "INFUSION" typography.
+- Stage 3 (56–76%): Intimate close-up yunomi teacup shot behind animated SVG circular steep timer ring (stroke-dashoffset) and 3 frosted botanical telemetry pills.
+- Stage 4 (76–100%): Horizontal shoji double-shutter wipe (clip-path: inset(0% 50% 0% 50%) -> inset(0% 0% 0% 0%)) revealing a full-bleed celadon chazutsu tea caddy atelier with frosted-glass 5-harvest selector, live brewed liquor swatch (--tea-liquor), and GPU scaleX aroma meters (Umami, Floral, Body).
+Honor prefers-reduced-motion and pause canvas RAF offscreen via IntersectionObserver.`,
     },
     "concept-kineta": {
       title: "KINETA — Hover-Inflate Mega-Typography",

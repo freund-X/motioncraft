@@ -1464,9 +1464,27 @@
           </div>
 
           <div class="tea-stage" id="tea-stage">
+            <!-- Full-bleed photographic film stack -->
+            <div class="tea-photo-stack" aria-hidden="true">
+              <div class="tea-shot tea-shot--pour" id="tea-shot-1">
+                <img src="./assets/images/tea-01-brewing-pour.jpg" alt="Ceremonial hot water pouring from clay kyusu teapot into glass pitcher" loading="lazy" />
+              </div>
+              <div class="tea-shot tea-shot--macro" id="tea-shot-2">
+                <img src="./assets/images/tea-02-macro-infusion.jpg" alt="Extreme macro close-up of whole emerald tea leaves unfurling in golden-jade water" loading="lazy" />
+              </div>
+              <div class="tea-shot tea-shot--cup" id="tea-shot-3">
+                <img src="./assets/images/tea-caddy-studio.jpg" alt="Close-up stoneware yunomi teacup filled with luminous jade-green steeped tea" loading="lazy" />
+              </div>
+              <div class="tea-shot-scrim" id="tea-shot-scrim"></div>
+            </div>
+
+            <!-- Transparent atmospheric steam plumes & sunlit water motes -->
             <canvas id="tea-infusion-canvas" aria-hidden="true"></canvas>
 
-            <!-- Stage 1: Porcelain-Celadon First Steep -->
+            <!-- Subtle bottom-left shot label -->
+            <span class="tea-shot-caption" id="tea-shot-caption">SHOT 01 · KYŪSU POUR</span>
+
+            <!-- Stage 1: Full-Bleed Brewing Pour Hero -->
             <div class="tea-hero-layer" id="tea-hero-layer">
               <div class="tea-brand">
                 <span class="tea-brand__jp">幽玄茶房</span>
@@ -1485,8 +1503,8 @@
             <div class="tea-telemetry-layer" id="tea-telemetry-layer" aria-hidden="true">
               <div class="tea-ring-wrap">
                 <svg class="tea-steep-svg" viewBox="0 0 132 132">
-                  <circle cx="66" cy="66" r="52" fill="rgba(17,28,24,0.48)" stroke="rgba(226,232,223,0.2)" stroke-width="2"/>
-                  <circle id="tea-steep-ring-progress" cx="66" cy="66" r="52" fill="none" stroke="#B68D4C" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 66 66)"/>
+                  <circle cx="66" cy="66" r="52" fill="rgba(17,28,24,0.48)" stroke="rgba(226,232,223,0.28)" stroke-width="2"/>
+                  <circle id="tea-steep-ring-progress" cx="66" cy="66" r="52" fill="none" stroke="#E2C07A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 66 66)"/>
                 </svg>
                 <div class="tea-ring-readout">
                   <span id="tea-timer-sec">01:30</span>
@@ -1500,19 +1518,19 @@
               </div>
             </div>
 
-            <!-- Stage 4: Horizontal Shoji Double-Shutter Atelier -->
+            <!-- Stage 4: Full-Bleed Horizontal Shoji Double-Shutter Atelier -->
             <div class="tea-atelier-layer" id="tea-atelier-layer" style="--tea-lacquer: #233B2E; --tea-liquor: #BDD37A;">
+              <img class="tea-atelier__bg" id="tea-atelier-bg" src="./assets/images/tea-caddy-studio.jpg" alt="Matte celadon Japanese chazutsu tea caddy beside stoneware yunomi cup" loading="lazy" />
+              <div class="tea-atelier__wash" aria-hidden="true"></div>
+              <div class="tea-atelier__frost" aria-hidden="true"></div>
+
               <div class="tea-atelier__grid">
-                <!-- Left Showcase: Studio Tea Caddy + Brewed Liquor Swatch -->
-                <div class="tea-showcase">
-                  <div class="tea-showcase__frame">
-                    <span class="tea-showcase__aura" aria-hidden="true"></span>
-                    <img src="./assets/images/tea-caddy-studio.jpg" alt="Matte celadon Japanese chazutsu tea caddy beside stoneware yunomi cup" loading="lazy" />
-                    <span class="tea-liquor-chip">
-                      <span class="tea-liquor-swatch" aria-hidden="true"></span>
-                      <span id="tea-active-liquor-label">Pale Jade Broth</span>
-                    </span>
-                  </div>
+                <!-- Left Floating Caption over Full-Bleed Tea Caddy -->
+                <div class="tea-atelier__left">
+                  <span class="tea-liquor-chip">
+                    <span class="tea-liquor-swatch" aria-hidden="true"></span>
+                    <span id="tea-active-liquor-label">Pale Jade Broth</span>
+                  </span>
                   <div class="tea-showcase__meta">
                     <span class="tea-active-jp" id="tea-active-jp">京都・宇治 · 240m</span>
                     <h4 id="tea-active-name">Uji Gyokuro</h4>
@@ -1521,7 +1539,7 @@
                   </div>
                 </div>
 
-                <!-- Right Panel: 5-Harvest Selector + Animated GPU Aroma Meters -->
+                <!-- Right Frosted Glass Tasting Tray -->
                 <div class="tea-selector-col">
                   <div class="tea-selector-head">
                     <span>SINGLE-ESTATE HARVESTS</span>
@@ -1551,7 +1569,7 @@
           </div>
 
           <div class="cap-row">
-            <span class="cap-badge"><b>Drawn with:</b> Canvas 2D Steam &amp; Ink Bloom · Shoji Shutter Clip · SVG Steep Ring</span>
+            <span class="cap-badge"><b>Drawn with:</b> Full-Bleed Photography · Canvas 2D Steam Overlay · Shoji Shutter Clip · SVG Steep Ring</span>
             <span class="cap-badge"><b>Responds to:</b> Scrub · Stage Pills · Harvest Tabs · Auto-Play</span>
             <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
           </div>
