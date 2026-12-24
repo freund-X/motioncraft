@@ -1351,12 +1351,12 @@
             <h2>Tactile archival worlds, built free</h2>
             <p class="lead">
               Two original motion themes reimagined for zero-cost CSS 3D, SVG fractal-noise ink masks,
-              and procedural Canvas 2D — inspired by analog listening bars and ceremonial espresso bars.
+              and procedural Canvas 2D — inspired by analog listening bars and single-estate ceremonial tea houses.
             </p>
           </div>
           <div class="controls-row" style="margin-top: 0;">
             <button type="button" class="btn btn--sm" data-open-recipe="theme-vinyl">Vinyl Crate Prompt &lt;/&gt;</button>
-            <button type="button" class="btn btn--sm" data-open-recipe="theme-spiral">Espresso Spiral Prompt &lt;/&gt;</button>
+            <button type="button" class="btn btn--sm" data-open-recipe="theme-tea">Tea Atelier Prompt &lt;/&gt;</button>
           </div>
         </div>
 
@@ -1445,87 +1445,114 @@
           </div>
         </div>
 
-        <!-- Lab 8B: UMBER & STEAM — Ceremonial Espresso Spiral & Orbital Ring -->
-        <div class="panel spiral-panel">
-          <div class="spiral-controls">
-            <div class="ease-mode-tabs" role="tablist" aria-label="Espresso spiral sequence stage">
-              <button type="button" class="ease-mode-btn is-active" data-spiral-stage="0">01 · Pour</button>
-              <button type="button" class="ease-mode-btn" data-spiral-stage="1">02 · Vortex</button>
-              <button type="button" class="ease-mode-btn" data-spiral-stage="2">03 · Tasting Notes</button>
-              <button type="button" class="ease-mode-btn" data-spiral-stage="3">04 · Orbital Ring</button>
+        <!-- Lab 8B: YŪGEN TEA — Single-Estate Steep Atelier (100% original fine-tea theme) -->
+        <div class="panel tea-panel">
+          <div class="tea-controls">
+            <div class="ease-mode-tabs" role="tablist" aria-label="Fine tea steep sequence stage">
+              <button type="button" class="ease-mode-btn is-active" data-tea-stage="0">01 · First Steep</button>
+              <button type="button" class="ease-mode-btn" data-tea-stage="1">02 · Leaf Bloom</button>
+              <button type="button" class="ease-mode-btn" data-tea-stage="2">03 · Steep Timer</button>
+              <button type="button" class="ease-mode-btn" data-tea-stage="3">04 · Tea Atelier</button>
             </div>
-            <div class="spiral-controls__right">
-              <div class="control-field spiral-scrubber-field">
-                <label for="spiral-scrubber"><span>Sequence Scrub</span><span id="spiral-progress-val">0%</span></label>
-                <input id="spiral-scrubber" type="range" min="0" max="100" step="1" value="0" />
+            <div class="tea-controls__right">
+              <div class="control-field tea-scrubber-field">
+                <label for="tea-scrubber"><span>Steep Progress</span><span id="tea-progress-val">0%</span></label>
+                <input id="tea-scrubber" type="range" min="0" max="100" step="1" value="0" />
               </div>
-              <button type="button" class="toggle-chip" id="spiral-autoplay-btn" aria-pressed="false">Auto-Play Sequence</button>
+              <button type="button" class="toggle-chip" id="tea-autoplay-btn" aria-pressed="false">Auto-Play Steep</button>
             </div>
           </div>
 
-          <div class="spiral-stage" id="spiral-stage">
-            <canvas id="spiral-vortex-canvas" aria-hidden="true"></canvas>
+          <div class="tea-stage" id="tea-stage">
+            <canvas id="tea-infusion-canvas" aria-hidden="true"></canvas>
 
-            <!-- Stage 1: Hero Pour -->
-            <div class="spiral-hero-layer" id="spiral-hero-layer">
-              <div class="spiral-brand">UMBER &amp; STEAM</div>
-              <div class="spiral-hero-copy">
-                <h3>STEEP IN<br/>SPIRALS.</h3>
-                <p>93°C · 9 BAR · 28 SEC</p>
+            <!-- Stage 1: Porcelain-Celadon First Steep -->
+            <div class="tea-hero-layer" id="tea-hero-layer">
+              <div class="tea-brand">
+                <span class="tea-brand__jp">幽玄茶房</span>
+                <span class="tea-brand__en">YŪGEN TEA</span>
+              </div>
+              <div class="tea-hero-copy">
+                <h3>STEEP IN<br/>SILENCE.</h3>
+                <p>78°C · 90 SEC · FIRST FLUSH</p>
               </div>
             </div>
 
-            <!-- Stage 2: Hollow Mega Vortex Word -->
-            <div class="spiral-mega" id="spiral-mega-word" aria-hidden="true">VORTEX</div>
+            <!-- Stage 2: Hollow Serif INFUSION Mega Word -->
+            <div class="tea-mega" id="tea-mega-word" aria-hidden="true">INFUSION</div>
 
-            <!-- Stage 3: Radial Tasting Callouts -->
-            <div class="spiral-callouts" id="spiral-callouts" aria-hidden="true">
-              <span class="spiral-callout spiral-callout--tl">WASHED ETHIOPIA</span>
-              <span class="spiral-callout spiral-callout--tr">TIGER-STRIPE CREMA</span>
-              <span class="spiral-callout spiral-callout--bl">BERGAMOT &amp; CACAO</span>
-              <span class="spiral-callout spiral-callout--br">ROASTED 48H</span>
+            <!-- Stage 3: Animated SVG Steep Timer Ring + Botanical Cards -->
+            <div class="tea-telemetry-layer" id="tea-telemetry-layer" aria-hidden="true">
+              <div class="tea-ring-wrap">
+                <svg class="tea-steep-svg" viewBox="0 0 132 132">
+                  <circle cx="66" cy="66" r="52" fill="rgba(17,28,24,0.48)" stroke="rgba(226,232,223,0.2)" stroke-width="2"/>
+                  <circle id="tea-steep-ring-progress" cx="66" cy="66" r="52" fill="none" stroke="#B68D4C" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 66 66)"/>
+                </svg>
+                <div class="tea-ring-readout">
+                  <span id="tea-timer-sec">01:30</span>
+                  <small>STEEP CYCLE</small>
+                </div>
+              </div>
+              <div class="tea-note-cards">
+                <span class="tea-note-card">FIRST FLUSH · UJI</span>
+                <span class="tea-note-card">78°C · ZERO BITTERNESS</span>
+                <span class="tea-note-card">ORCHID · HINOKI · UMAMI</span>
+              </div>
             </div>
 
-            <!-- Stage 4: Iris-Revealed Orbital Bag Ring -->
-            <div class="spiral-ring-layer" id="spiral-ring-layer">
-              <div class="spiral-ring__head">UMBER &amp; STEAM</div>
-
-              <!-- Glowing orbital SVG ribbon + curved neighbor textPath labels -->
-              <svg class="spiral-orbital-svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                <defs>
-                  <path id="spiral-curve-left" d="M 65 142 Q 235 42 405 84"/>
-                  <path id="spiral-curve-right" d="M 595 84 Q 765 42 935 142"/>
-                </defs>
-                <ellipse cx="500" cy="232" rx="340" ry="118" fill="none" stroke="rgba(182,118,68,0.28)" stroke-width="18"/>
-                <ellipse cx="500" cy="232" rx="340" ry="118" fill="none" stroke="rgba(218,166,112,0.52)" stroke-width="2.2"/>
-                <text class="spiral-curve-text"><textPath href="#spiral-curve-left" startOffset="50%" text-anchor="middle" id="spiral-lbl-left">Sidamo · Jasmine</textPath></text>
-                <text class="spiral-curve-text"><textPath href="#spiral-curve-right" startOffset="50%" text-anchor="middle" id="spiral-lbl-right">Tarrazú · Honey / Citrus</textPath></text>
-              </svg>
-
-              <!-- Depth-of-field bokeh beans -->
-              <span class="spiral-bean spiral-bean--1" aria-hidden="true"></span>
-              <span class="spiral-bean spiral-bean--2" aria-hidden="true"></span>
-              <span class="spiral-bean spiral-bean--3" aria-hidden="true"></span>
-
-              <!-- Vertical double-concentric pagination dots -->
-              <div class="spiral-dots" id="spiral-dots" role="tablist" aria-label="Select coffee origin"></div>
-
-              <!-- 5 Orbital coffee bags -->
-              <div class="spiral-ring-track" id="spiral-ring-track"></div>
-
-              <div class="spiral-ring__foot">
-                <div>
-                  <div class="spiral-active-name" id="spiral-active-name">Huila · Caramel &amp; Cocoa</div>
-                  <div class="spiral-active-meta" id="spiral-active-meta">Medium Roast · Single Origin</div>
+            <!-- Stage 4: Horizontal Shoji Double-Shutter Atelier -->
+            <div class="tea-atelier-layer" id="tea-atelier-layer" style="--tea-lacquer: #233B2E; --tea-liquor: #BDD37A;">
+              <div class="tea-atelier__grid">
+                <!-- Left Showcase: Studio Tea Caddy + Brewed Liquor Swatch -->
+                <div class="tea-showcase">
+                  <div class="tea-showcase__frame">
+                    <span class="tea-showcase__aura" aria-hidden="true"></span>
+                    <img src="./assets/images/tea-caddy-studio.jpg" alt="Matte celadon Japanese chazutsu tea caddy beside stoneware yunomi cup" loading="lazy" />
+                    <span class="tea-liquor-chip">
+                      <span class="tea-liquor-swatch" aria-hidden="true"></span>
+                      <span id="tea-active-liquor-label">Pale Jade Broth</span>
+                    </span>
+                  </div>
+                  <div class="tea-showcase__meta">
+                    <span class="tea-active-jp" id="tea-active-jp">京都・宇治 · 240m</span>
+                    <h4 id="tea-active-name">Uji Gyokuro</h4>
+                    <p class="tea-active-specs" id="tea-active-specs">60°C · 120s · Shade-Grown First Flush</p>
+                    <p class="tea-active-notes" id="tea-active-notes">Sweet Marine Umami · Bamboo Shoot · Jade Broth</p>
+                  </div>
                 </div>
-                <button type="button" class="spiral-taste-btn" id="spiral-taste-btn">Taste the Spiral →</button>
+
+                <!-- Right Panel: 5-Harvest Selector + Animated GPU Aroma Meters -->
+                <div class="tea-selector-col">
+                  <div class="tea-selector-head">
+                    <span>SINGLE-ESTATE HARVESTS</span>
+                    <span id="tea-harvest-counter">01 / 05</span>
+                  </div>
+                  <div class="tea-harvest-list" id="tea-harvest-list" role="tablist" aria-label="Select single-estate tea harvest"></div>
+
+                  <div class="tea-aroma-panel">
+                    <div class="tea-aroma-row">
+                      <span>Umami</span>
+                      <div class="tea-aroma-track"><div class="tea-aroma-fill" id="tea-bar-umami"></div></div>
+                    </div>
+                    <div class="tea-aroma-row">
+                      <span>Floral</span>
+                      <div class="tea-aroma-track"><div class="tea-aroma-fill" id="tea-bar-floral"></div></div>
+                    </div>
+                    <div class="tea-aroma-row">
+                      <span>Body</span>
+                      <div class="tea-aroma-track"><div class="tea-aroma-fill" id="tea-bar-body"></div></div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="tea-next-btn" id="tea-next-btn">Steep Next Harvest →</button>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="cap-row">
-            <span class="cap-badge"><b>Drawn with:</b> Canvas 2D Vortex · clip-path Iris · SVG textPath</span>
-            <span class="cap-badge"><b>Responds to:</b> Scrub · Stage Pills · Origin Dots · Auto-Play</span>
+            <span class="cap-badge"><b>Drawn with:</b> Canvas 2D Steam &amp; Ink Bloom · Shoji Shutter Clip · SVG Steep Ring</span>
+            <span class="cap-badge"><b>Responds to:</b> Scrub · Stage Pills · Harvest Tabs · Auto-Play</span>
             <span class="cap-badge"><b>Reduced motion:</b> Supported</span>
           </div>
         </div>

@@ -536,230 +536,302 @@ function initVinylCrate() {
 }
 
 /* ============================================================================
-   2. UMBER & STEAM — Ceremonial Espresso Spiral & Orbital Origin Ring
+   2. YŪGEN TEA — Single-Estate Steep Atelier (100% original fine-tea theme)
    ============================================================================ */
-const COFFEE_ORIGINS = [
-  { id: "sidamo", name: "Sidamo", note: "Jasmine & Peach", roast: "Light Roast", tint: "#C9A27E", badgeBg: "#6E7F5A" },
-  { id: "huila", name: "Huila", note: "Caramel & Cocoa", roast: "Medium Roast", tint: "#C48A5A", badgeBg: "#B66E41" },
-  { id: "tarrazu", name: "Tarrazú", note: "Honey / Citrus", roast: "Medium-Light", tint: "#B89062", badgeBg: "#9C6E3B" },
-  { id: "antioquia", name: "Antioquia", note: "Toffee & Almond", roast: "Medium-Dark", tint: "#9C7554", badgeBg: "#695543" },
-  { id: "yirgacheffe", name: "Yirgacheffe", note: "Bergamot & Tea", roast: "Filter Roast", tint: "#D0AF88", badgeBg: "#4F6B6D" },
+const TEA_HARVESTS = [
+  {
+    id: "uji-gyokuro",
+    name: "Uji Gyokuro",
+    origin: "京都・宇治",
+    elevation: "240m",
+    temp: "60°C",
+    time: "120s",
+    flush: "Shade-Grown First Flush",
+    lacquer: "#233B2E",
+    liquor: "#BDD37A",
+    liquorLabel: "Pale Jade Broth",
+    notes: "Sweet Marine Umami · Bamboo Shoot · Jade Broth",
+    bars: { umami: 0.94, floral: 0.56, body: 0.82 },
+  },
+  {
+    id: "alishan-oolong",
+    name: "Alishan Jin Xuan",
+    origin: "阿里山",
+    elevation: "1,400m",
+    temp: "90°C",
+    time: "60s",
+    flush: "High-Mountain Spring Oolong",
+    lacquer: "#355245",
+    liquor: "#E6C96E",
+    liquorLabel: "Golden Orchid Liquor",
+    notes: "Wild Orchid · Sweet Cream · Mountain Mist",
+    bars: { umami: 0.62, floral: 0.95, body: 0.72 },
+  },
+  {
+    id: "darjeeling-ff",
+    name: "Darjeeling Castleton",
+    origin: "DARJEELING",
+    elevation: "1,850m",
+    temp: "88°C",
+    time: "150s",
+    flush: "Himalayan First Flush",
+    lacquer: "#5C4328",
+    liquor: "#D89548",
+    liquorLabel: "Warm Amber Muscatel",
+    notes: "Muscatel Grape · White Peach · Crisp Cedar",
+    bars: { umami: 0.48, floral: 0.88, body: 0.66 },
+  },
+  {
+    id: "kyoto-hojicha",
+    name: "Kyoto Karigane Hōjicha",
+    origin: "京都焙じ",
+    elevation: "310m",
+    temp: "92°C",
+    time: "45s",
+    flush: "Charcoal-Roasted Stem Tea",
+    lacquer: "#3E2B22",
+    liquor: "#9F5B32",
+    liquorLabel: "Roasted Chestnut Amber",
+    notes: "Toasted Hinoki · Dark Cacao · Warm Chestnut",
+    bars: { umami: 0.54, floral: 0.34, body: 0.92 },
+  },
+  {
+    id: "fuding-silver",
+    name: "Fuding Silver Needle",
+    origin: "白毫銀針",
+    elevation: "900m",
+    temp: "82°C",
+    time: "180s",
+    flush: "Sun-Dried Spring Buds",
+    lacquer: "#5A6558",
+    liquor: "#E6DFBE",
+    liquorLabel: "Luminous Pearl Silk",
+    notes: "Honeydew Melon · White Peony · Velvet Silk",
+    bars: { umami: 0.58, floral: 0.90, body: 0.46 },
+  },
 ];
 
-function initEspressoSpiral() {
-  const stage = document.getElementById("spiral-stage");
-  const canvas = document.getElementById("spiral-vortex-canvas");
-  const scrubber = document.getElementById("spiral-scrubber");
-  const progressReadout = document.getElementById("spiral-progress-val");
-  const autoplayBtn = document.getElementById("spiral-autoplay-btn");
-  const stageBtns = Array.from(document.querySelectorAll("[data-spiral-stage]"));
+function initTeaAtelier() {
+  const stage = document.getElementById("tea-stage");
+  const canvas = document.getElementById("tea-infusion-canvas");
+  const scrubber = document.getElementById("tea-scrubber");
+  const progressReadout = document.getElementById("tea-progress-val");
+  const autoplayBtn = document.getElementById("tea-autoplay-btn");
+  const stageBtns = Array.from(document.querySelectorAll("[data-tea-stage]"));
 
-  const heroLayer = document.getElementById("spiral-hero-layer");
-  const vortexWord = document.getElementById("spiral-mega-word");
-  const calloutsLayer = document.getElementById("spiral-callouts");
-  const ringLayer = document.getElementById("spiral-ring-layer");
-  const ringTrack = document.getElementById("spiral-ring-track");
-  const dotsWrap = document.getElementById("spiral-dots");
-  const lblLeft = document.getElementById("spiral-lbl-left");
-  const lblRight = document.getElementById("spiral-lbl-right");
-  const ringTitle = document.getElementById("spiral-active-name");
-  const ringMeta = document.getElementById("spiral-active-meta");
-  const tasteBtn = document.getElementById("spiral-taste-btn");
+  const heroLayer = document.getElementById("tea-hero-layer");
+  const megaWord = document.getElementById("tea-mega-word");
+  const telemetryLayer = document.getElementById("tea-telemetry-layer");
+  const steepRing = document.getElementById("tea-steep-ring-progress");
+  const timerSecEl = document.getElementById("tea-timer-sec");
+  const atelierLayer = document.getElementById("tea-atelier-layer");
+  const harvestList = document.getElementById("tea-harvest-list");
+  const harvestCounter = document.getElementById("tea-harvest-counter");
+
+  const activeJp = document.getElementById("tea-active-jp");
+  const activeName = document.getElementById("tea-active-name");
+  const activeSpecs = document.getElementById("tea-active-specs");
+  const activeNotes = document.getElementById("tea-active-notes");
+  const activeLiquorLabel = document.getElementById("tea-active-liquor-label");
+  const barUmami = document.getElementById("tea-bar-umami");
+  const barFloral = document.getElementById("tea-bar-floral");
+  const barBody = document.getElementById("tea-bar-body");
+  const nextBtn = document.getElementById("tea-next-btn");
 
   if (!stage || !canvas) return;
 
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const RING_CIRC = 2 * Math.PI * 52; // 326.73
   let cw = 800;
-  let ch = 460;
+  let ch = 480;
   let isVisible = false;
   let rafId = null;
   let time = 0;
 
   let progress = 0;
-  let activeOriginIdx = 1; // Default Huila · Caramel
+  let activeHarvestIdx = 0;
   let isAutoPlaying = false;
   let autoTween = null;
-
-  const resizeCanvas = () => {
-    const r = stage.getBoundingClientRect();
-    cw = Math.max(320, Math.round(r.width));
-    ch = Math.max(360, Math.round(r.height));
-    canvas.width = Math.round(cw * dpr);
-    canvas.height = Math.round(ch * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawVortex();
-  };
-
-  // Precomputed stable crema micro-bubbles
-  const bubbles = Array.from({ length: 42 }, (_, i) => ({
-    angle: (i / 42) * Math.PI * 2 + (i % 5) * 0.23,
-    radiusFactor: 0.08 + ((i * 37) % 100) / 145,
-    size: 1.5 + (i % 4) * 1.15,
-    speed: 0.35 + (i % 7) * 0.08,
-  }));
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const rangeLerp = (v, a, b) => clamp01((v - a) / (b - a));
 
-  function drawVortex() {
-    if (!ctx) return;
-    const zoom = 1 + rangeLerp(progress, 0.16, 0.72) * 0.48;
-    const vortexAlpha = clamp01(0.32 + rangeLerp(progress, 0.05, 0.34) * 0.68);
-    const pourAlpha = 1 - rangeLerp(progress, 0.18, 0.42);
-    const cx = cw * (progress < 0.32 ? 0.34 : 0.5 - (0.34 - 0.5) * 0);
-    const shiftedCx = cw * (0.34 + (0.5 - 0.34) * rangeLerp(progress, 0.08, 0.36));
-    const cy = ch * 0.54;
-    const baseR = Math.min(cw, ch) * 0.46 * zoom;
+  // Precomputed drifting sculpted tea leaves
+  const leaves = Array.from({ length: 12 }, (_, i) => ({
+    xFrac: 0.14 + ((i * 29) % 72) / 100,
+    yFrac: 0.18 + ((i * 43) % 68) / 100,
+    scale: 0.65 + (i % 4) * 0.24,
+    angle: (i / 12) * Math.PI * 2,
+    driftSpeed: 0.25 + (i % 5) * 0.08,
+    phase: i * 1.17,
+    hue: i % 2 === 0 ? "#4D7B57" : "#7B9E5C",
+  }));
 
-    // Background blend from warm linen to deep espresso roast
-    const roastBlend = rangeLerp(progress, 0.18, 0.48);
+  // 6 multi-harmonic rising steam plumes
+  const plumes = Array.from({ length: 6 }, (_, i) => ({
+    xBase: 0.18 + (i / 5) * 0.64,
+    amp: 14 + (i % 3) * 10,
+    freq: 0.012 + (i % 2) * 0.005,
+    speed: 0.9 + (i % 4) * 0.22,
+    width: 24 + (i % 3) * 12,
+    phase: i * 1.35,
+  }));
+
+  const resizeCanvas = () => {
+    const r = stage.getBoundingClientRect();
+    cw = Math.max(320, Math.round(r.width));
+    ch = Math.max(380, Math.round(r.height));
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawScene();
+  };
+
+  function drawTeaLeaf(x, y, scale, angle, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.moveTo(-26, 0);
+    ctx.bezierCurveTo(-12, -16, 12, -14, 28, 0);
+    ctx.bezierCurveTo(12, 14, -12, 16, -26, 0);
+    ctx.fillStyle = color;
+    ctx.fill();
+    // Delicate central midrib vein
+    ctx.beginPath();
+    ctx.moveTo(-22, 0);
+    ctx.quadraticCurveTo(0, -2, 22, 0);
+    ctx.strokeStyle = "rgba(232, 240, 222, 0.42)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawScene() {
+    if (!ctx) return;
+    const bloom = rangeLerp(progress, 0.16, 0.56);
+    const steamFade = 1 - rangeLerp(progress, 0.28, 0.62);
+    const cx = cw * 0.5;
+    const cy = ch * 0.52;
+    const maxR = Math.max(cw, ch) * 0.78;
+
+    // Stage 1: Porcelain-celadon base transitioning smoothly to deep jade-ink
     ctx.clearRect(0, 0, cw, ch);
-    ctx.fillStyle = roastBlend < 0.5 ? "#F3EDE4" : "#1C130E";
+    ctx.fillStyle = "#EDF1EA";
     ctx.fillRect(0, 0, cw, ch);
 
-    if (roastBlend > 0.01) {
-      const darkGrad = ctx.createRadialGradient(shiftedCx, cy, baseR * 0.06, shiftedCx, cy, Math.max(cw, ch) * 0.8);
-      darkGrad.addColorStop(0, `rgba(62, 37, 22, ${roastBlend})`);
-      darkGrad.addColorStop(0.55, `rgba(28, 19, 14, ${roastBlend})`);
-      darkGrad.addColorStop(1, `rgba(18, 12, 9, ${roastBlend})`);
-      ctx.fillStyle = darkGrad;
+    if (bloom > 0.01) {
+      const inkGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, maxR * (0.28 + bloom * 0.92));
+      inkGrad.addColorStop(0, `rgba(182, 141, 76, ${0.45 * bloom})`);
+      inkGrad.addColorStop(0.26, `rgba(47, 93, 70, ${0.88 * bloom})`);
+      inkGrad.addColorStop(0.58, `rgba(21, 38, 31, ${0.96 * bloom})`);
+      inkGrad.addColorStop(1, `rgba(17, 28, 24, ${bloom})`);
+      ctx.fillStyle = inkGrad;
       ctx.fillRect(0, 0, cw, ch);
     }
 
-    // Concentric crema cup & spiral vortex
-    ctx.save();
-    ctx.translate(shiftedCx, cy);
-    ctx.globalAlpha = vortexAlpha;
-
-    // Outer espresso rim glow
-    const rim = ctx.createRadialGradient(0, 0, baseR * 0.15, 0, 0, baseR * 1.15);
-    rim.addColorStop(0, "#D8A978");
-    rim.addColorStop(0.32, "#A86C3F");
-    rim.addColorStop(0.68, "#4A2C1B");
-    rim.addColorStop(1, "rgba(28, 19, 14, 0)");
-    ctx.fillStyle = rim;
-    ctx.beginPath();
-    ctx.arc(0, 0, baseR * 1.15, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Logarithmic tiger-stripe crema arms
-    const arms = 6;
-    const spin = time * 0.38 + progress * 3.8;
-    for (let a = 0; a < arms; a++) {
-      ctx.beginPath();
-      const baseAngle = (a / arms) * Math.PI * 2 + spin;
-      for (let s = 0; s <= 44; s++) {
-        const t = s / 44;
-        const r = t * baseR * 0.98;
-        const theta = baseAngle + t * 3.1;
-        const x = Math.cos(theta) * r;
-        const y = Math.sin(theta) * r * (0.86 + 0.14 * roastBlend);
-        if (s === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+    // Layered water-infusion convection rings (Stage 2–3)
+    if (bloom > 0.04) {
+      for (let k = 0; k < 4; k++) {
+        const ringR = (0.16 + k * 0.13 + bloom * 0.18) * Math.min(cw, ch);
+        const rx = cx + Math.cos(time * 0.4 + k * 1.6) * 20;
+        const ry = cy + Math.sin(time * 0.35 + k * 1.2) * 14;
+        const rg = ctx.createRadialGradient(rx, ry, ringR * 0.1, rx, ry, ringR);
+        rg.addColorStop(0, k % 2 === 0 ? "rgba(189, 211, 122, 0.22)" : "rgba(182, 141, 76, 0.18)");
+        rg.addColorStop(1, "rgba(17, 28, 24, 0)");
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(rx, ry, ringR, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.strokeStyle = a % 2 === 0 ? "rgba(229, 184, 134, 0.56)" : "rgba(139, 94, 60, 0.52)";
-      ctx.lineWidth = Math.max(2, (10 - (a % 2) * 3) * zoom);
-      ctx.lineCap = "round";
-      ctx.stroke();
     }
 
-    // Floating crema micro-bubbles
-    bubbles.forEach((b) => {
-      const r = b.radiusFactor * baseR * 0.95;
-      const th = b.angle + time * b.speed * 0.32 + progress * 2.2;
-      ctx.fillStyle = "rgba(246, 224, 196, 0.48)";
-      ctx.beginPath();
-      ctx.arc(Math.cos(th) * r, Math.sin(th) * r * 0.9, b.size * (0.8 + zoom * 0.25), 0, Math.PI * 2);
-      ctx.fill();
+    // 6 curling translucent rising silk steam plumes (Stage 1)
+    if (steamFade > 0.02) {
+      plumes.forEach((p) => {
+        ctx.save();
+        ctx.beginPath();
+        const startX = cw * p.xBase;
+        for (let y = ch + 20; y >= -20; y -= 14) {
+          const norm = 1 - y / ch;
+          const sway =
+            Math.sin(y * p.freq - time * p.speed + p.phase) * p.amp * (0.4 + norm * 0.9) +
+            Math.cos(y * p.freq * 0.55 + time * 0.5 + p.phase) * (p.amp * 0.35);
+          if (y === ch + 20) ctx.moveTo(startX + sway, y);
+          else ctx.lineTo(startX + sway, y);
+        }
+        const sg = ctx.createLinearGradient(0, ch, 0, 0);
+        sg.addColorStop(0, "rgba(255, 255, 255, 0)");
+        sg.addColorStop(0.32, `rgba(255, 255, 255, ${0.42 * steamFade})`);
+        sg.addColorStop(0.75, `rgba(220, 234, 222, ${0.26 * steamFade})`);
+        sg.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.strokeStyle = sg;
+        ctx.lineWidth = p.width;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // Drifting sculpted whole tea leaves unfurling smoothly in water currents
+    leaves.forEach((lf, i) => {
+      const floatX = cw * lf.xFrac + Math.sin(time * lf.driftSpeed + lf.phase) * (18 + bloom * 26);
+      const floatY = ch * lf.yFrac + Math.cos(time * lf.driftSpeed * 0.8 + lf.phase) * (14 + bloom * 22);
+      const rot = lf.angle + time * (0.14 + bloom * 0.16) * (i % 2 === 0 ? 1 : -1);
+      const alpha = 0.24 + bloom * 0.42;
+      drawTeaLeaf(floatX, floatY, lf.scale * (0.85 + bloom * 0.25), rot, lf.hue, alpha);
     });
-    ctx.restore();
-
-    // Vertical glossy espresso stream (Stage 1)
-    if (pourAlpha > 0.02) {
-      ctx.save();
-      ctx.globalAlpha = pourAlpha;
-      const streamX = shiftedCx;
-      const streamW = 14 + Math.sin(time * 5.2) * 2.2;
-      const sg = ctx.createLinearGradient(streamX - streamW, 0, streamX + streamW, 0);
-      sg.addColorStop(0, "rgba(38, 22, 14, 0.85)");
-      sg.addColorStop(0.35, "rgba(176, 114, 68, 0.98)");
-      sg.addColorStop(0.55, "rgba(232, 185, 132, 0.92)");
-      sg.addColorStop(1, "rgba(32, 18, 12, 0.9)");
-      ctx.fillStyle = sg;
-      ctx.beginPath();
-      ctx.roundRect(streamX - streamW * 0.5, 0, streamW, cy, 8);
-      ctx.fill();
-      ctx.restore();
-    }
   }
 
-  // Build orbital bag cards & vertical pagination dots
-  const bagEls = COFFEE_ORIGINS.map((origin, idx) => {
+  // Build 5 harvest selector rows
+  const harvestBtns = TEA_HARVESTS.map((h, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "spiral-bag";
-    btn.setAttribute("aria-label", `${origin.name} — ${origin.note}`);
+    btn.className = "tea-harvest-btn";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", "false");
     btn.innerHTML = `
-      <span class="spiral-bag__media">
-        <img src="./assets/images/coffee-bag-studio.svg" alt="${origin.name} single-origin coffee bag" loading="lazy" />
-        <span class="spiral-bag__label" style="background: ${origin.badgeBg};">
-          <strong>${origin.name}</strong>
-          <small>${origin.note}</small>
-        </span>
+      <span class="tea-harvest-btn__left">
+        <span class="tea-harvest-dot" style="background: ${h.liquor};"></span>
+        <strong>${h.name}</strong>
       </span>
+      <span class="tea-harvest-btn__right">${h.origin} · ${h.elevation}</span>
     `;
-    btn.addEventListener("click", () => setActiveOrigin(idx));
-    ringTrack?.appendChild(btn);
+    btn.addEventListener("click", () => setActiveHarvest(idx));
+    harvestList?.appendChild(btn);
     return btn;
   });
 
-  const dotBtns = COFFEE_ORIGINS.map((origin, idx) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "spiral-dot";
-    dot.setAttribute("role", "tab");
-    dot.setAttribute("aria-label", origin.name);
-    dot.addEventListener("click", () => setActiveOrigin(idx));
-    dotsWrap?.appendChild(dot);
-    return dot;
-  });
+  const setActiveHarvest = (idx) => {
+    const n = TEA_HARVESTS.length;
+    activeHarvestIdx = ((idx % n) + n) % n;
+    const h = TEA_HARVESTS[activeHarvestIdx];
 
-  const setActiveOrigin = (idx) => {
-    const n = COFFEE_ORIGINS.length;
-    activeOriginIdx = ((idx % n) + n) % n;
-    const prevIdx = (activeOriginIdx - 1 + n) % n;
-    const nextIdx = (activeOriginIdx + 1) % n;
+    if (atelierLayer) {
+      atelierLayer.style.setProperty("--tea-lacquer", h.lacquer);
+      atelierLayer.style.setProperty("--tea-liquor", h.liquor);
+    }
+    if (activeJp) activeJp.textContent = `${h.origin} · ${h.elevation}`;
+    if (activeName) activeName.textContent = h.name;
+    if (activeSpecs) activeSpecs.textContent = `${h.temp} · ${h.time} · ${h.flush}`;
+    if (activeNotes) activeNotes.textContent = h.notes;
+    if (activeLiquorLabel) activeLiquorLabel.textContent = h.liquorLabel;
+    if (harvestCounter) {
+      harvestCounter.textContent = `${String(activeHarvestIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+    }
 
-    bagEls.forEach((el, i) => {
-      let rel = i - activeOriginIdx;
-      if (rel > n / 2) rel -= n;
-      if (rel < -n / 2) rel += n;
-      const abs = Math.abs(rel);
-      const isNarrow = window.innerWidth <= 720;
-      const xStep = isNarrow ? 118 : 208;
-      const tx = rel * xStep;
-      const ty = abs * (isNarrow ? 10 : 18);
-      const sc = rel === 0 ? 1 : abs === 1 ? 0.78 : 0.6;
-      const op = abs > 1 ? (isNarrow ? 0 : 0.25) : abs === 1 ? 0.86 : 1;
+    if (barUmami) barUmami.style.transform = `scaleX(${h.bars.umami})`;
+    if (barFloral) barFloral.style.transform = `scaleX(${h.bars.floral})`;
+    if (barBody) barBody.style.transform = `scaleX(${h.bars.body})`;
 
-      el.classList.toggle("is-active", rel === 0);
-      el.style.zIndex = String(40 - abs * 10);
-      el.style.opacity = String(op);
-      el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`;
-      el.style.pointerEvents = abs <= 1 ? "auto" : "none";
+    harvestBtns.forEach((b, i) => {
+      const on = i === activeHarvestIdx;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", String(on));
     });
-
-    dotBtns.forEach((d, i) => {
-      const on = i === activeOriginIdx;
-      d.classList.toggle("is-active", on);
-      d.setAttribute("aria-selected", String(on));
-    });
-
-    if (lblLeft) lblLeft.textContent = `${COFFEE_ORIGINS[prevIdx].name} · ${COFFEE_ORIGINS[prevIdx].note}`;
-    if (lblRight) lblRight.textContent = `${COFFEE_ORIGINS[nextIdx].name} · ${COFFEE_ORIGINS[nextIdx].note}`;
-    if (ringTitle) ringTitle.textContent = `${COFFEE_ORIGINS[activeOriginIdx].name} · ${COFFEE_ORIGINS[activeOriginIdx].note}`;
-    if (ringMeta) ringMeta.textContent = `${COFFEE_ORIGINS[activeOriginIdx].roast} · Single Origin`;
   };
 
   const applyProgress = (p) => {
@@ -767,49 +839,58 @@ function initEspressoSpiral() {
     if (scrubber) scrubber.value = String(Math.round(progress * 100));
     if (progressReadout) progressReadout.textContent = `${Math.round(progress * 100)}%`;
 
-    // Stage 1 hero copy fade
+    // Stage 1: Porcelain-celadon hero copy fade
     if (heroLayer) {
       const op = 1 - rangeLerp(progress, 0.14, 0.34);
       heroLayer.style.opacity = String(op);
-      heroLayer.style.transform = `translate3d(0, ${-24 * (1 - op)}px, 0)`;
-      heroLayer.style.pointerEvents = op > 0.2 ? "auto" : "none";
+      heroLayer.style.transform = `translate3d(0, ${-22 * (1 - op)}px, 0)`;
     }
 
-    // Stage 2 hollow VORTEX mega word
-    if (vortexWord) {
-      const enter = rangeLerp(progress, 0.22, 0.42);
-      const exit = 1 - rangeLerp(progress, 0.56, 0.72);
+    // Stage 2: Hollow INFUSION wordmark
+    if (megaWord) {
+      const enter = rangeLerp(progress, 0.22, 0.4);
+      const exit = 1 - rangeLerp(progress, 0.54, 0.7);
       const op = enter * exit;
-      const sc = 0.88 + enter * 0.22;
-      vortexWord.style.opacity = String(op);
-      vortexWord.style.transform = `translate3d(-50%, -50%, 0) scale(${sc})`;
+      megaWord.style.opacity = String(op);
+      megaWord.style.transform = `translate3d(-50%, -50%, 0) scale(${0.9 + enter * 0.16})`;
     }
 
-    // Stage 3 radial tasting callouts
-    if (calloutsLayer) {
+    // Stage 3: SVG circular steep ring + botanical telemetry
+    if (telemetryLayer) {
       const enter = rangeLerp(progress, 0.48, 0.62);
-      const exit = 1 - rangeLerp(progress, 0.72, 0.82);
+      const exit = 1 - rangeLerp(progress, 0.74, 0.84);
       const op = enter * exit;
-      calloutsLayer.style.opacity = String(op);
-      calloutsLayer.style.transform = `scale(${0.86 + enter * 0.14})`;
+      telemetryLayer.style.opacity = String(op);
+      telemetryLayer.style.transform = `scale(${0.92 + enter * 0.08})`;
+      const steepPct = rangeLerp(progress, 0.42, 0.76);
+      if (steepRing) {
+        steepRing.style.strokeDashoffset = String((RING_CIRC * (1 - steepPct)).toFixed(2));
+      }
+      if (timerSecEl) {
+        const secs = Math.round(steepPct * 90);
+        const mm = String(Math.floor(secs / 60)).padStart(2, "0");
+        const ss = String(secs % 60).padStart(2, "0");
+        timerSecEl.textContent = `${mm}:${ss}`;
+      }
     }
 
-    // Stage 4 expanding circular iris clip-path revealing orbital ring
-    if (ringLayer) {
-      const iris = rangeLerp(progress, 0.72, 0.96);
-      ringLayer.style.clipPath = `circle(${(iris * 130).toFixed(1)}% at 50% 50%)`;
-      ringLayer.style.pointerEvents = iris > 0.6 ? "auto" : "none";
-      ringLayer.style.visibility = iris > 0.01 ? "visible" : "hidden";
+    // Stage 4: Horizontal Shoji double-shutter clip-path reveal
+    if (atelierLayer) {
+      const open = rangeLerp(progress, 0.74, 0.96);
+      const insetSide = ((1 - open) * 50).toFixed(1);
+      atelierLayer.style.clipPath = `inset(0% ${insetSide}% 0% ${insetSide}%)`;
+      atelierLayer.style.visibility = open > 0.01 ? "visible" : "hidden";
+      atelierLayer.style.pointerEvents = open > 0.6 ? "auto" : "none";
     }
 
-    // Highlight closest stage button
+    // Sync active stage pill
     const activeStageIdx = progress < 0.28 ? 0 : progress < 0.54 ? 1 : progress < 0.75 ? 2 : 3;
     stageBtns.forEach((b, i) => b.classList.toggle("is-active", i === activeStageIdx));
 
-    drawVortex();
+    drawScene();
   };
 
-  const stageTargets = [0, 0.44, 0.64, 1];
+  const stageTargets = [0, 0.42, 0.64, 1];
   stageBtns.forEach((btn, i) => {
     btn.addEventListener("click", () => {
       stopAutoPlay();
@@ -840,7 +921,7 @@ function initEspressoSpiral() {
     if (autoplayBtn) {
       autoplayBtn.classList.remove("is-active");
       autoplayBtn.setAttribute("aria-pressed", "false");
-      autoplayBtn.textContent = "Auto-Play Sequence";
+      autoplayBtn.textContent = "Auto-Play Steep";
     }
   };
 
@@ -856,7 +937,7 @@ function initEspressoSpiral() {
     isAutoPlaying = true;
     autoplayBtn.classList.add("is-active");
     autoplayBtn.setAttribute("aria-pressed", "true");
-    autoplayBtn.textContent = "Pause Sequence";
+    autoplayBtn.textContent = "Pause Steep";
     const startP = progress > 0.95 ? 0 : progress;
     const proxy = { p: startP };
     autoTween = gsap.to(proxy, {
@@ -868,18 +949,16 @@ function initEspressoSpiral() {
     });
   });
 
-  tasteBtn?.addEventListener("click", () => {
-    setActiveOrigin(activeOriginIdx + 1);
-  });
+  nextBtn?.addEventListener("click", () => setActiveHarvest(activeHarvestIdx + 1));
 
-  // Pause vortex RAF when offscreen
+  // Pause canvas RAF when offscreen
   const loop = () => {
     if (!isVisible || prefersReduced()) {
       rafId = null;
       return;
     }
     time += 0.016;
-    drawVortex();
+    drawScene();
     rafId = requestAnimationFrame(loop);
   };
 
@@ -894,13 +973,10 @@ function initEspressoSpiral() {
   );
   io.observe(stage);
 
-  window.addEventListener("resize", () => {
-    resizeCanvas();
-    setActiveOrigin(activeOriginIdx);
-  });
+  window.addEventListener("resize", resizeCanvas);
 
   resizeCanvas();
-  setActiveOrigin(activeOriginIdx);
+  setActiveHarvest(0);
   applyProgress(0);
 }
 
@@ -1046,5 +1122,5 @@ export function initSignatureThemes() {
     "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
   );
   initVinylCrate();
-  initEspressoSpiral();
+  initTeaAtelier();
 }

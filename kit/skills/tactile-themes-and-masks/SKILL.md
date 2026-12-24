@@ -1,11 +1,11 @@
 ---
 name: tactile-themes-and-masks
-description: Builds original tactile archival and editorial motion themes using pure CSS 3D prisms (vinyl LP / book / archive shelves), SVG fractal-noise ink-bleed displacement masks, procedural vortex canvases, circular clip-path iris wipes, curved SVG textPath orbital rings, cursor ink-hole spotlights, hover-inflate mega-type, and colorway flood switchers. Use when crafting signature storytelling themes, listening bars, editorial catalogs, or product configurators.
+description: Builds original tactile archival and ceremonial motion themes using pure CSS 3D prisms (vinyl LP / book / archive shelves), SVG fractal-noise ink-bleed displacement masks, Canvas 2D rising steam & water-infusion bloom physics, horizontal shoji double-shutter clip-path wipes, animated SVG steep timer rings, harvest aroma meters, cursor ink-hole spotlights, hover-inflate mega-type, and colorway flood switchers. Use when crafting signature storytelling themes, listening bars, fine tea houses, editorial catalogs, or product configurators.
 ---
 
 # Tactile Themes & Organic Masks
 
-Build signature, tactile, zero-cost themes inspired by physical media (12" vinyl LP crates, archival monographs, roastery pours, and product studios) without heavy 3D downloads or paid templates.
+Build signature, tactile, zero-cost themes inspired by physical craft (12" vinyl LP crates, single-estate ceremonial tea houses, archival monographs, and product studios) without heavy 3D downloads or paid templates.
 
 ## 1. 3D Physical Archive Shelf / Vinyl LP Crate (`preserve-3d`)
 - **Geometry:** Wrap items inside a container with `perspective: 2200px` and give each item `transform-style: preserve-3d`.
@@ -40,10 +40,11 @@ Replace rigid box fades on archival modal covers with organic liquid ink expansi
 - Animate circle `attr: { r: 190..220 }` with staggered `power3.out` (`0.85–1.0s`).
 - Under `prefers-reduced-motion: reduce`, set final `r` immediately with no turbulence expansion.
 
-## 3. Procedural Vortex Canvas → Iris Wipe → Curved `textPath` Ring
-- **DPR-Capped Canvas 2D:** Cap `devicePixelRatio` at `2`, pause offscreen with `IntersectionObserver`, and layer logarithmic spiral arms + micro-bubbles driven by a normalized `progress` scalar (`0 -> 1`).
-- **Circular Iris Reveal:** Reveal the product ring layer from dead-center using `clip-path: circle(0% -> 130% at 50% 50%)` during `progress ∈ [0.72, 0.96]`.
-- **Curved SVG `<textPath>` Labels:** Attach left/right neighbor labels to a subtle cubic SVG orbital path hugging the active product card so labels read naturally along the arc and swap smoothly on dot/card selection.
+## 3. Rising Steam & Infusion Bloom → SVG Steep Ring → Shoji Shutter Reveal
+- **DPR-Capped Canvas 2D:** Cap `devicePixelRatio` at `2`, pause offscreen with `IntersectionObserver`. Draw multi-harmonic curling silk steam plumes rising over pale celadon water (`Stage 01`), morphing into radial amber-jade convection blooms with drifting sculpted Bezier tea leaves (`Stage 02`).
+- **Animated SVG Steep Timer Ring:** Bind `stroke-dashoffset` directly to sequence progress (`circumference * (1 - pct)`) paired with frosted botanical telemetry cards (`Stage 03`).
+- **Shoji Double-Shutter Reveal:** Unveil the interactive 2-column tasting atelier from center outward via `clip-path: inset(0% 50% 0% 50%)` → `inset(0% 0% 0% 0%)` (`Stage 04`).
+- **GPU Aroma Meters:** Animate tasting bars (`Umami`, `Floral`, `Body`) strictly via `transform: scaleX(...)` with `transform-origin: left center` and a live brewed liquor color swatch (`--tea-liquor`).
 
 ## 4. Compact Interactive Hero Concepts
 - **Cursor Ink-Hole Spotlight:** Track pointer coordinates into CSS variables (`--spot-x`, `--spot-y`) driving a `mask-image: radial-gradient(...)` over giant muted display type. Add gentle auto-orbit drift when idle so touch devices still perceive the reveal.

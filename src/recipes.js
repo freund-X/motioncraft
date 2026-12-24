@@ -316,24 +316,28 @@ Build an original Japanese listening-bar 3D Vinyl LP Crate ("KISSA GROOVE") usin
 6. Filter Tabs: Sliding single indicator pill (transform translate3d + width) filtering Jazz, Ambient, Soul, Electronic.
 7. Detail Sheet: Modal with SVG <filter><feTurbulence/><feDisplacementMap scale="95"/></filter> ink-bleed <mask> expanding over the album sleeve.`,
     },
-    "theme-spiral": {
-      title: "UMBER & STEAM — Crema Vortex, Iris Wipe & Curved textPath Ring",
+    "theme-tea": {
+      title: "YŪGEN TEA — Steam Plumes, Infusion Bloom & Shoji Shutter Atelier",
       badge: "Skill: tactile-themes-and-masks · $0",
-      notes: "Single DPR-capped Canvas 2D vortex paused offscreen via IntersectionObserver, driven by a normalized progress scalar (0..1) into a clip-path iris wipe and curved SVG textPath ring.",
-      code: `// Normalized 4-stage timeline mapping
-const iris = clamp01((progress - 0.72) / 0.24);
-ringLayer.style.clipPath = \`circle(\${(iris * 130).toFixed(1)}% at 50% 50%)\`;
+      notes: "100% original fine-tea showcase: DPR-capped Canvas 2D rising steam & jade infusion convection bloom, animated SVG circular steep ring, horizontal shoji double-shutter clip-path reveal, and GPU scaleX aroma meters.",
+      code: `// Horizontal Shoji Double-Shutter Reveal (Stage 4)
+const open = clamp01((progress - 0.74) / 0.22);
+const side = ((1 - open) * 50).toFixed(1);
+atelierLayer.style.clipPath = \`inset(0% \${side}% 0% \${side}%)\`;
 
-// Curved SVG neighbor labels hugging orbital path
-lblLeft.textContent = origins[prevIdx].name + " · " + origins[prevIdx].note;
-lblRight.textContent = origins[nextIdx].name + " · " + origins[nextIdx].note;`,
-      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + scroll-choreography).
-Build an artisanal espresso showcase ("UMBER & STEAM") with a 4-stage continuous sequence:
-- Stage 1 (0–28%): Travertine linen (#F3EDE4), vertical glossy pour stream, Fraunces 800 headline ("STEEP IN SPIRALS.").
-- Stage 2 (28–56%): DPR-capped Canvas 2D tiger-stripe crema vortex zooming in behind hollow stroked "VORTEX" mega-type.
-- Stage 3 (56–76%): 4 angled espresso pill callouts fanning radially outward.
-- Stage 4 (76–100%): clip-path circle(0% -> 130% at 50% 50%) iris wipe revealing an orbital ring of 5 origin bags, glowing caramel SVG ribbon, curved <textPath> neighbor labels, and vertical double-concentric pagination dots.
-Honor prefers-reduced-motion and pause canvas RAF offscreen via IntersectionObserver.`,
+// Animated SVG Steep Ring
+const circ = 2 * Math.PI * 52;
+steepRing.style.strokeDashoffset = String(circ * (1 - steepPct));
+
+// GPU-only aroma profile meters
+barEl.style.transform = \`scaleX(\${harvest.bars[key]})\`;`,
+      prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + design-blueprint-first).
+Build an original single-estate ceremonial tea showcase ("YŪGEN TEA") using a celadon/jade/washi/gold palette (#EDF1EA, #111C18, #E2E8DF, #2F5D46, #B68D4C):
+- Stage 1 (0–28%): Pale porcelain-celadon ground with 6 curling translucent rising Canvas 2D steam plumes and serene Newsreader/Fraunces copy ("STEEP IN SILENCE.").
+- Stage 2 (28–56%): Organic amber-jade water-infusion ink bloom and drifting sculpted Bezier tea leaves behind hollow stroked "INFUSION" typography.
+- Stage 3 (56–76%): Animated SVG circular steep timer ring (stroke-dashoffset) with 3 frosted botanical telemetry cards.
+- Stage 4 (76–100%): Horizontal shoji double-shutter wipe (clip-path: inset(0% 50% 0% 50%) -> inset(0% 0% 0% 0%)) unveiling a 2-column tasting atelier with a chazutsu tea caddy, live brewed liquor color swatch, 5 clickable harvests, and GPU scaleX aroma meters (Umami, Floral, Body).
+Honor prefers-reduced-motion and pause Canvas 2D RAF offscreen via IntersectionObserver.`,
     },
     "concept-kineta": {
       title: "KINETA — Hover-Inflate Mega-Typography",

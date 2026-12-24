@@ -4126,12 +4126,12 @@ dialog.recipe-dialog::backdrop {
   box-shadow: 0 22px 44px rgba(20, 14, 10, 0.25);
 }
 
-/* Lab 8B: UMBER & STEAM — Espresso Spiral & Orbital Ring */
-.spiral-panel {
+/* Lab 8B: YŪGEN TEA — Single-Estate Steep Atelier */
+.tea-panel {
   overflow: hidden;
 }
 
-.spiral-controls {
+.tea-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -4140,27 +4140,27 @@ dialog.recipe-dialog::backdrop {
   margin-bottom: 16px;
 }
 
-.spiral-controls__right {
+.tea-controls__right {
   display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
 }
 
-.spiral-scrubber-field {
+.tea-scrubber-field {
   min-width: 190px;
 }
 
-.spiral-stage {
+.tea-stage {
   position: relative;
-  height: clamp(390px, 46vw, 490px);
+  min-height: clamp(430px, 48vw, 510px);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #f3ede4;
-  border: 1px solid rgba(59, 39, 25, 0.14);
+  background: #edf1ea;
+  border: 1px solid rgba(47, 93, 70, 0.16);
 }
 
-#spiral-vortex-canvas {
+#tea-infusion-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4168,283 +4168,396 @@ dialog.recipe-dialog::backdrop {
   display: block;
 }
 
-.spiral-hero-layer {
+/* Stage 1: Porcelain-Celadon Hero */
+.tea-hero-layer {
   position: absolute;
   inset: 0;
   z-index: 10;
-  padding: clamp(20px, 3.5vw, 38px);
+  padding: clamp(22px, 3.6vw, 40px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #3b2719;
+  color: #1c3127;
   pointer-events: none;
 }
 
-.spiral-brand {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-  text-align: center;
+.tea-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
-.spiral-hero-copy {
+.tea-brand__jp {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #2f5d46;
+}
+
+.tea-brand__en {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: #556b5e;
+}
+
+.tea-hero-copy {
   margin-left: auto;
   text-align: right;
   max-width: 340px;
 }
 
-.spiral-hero-copy h3 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+.tea-hero-copy h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.35rem, 4.8vw, 4rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
   margin: 0;
+  color: #172820;
 }
 
-.spiral-hero-copy p {
+.tea-hero-copy p {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  margin: 10px 0 0;
-  color: #70492e;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  margin: 12px 0 0;
+  color: #486455;
 }
 
-.spiral-mega {
+/* Stage 2: Hollow INFUSION Mega Word */
+.tea-mega {
   position: absolute;
   left: 50%;
   top: 50%;
   z-index: 12;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(4rem, 11vw, 8.8rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(3.6rem, 10.5vw, 8.2rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: transparent;
-  -webkit-text-stroke: 2px rgba(242, 212, 178, 0.85);
+  -webkit-text-stroke: 1.6px rgba(214, 228, 198, 0.85);
   pointer-events: none;
   opacity: 0;
   user-select: none;
 }
 
-.spiral-callouts {
+/* Stage 3: SVG Circular Steep Ring + Botanical Note Cards */
+.tea-telemetry-layer {
   position: absolute;
   inset: 0;
-  z-index: 14;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.spiral-callout {
-  position: absolute;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(28, 19, 14, 0.86);
-  color: #f4e6d4;
-  border: 1px solid rgba(226, 178, 128, 0.45);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.spiral-callout--tl { top: 20%; left: 10%; }
-.spiral-callout--tr { top: 22%; right: 9%; }
-.spiral-callout--bl { bottom: 22%; left: 12%; }
-.spiral-callout--br { bottom: 20%; right: 11%; }
-
-/* Angled radial connector stems pointing into the vortex center */
-.spiral-callout::after {
-  content: "";
-  position: absolute;
-  width: 68px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(226, 178, 128, 0.72), rgba(226, 178, 128, 0));
-  pointer-events: none;
-}
-
-.spiral-callout--tl::after { left: calc(100% + 6px); top: 50%; transform-origin: left center; transform: rotate(22deg); }
-.spiral-callout--tr::after { right: calc(100% + 6px); top: 50%; transform-origin: right center; transform: rotate(-22deg) scaleX(-1); }
-.spiral-callout--bl::after { left: calc(100% + 6px); top: 50%; transform-origin: left center; transform: rotate(-22deg); }
-.spiral-callout--br::after { right: calc(100% + 6px); top: 50%; transform-origin: right center; transform: rotate(22deg) scaleX(-1); }
-
-/* Stage 4 Iris-Revealed Orbital Bag Ring */
-.spiral-ring-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  background: #ddd1c3;
-  color: #2f2219;
+  z-index: 15;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 20px clamp(16px, 3vw, 32px);
-  clip-path: circle(0% at 50% 50%);
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tea-ring-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: grid;
+  place-items: center;
+}
+
+.tea-steep-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tea-ring-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f2f5ed;
+  font-family: var(--font-mono);
+}
+
+#tea-timer-sec {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tea-ring-readout small {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+.tea-note-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tea-note-card {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 28, 24, 0.72);
+  border: 1px solid rgba(182, 141, 76, 0.48);
+  color: #eaf0e4;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+}
+
+/* Stage 4: Horizontal Shoji Double-Shutter Atelier */
+.tea-atelier-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  background: #e2e8df;
+  color: #18271f;
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  clip-path: inset(0% 50% 0% 50%);
   visibility: hidden;
   pointer-events: none;
 }
 
-.spiral-ring__head {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.02rem;
-  font-weight: 800;
-  text-align: center;
-  position: relative;
-  z-index: 30;
+.tea-atelier__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
 }
 
-.spiral-orbital-svg {
+.tea-showcase {
+  display: grid;
+  grid-template-columns: 158px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.tea-showcase__frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #d9e0d5;
+  box-shadow: 0 18px 36px -14px rgba(17, 28, 24, 0.28);
+}
+
+.tea-showcase__aura {
   position: absolute;
   inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(17, 28, 24, 0.42) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tea-showcase__frame img {
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.spiral-curve-text {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 700;
-  fill: #4f3523;
-  letter-spacing: 0.02em;
-}
-
-.spiral-bean {
-  position: absolute;
-  width: 34px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #6f4528, #2c190e);
-  filter: blur(2.6px);
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 8;
-}
-
-.spiral-bean--1 { top: 20%; left: 22%; transform: rotate(-28deg); }
-.spiral-bean--2 { top: 28%; right: 20%; transform: rotate(34deg) scale(0.8); filter: blur(3.5px); }
-.spiral-bean--3 { bottom: 20%; right: 28%; transform: rotate(-16deg) scale(1.25); filter: blur(4px); }
-
-.spiral-dots {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 45;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.spiral-dot {
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1.5px solid #5f422e;
-  background: transparent;
-  cursor: pointer;
-  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
-}
-
-.spiral-dot.is-active {
-  background: #8b5e3c;
-  box-shadow: 0 0 0 3px #ddd1c3, 0 0 0 4.5px #8b5e3c;
-  transform: scale(1.1);
-}
-
-.spiral-ring-track {
-  position: relative;
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding-top: 28px;
-  z-index: 25;
-}
-
-.spiral-bag {
-  position: absolute;
-  width: clamp(138px, 16vw, 186px);
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  transition: transform 580ms var(--ease-editorial), opacity 420ms ease;
-}
-
-.spiral-bag__media {
-  position: relative;
+  object-fit: cover;
   display: block;
 }
 
-.spiral-bag__media img {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 16px 26px rgba(42, 26, 16, 0.22));
+.tea-liquor-chip {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 28, 24, 0.72);
+  color: #f2f5ed;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
 }
 
-.spiral-bag__label {
-  position: absolute;
-  left: 17%;
-  right: 25%;
-  bottom: 24%;
-  padding: 5px 6px;
-  border-radius: 6px;
-  color: #fff8f0;
-  text-align: center;
+.tea-liquor-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tea-liquor, #bdd37a);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  transition: background-color 320ms ease;
+}
+
+.tea-active-jp {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: #2f5d46;
+}
+
+.tea-showcase__meta h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.08;
+  margin: 4px 0 6px;
+}
+
+.tea-active-specs {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #5b6e62;
+}
+
+.tea-active-notes {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #2b3f34;
+}
+
+/* Right Column: 5-Harvest Selector + Aroma Profile Meters */
+.tea-selector-col {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  gap: 12px;
 }
 
-.spiral-bag__label strong {
-  font-size: 0.62rem;
-  line-height: 1.1;
+.tea-selector-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: #52675a;
 }
 
-.spiral-bag__label small {
-  font-size: 0.48rem;
-  opacity: 0.88;
+.tea-harvest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.spiral-ring__foot {
-  position: relative;
-  z-index: 35;
+.tea-harvest-btn {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(24, 39, 31, 0.12);
+  background: rgba(255, 255, 255, 0.56);
+  color: #18271f;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-editorial);
 }
 
-.spiral-active-name {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.05rem;
-  font-weight: 800;
+.tea-harvest-btn:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(47, 93, 70, 0.36);
 }
 
-.spiral-active-meta {
+.tea-harvest-btn.is-active {
+  background: var(--tea-lacquer, #233b2e);
+  border-color: var(--tea-lacquer, #233b2e);
+  color: #f3f6ef;
+}
+
+.tea-harvest-btn__left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tea-harvest-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.tea-harvest-btn strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.tea-harvest-btn__right {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: #6b4e38;
+  font-size: 0.6rem;
+  opacity: 0.72;
+  white-space: nowrap;
 }
 
-.spiral-taste-btn {
+.tea-aroma-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(24, 39, 31, 0.1);
+}
+
+.tea-aroma-row {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3f5549;
+}
+
+.tea-aroma-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(24, 39, 31, 0.12);
+  overflow: hidden;
+}
+
+.tea-aroma-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2f5d46, #b68d4c);
+  transform-origin: left center;
+  transform: scaleX(0.5);
+  transition: transform 420ms var(--ease-editorial);
+}
+
+.tea-next-btn {
+  align-self: flex-start;
   padding: 9px 18px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid #8b5e3c;
-  background: #8b5e3c;
-  color: #fdf7ef;
-  font-size: 0.8rem;
+  border: 1px solid #2f5d46;
+  background: #2f5d46;
+  color: #f3f6ef;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 220ms var(--ease-editorial), opacity 200ms ease;
+  transition: transform 200ms var(--ease-editorial), opacity 200ms ease;
 }
 
-.spiral-taste-btn:hover {
+.tea-next-btn:hover {
   opacity: 0.92;
   transform: translateY(-1px);
 }
@@ -4629,27 +4742,28 @@ dialog.recipe-dialog::backdrop {
     left: calc((var(--lp-spine) - 174px) / 2);
     top: 6px;
   }
-  .spiral-callout {
-    font-size: 0.56rem;
-    padding: 5px 8px;
-  }
-  .spiral-callout::after {
-    display: none;
-  }
   .vinyl-shelf-ledge {
     bottom: 18px;
   }
-  .spiral-callout--tl { top: 14%; left: 5%; }
-  .spiral-callout--tr { top: 14%; right: 5%; }
-  .spiral-callout--bl { bottom: 16%; left: 5%; }
-  .spiral-callout--br { bottom: 16%; right: 5%; }
-  .spiral-dots {
-    left: 8px;
+  .tea-stage {
+    min-height: 620px;
   }
-}
-
-@media (max-width: 640px) {
-  .spiral-curve-text {
+  .tea-atelier-layer {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+  .tea-atelier__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tea-showcase {
+    grid-template-columns: 108px 1fr;
+    gap: 12px;
+  }
+  .tea-harvest-btn {
+    padding: 7px 10px;
+  }
+  .tea-harvest-btn__right {
     display: none;
   }
 }
