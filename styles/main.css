@@ -5062,29 +5062,69 @@ dialog.recipe-dialog::backdrop {
   position: relative;
 }
 
-.concept-aero__flood {
+.concept-aero {
+  background: #1b1715;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.concept-aero__layers {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 180px;
-  height: 180px;
-  margin-left: -90px;
-  margin-top: -90px;
-  border-radius: 50%;
-  background: var(--aero-accent, #d95b38);
-  transform: scale(0);
-  pointer-events: none;
+  inset: 0;
   z-index: 1;
+}
+
+.concept-aero__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: circle(0% at 84% 86%);
+  will-change: clip-path, transform;
+}
+
+.concept-aero__slide.is-base {
+  opacity: 1;
+  z-index: 1;
+  clip-path: circle(150% at 84% 86%);
+}
+
+.concept-aero__slide.is-wiping {
+  opacity: 1;
+  z-index: 2;
+}
+
+.concept-aero__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.concept-aero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(10, 10, 14, 0.3) 0%, transparent 28%, transparent 70%, rgba(10, 10, 14, 0.44) 100%);
+  pointer-events: none;
 }
 
 .concept-aero__bgword {
   position: absolute;
+  top: 14px;
+  right: 16px;
   font-family: "Syne", var(--font-display);
-  font-size: clamp(3.6rem, 6.5vw, 5.2rem);
+  font-size: clamp(2.4rem, 4.2vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.05em;
-  color: rgba(255, 255, 255, 0.16);
-  z-index: 2;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.32);
+  mix-blend-mode: overlay;
+  z-index: 4;
   pointer-events: none;
   user-select: none;
 }
@@ -5094,24 +5134,15 @@ dialog.recipe-dialog::backdrop {
   top: 12px;
   left: 12px;
   z-index: 5;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(14, 14, 18, 0.42);
+  background: rgba(12, 12, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.08em;
-  backdrop-filter: blur(6px);
-}
-
-.concept-aero__shoe {
-  position: relative;
-  z-index: 4;
-  width: 82%;
-  max-width: 260px;
-  height: auto;
-  transform: rotate(-10deg) translateY(-4px);
-  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.25));
+  backdrop-filter: blur(8px);
 }
 
 .concept-aero__swatches {
@@ -5121,10 +5152,11 @@ dialog.recipe-dialog::backdrop {
   z-index: 6;
   display: flex;
   gap: 7px;
-  padding: 5px 7px;
+  padding: 5px 8px;
   border-radius: var(--radius-pill);
-  background: rgba(14, 14, 18, 0.4);
-  backdrop-filter: blur(6px);
+  background: rgba(12, 12, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
 }
 
 .aero-swatch {

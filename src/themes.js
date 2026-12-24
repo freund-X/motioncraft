@@ -1057,53 +1057,72 @@ export function initExtraConcepts() {
     }
   }
 
-  // 3. AERO DRIFT — Colorway Flood Switcher
+  // 3. AERO DRIFT — Photorealistic Radial Clip-Path Colorway Wipe
   const aeroStage = document.querySelector("[data-aero-stage]");
   if (aeroStage) {
-    const flood = aeroStage.querySelector(".concept-aero__flood");
-    const shoe = aeroStage.querySelector(".concept-aero__shoe");
+    const slides = Array.from(aeroStage.querySelectorAll("[data-aero-slide]"));
     const badge = aeroStage.querySelector("[data-aero-label]");
-    const swatches = Array.from(aeroStage.querySelectorAll("[data-aero-color]"));
+    const swatches = Array.from(aeroStage.querySelectorAll("[data-aero-key]"));
+    let activeKey = "clay";
+    let activeTween = null;
 
     swatches.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const color = btn.dataset.aeroColor || "#D95B38";
+        const key = btn.dataset.aeroKey || "clay";
         const label = btn.dataset.aeroName || "CLAY";
+        if (key === activeKey) return;
+
+        const nextSlide = slides.find((s) => s.dataset.aeroSlide === key);
+        const prevSlide = slides.find((s) => s.dataset.aeroSlide === activeKey);
+        if (!nextSlide) return;
+
+        activeKey = key;
+        activeTween?.kill();
+
         swatches.forEach((s) => {
           const on = s === btn;
           s.classList.toggle("is-active", on);
           s.setAttribute("aria-pressed", String(on));
         });
         if (badge) badge.textContent = `AERO · ${label}`;
-        aeroStage.style.setProperty("--aero-accent", color);
 
-        if (flood) {
-          flood.style.background = color;
-          if (prefersReduced()) {
-            aeroStage.style.background = color;
-          } else {
-            gsap.fromTo(
-              flood,
-              { scale: 0, opacity: 1 },
-              {
-                scale: 3.1,
-                duration: 0.62,
-                ease: "power3.out",
-                onComplete: () => {
-                  aeroStage.style.background = color;
-                },
-              }
-            );
+        slides.forEach((s) => {
+          if (s !== prevSlide && s !== nextSlide) {
+            s.classList.remove("is-base", "is-wiping");
+            s.style.clipPath = "circle(0% at 84% 86%)";
           }
+        });
+
+        const nextImg = nextSlide.querySelector("img");
+        if (prefersReduced()) {
+          slides.forEach((s) => s.classList.remove("is-base", "is-wiping"));
+          nextSlide.classList.add("is-base");
+          nextSlide.style.clipPath = "circle(150% at 84% 86%)";
+          return;
         }
-        if (shoe && !prefersReduced()) {
-          gsap.fromTo(
-            shoe,
-            { y: 4, rotate: -6, scale: 0.96 },
-            { y: -6, rotate: -10, scale: 1.03, duration: 0.58, ease: "elastic.out(1, 0.58)", overwrite: "auto" }
-          );
+
+        nextSlide.classList.remove("is-base");
+        nextSlide.classList.add("is-wiping");
+        const proxy = { r: 0 };
+        nextSlide.style.clipPath = "circle(0% at 84% 86%)";
+        if (nextImg) {
+          gsap.fromTo(nextImg, { scale: 1.08 }, { scale: 1, duration: 0.65, ease: "power3.out", overwrite: "auto" });
         }
+        activeTween = gsap.to(proxy, {
+          r: 150,
+          duration: 0.62,
+          ease: "power3.inOut",
+          onUpdate: () => {
+            nextSlide.style.clipPath = `circle(${proxy.r.toFixed(1)}% at 84% 86%)`;
+          },
+          onComplete: () => {
+            prevSlide?.classList.remove("is-base", "is-wiping");
+            if (prevSlide) prevSlide.style.clipPath = "circle(0% at 84% 86%)";
+            nextSlide.classList.remove("is-wiping");
+            nextSlide.classList.add("is-base");
+          },
+        });
       });
     });
   }

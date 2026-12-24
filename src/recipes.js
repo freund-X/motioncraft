@@ -370,18 +370,22 @@ Build an obsidian portfolio hero ("NOCTURNE") where muted giant display typograp
 Include gentle offscreen-paused auto-orbit drift when idle and static fallback under prefers-reduced-motion.`,
     },
     "concept-aero": {
-      title: "AERO DRIFT — Colorway Flood Product Configurator",
-      badge: "Concept · Expanding Flood Wipe",
-      notes: "Updates --aero-accent to tint the product SVG live while expanding an absolute circular flood backdrop from center.",
-      code: `stage.style.setProperty("--aero-accent", color);
-gsap.fromTo(flood, { scale: 0, opacity: 1 }, {
-  scale: 3.1, duration: 0.62, ease: "power3.out",
-  onComplete: () => { stage.style.background = color; }
+      title: "AERO DRIFT — Photorealistic Radial Colorway Wipe",
+      badge: "Concept · Radial clip-path Configurator",
+      notes: "Layers 4 full-bleed studio sneaker photographs matched on the same camera horizon, radiating each new colorway out of the swatch cluster via clip-path: circle() + subtle camera scale settle.",
+      code: `const proxy = { r: 0 };
+nextSlide.classList.add("is-wiping");
+gsap.fromTo(nextImg, { scale: 1.08 }, { scale: 1, duration: 0.65, ease: "power3.out" });
+gsap.to(proxy, {
+  r: 150, duration: 0.62, ease: "power3.inOut",
+  onUpdate: () => nextSlide.style.clipPath = \`circle(\${proxy.r}% at 84% 86%)\`,
+  onComplete: () => nextSlide.classList.replace("is-wiping", "is-base")
 });`,
       prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + cursor-and-microinteractions).
-Build a saturated product configurator ("AERO DRIFT"):
-- Floating side-profile sneaker over giant faint background wordmark.
-- 4 circular colorway swatches (Clay, Cobalt, Moss, Noir) that ripple an expanding circular backdrop flood, tint the shoe accent via CSS variable, and trigger an elastic tilt lift.`,
+Build a photorealistic footwear configurator ("AERO DRIFT"):
+- 4 matched studio sneaker photographs (Terracotta Clay, Electric Cobalt, Matcha Moss, Obsidian Noir) on atmospheric radial-lit seamless cycloramas.
+- Clicking a circular swatch expands the next full-bleed colorway via clip-path: circle(0% -> 150% at 84% 86%) right from the swatch pill with a gentle scale(1.08 -> 1) settle.
+- Honor prefers-reduced-motion with instant swaps.`,
     },
     blueprint: {
       title: "16-Point Studio Starter Blueprint Prompt",
