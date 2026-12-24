@@ -290,9 +290,9 @@ Create a lightweight CSS 3D product & portfolio showcase with zero WebGL overhea
 3. Add capability micro-badges (Drawn with, Responds to, Reduced motion: Supported).`,
     },
     "theme-vinyl": {
-      title: "KISSA GROOVE — 3D Vinyl LP Crate & SVG Ink-Bleed Mask",
+      title: "SIDE A — Smoked-Walnut 3D Vinyl Pressing Vault & VU Meter",
       badge: "Skill: tactile-themes-and-masks · $0",
-      notes: "Pure CSS 3D preserve-3d sleeves (spine + perpendicular cover + spinning pull-out disc) with zero Three.js overhead and SVG feTurbulence ink-bleed detail sheets.",
+      notes: "Original dark smoked-walnut & hi-fi amber vinyl lounge: pure CSS preserve-3d sleeves, pull-out spinning disc, brushed brass rail, animated 5-bar amber VU meter, and SVG feTurbulence ink-bleed gatefold liner notes.",
       code: `// 3D Sleeve Prism + Pull-Out Disc
 .lp-sleeve { transform-style: preserve-3d; }
 .lp-face--spine { transform: translateZ(calc(var(--lp-size) / 2)); }
@@ -307,14 +307,14 @@ gsap.to("#vinyl-ink-mask circle", {
   ease: "power3.out"
 });`,
       prompt: `Use the Motion Craft plugin (tactile-themes-and-masks + design-blueprint-first).
-Build an original Japanese listening-bar 3D Vinyl LP Crate ("KISSA GROOVE") using the 13-Block Numerical Spec:
-1. Brief: Warm archival paper (#EFE9DE) + vermilion (#C83E2B) + brass (#B5893D), signature 3D record crate.
-2. Stack: Pure CSS preserve-3d + GSAP 3.13+ (zero Three.js).
-3. Typography: Newsreader serif titles + IBM Plex Mono catalog numbers (KG-014, 33⅓ RPM).
-4. Textures: Full-stage SVG feTurbulence paper grain overlay (multiply, low opacity).
+Build an original independent hi-fi pressing lounge 3D Vinyl Vault ("SIDE A") using the 13-Block Numerical Spec:
+1. Brief: Smoked walnut dark ground (#161412 → #272019 radial glow) + amplifier amber (#E5A93C) + brushed brass shelf ledge.
+2. Stack: Pure CSS preserve-3d + GSAP 3.13+ + optional user-gesture Web Audio Rhodes chord (zero Three.js).
+3. Typography: Bricolage Grotesque 800 bold grotesk titles + IBM Plex Mono matrix/catalog stamps (SA-014, 33⅓ RPM).
+4. Textures: Subtle soft-light SVG feTurbulence grain + 5-bar amber VU level meter animated when audio plays.
 5. Crate Mechanics: 8 perpendicular spine/cover sleeves; active LP rotates rotateY(-86deg) and slides out a spinning grooved vinyl disc (paused under prefers-reduced-motion).
-6. Filter Tabs: Sliding single indicator pill (transform translate3d + width) filtering Jazz, Ambient, Soul, Electronic.
-7. Detail Sheet: Modal with SVG <filter><feTurbulence/><feDisplacementMap scale="95"/></filter> ink-bleed <mask> expanding over the album sleeve.`,
+6. Filter Tabs: Sliding amber pill indicator (translate3d + width) filtering Jazz, Ambient, Soul, Electronic.
+7. Detail Sheet: Dark smoked gatefold modal with SVG <filter><feTurbulence/><feDisplacementMap scale="95"/></filter> ink-bleed <mask> expanding over the album sleeve.`,
     },
     "theme-tea": {
       title: "YŪGEN TEA — Full-Bleed Brewing, Macro Infusion & Shoji Atelier",

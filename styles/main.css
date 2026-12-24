@@ -3900,22 +3900,22 @@ dialog.recipe-dialog::backdrop {
 }
 
 /* ==========================================================================
-   CHAPTER 08: SIGNATURE STYLE THEMES (KISSA GROOVE + UMBER & STEAM)
+   CHAPTER 08: SIGNATURE STYLE THEMES (SIDE A VINYL VAULT + YŪGEN TEA)
    ========================================================================== */
 .vinyl-stage {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
   padding: clamp(20px, 3.2vw, 36px);
-  background: #efe9de;
-  color: #161513;
-  border: 1px solid rgba(22, 21, 19, 0.14);
-  box-shadow: 0 24px 60px rgba(22, 18, 12, 0.08);
+  background: radial-gradient(ellipse at 50% 24%, #272019 0%, #171411 62%, #110f0d 100%);
+  color: #f3ece1;
+  border: 1px solid rgba(229, 169, 60, 0.24);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
   margin-bottom: 28px;
 }
 
 .vinyl-stage:focus-visible {
-  outline: 2px solid #c83e2b;
+  outline: 2px solid #e5a93c;
   outline-offset: 4px;
 }
 
@@ -3924,8 +3924,8 @@ dialog.recipe-dialog::backdrop {
   inset: 0;
   pointer-events: none;
   z-index: 4;
-  opacity: 0.24;
-  mix-blend-mode: multiply;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
@@ -3937,40 +3937,84 @@ dialog.recipe-dialog::backdrop {
   align-items: center;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+  border-bottom: 1px solid rgba(243, 236, 225, 0.12);
 }
 
 .vinyl-head__meta {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: #6a655c;
+  color: rgba(243, 236, 225, 0.6);
   text-transform: uppercase;
 }
 
-.vinyl-head__meta:last-child {
-  text-align: right;
+.vinyl-head__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 .vinyl-head__brand {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #c83e2b;
+  gap: 5px;
 }
 
-.vinyl-head__jp {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.05rem;
-  font-weight: 600;
+.vinyl-head__badge {
+  font-family: "Bricolage Grotesque", var(--font-sans);
+  font-size: 1.18rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
+  line-height: 1;
+  color: #161412;
+  background: #e5a93c;
+  padding: 5px 14px;
+  border-radius: 6px;
 }
 
-.vinyl-head__en {
+.vinyl-head__sub {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.22em;
+  color: rgba(243, 236, 225, 0.62);
+}
+
+/* 5-bar Amber Analog VU Level Meter */
+.vinyl-vu {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.vinyl-vu span {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #e5a93c;
+  opacity: 0.35;
+  transform-origin: bottom center;
+  transform: scaleY(0.28);
+  transition: opacity 220ms ease;
+}
+
+.vinyl-vu.is-playing span {
+  opacity: 1;
+  animation: vu-bounce 0.9s ease-in-out infinite alternate;
+}
+
+.vinyl-vu.is-playing span:nth-child(2) { animation-duration: 0.68s; animation-delay: 0.1s; }
+.vinyl-vu.is-playing span:nth-child(3) { animation-duration: 0.82s; animation-delay: 0.22s; }
+.vinyl-vu.is-playing span:nth-child(4) { animation-duration: 0.58s; animation-delay: 0.05s; }
+.vinyl-vu.is-playing span:nth-child(5) { animation-duration: 0.76s; animation-delay: 0.18s; }
+
+@keyframes vu-bounce {
+  from { transform: scaleY(0.26); }
+  to { transform: scaleY(1); }
 }
 
 .vinyl-tabs {
@@ -3984,9 +4028,9 @@ dialog.recipe-dialog::backdrop {
   left: 50%;
   transform: translateX(-50%);
   padding: 4px;
-  border: 1px solid rgba(22, 21, 19, 0.22);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(243, 236, 225, 0.14);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
   max-width: 100%;
   overflow-x: auto;
 }
@@ -3996,8 +4040,8 @@ dialog.recipe-dialog::backdrop {
   top: 4px;
   bottom: 4px;
   left: 0;
-  border-radius: 4px;
-  background: #c83e2b;
+  border-radius: var(--radius-pill);
+  background: #e5a93c;
   transition: transform 420ms var(--ease-editorial), width 420ms var(--ease-editorial);
   z-index: 0;
 }
@@ -4007,20 +4051,20 @@ dialog.recipe-dialog::backdrop {
   z-index: 1;
   border: none;
   background: transparent;
-  color: #262420;
+  color: rgba(243, 236, 225, 0.72);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 6px 12px;
+  padding: 6px 13px;
   cursor: pointer;
   white-space: nowrap;
   transition: color 240ms ease;
 }
 
 .vinyl-tabs__btn.is-active {
-  color: #fffaf4;
+  color: #161412;
 }
 
 .vinyl-shelf-wrap {
@@ -4040,10 +4084,10 @@ dialog.recipe-dialog::backdrop {
   left: 6%;
   right: 6%;
   bottom: 24px;
-  height: 12px;
+  height: 11px;
   border-radius: 3px;
-  background: linear-gradient(180deg, #6e4e35 0%, #4d3523 58%, #342215 100%);
-  box-shadow: 0 14px 26px -6px rgba(24, 16, 10, 0.34), inset 0 1px 0 rgba(255, 232, 200, 0.25);
+  background: linear-gradient(180deg, #b88a44 0%, #6f4e24 52%, #2c1e0f 100%);
+  box-shadow: 0 14px 28px -4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 226, 168, 0.42);
   pointer-events: none;
   z-index: 1;
 }
@@ -4051,9 +4095,9 @@ dialog.recipe-dialog::backdrop {
 .vinyl-audio-btn {
   padding: 8px 13px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(22, 21, 19, 0.28);
-  background: rgba(255, 255, 255, 0.55);
-  color: #161513;
+  border: 1px solid rgba(243, 236, 225, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3ece1;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
@@ -4064,13 +4108,13 @@ dialog.recipe-dialog::backdrop {
 }
 
 .vinyl-audio-btn:hover {
-  border-color: #161513;
+  border-color: rgba(229, 169, 60, 0.72);
 }
 
 .vinyl-audio-btn.is-playing {
-  background: #c83e2b;
-  border-color: #c83e2b;
-  color: #fffaf4;
+  background: #e5a93c;
+  border-color: #e5a93c;
+  color: #161412;
 }
 
 .vinyl-shelf {
@@ -4146,9 +4190,9 @@ dialog.recipe-dialog::backdrop {
 .lp-spine__title {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-family: "Bricolage Grotesque", var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -4250,7 +4294,7 @@ dialog.recipe-dialog::backdrop {
   gap: 16px;
   flex-wrap: wrap;
   padding-top: 14px;
-  border-top: 1px solid rgba(22, 21, 19, 0.12);
+  border-top: 1px solid rgba(243, 236, 225, 0.12);
 }
 
 .vinyl-caption__mask {
@@ -4260,24 +4304,25 @@ dialog.recipe-dialog::backdrop {
 
 #vinyl-caption-title {
   display: inline-block;
-  font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  font-weight: 600;
+  font-family: "Bricolage Grotesque", var(--font-sans);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: #f6efe4;
 }
 
 .vinyl-caption__jp {
   display: inline-block;
   font-size: 0.9rem;
-  color: #c83e2b;
+  color: #e5a93c;
   font-weight: 500;
 }
 
 .vinyl-caption__meta {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: #6a655c;
+  color: rgba(243, 236, 225, 0.56);
   letter-spacing: 0.08em;
   margin-top: 4px;
 }
@@ -4293,29 +4338,30 @@ dialog.recipe-dialog::backdrop {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(22, 21, 19, 0.35);
-  background: transparent;
-  color: #161513;
+  border: 1px solid rgba(243, 236, 225, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3ece1;
   cursor: pointer;
   font-size: 1rem;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 
 .vinyl-arrow:hover {
-  background: #161513;
-  color: #efe9de;
+  background: #f3ece1;
+  border-color: #f3ece1;
+  color: #161412;
 }
 
 .vinyl-inspect-btn {
   padding: 9px 16px;
-  border-radius: 6px;
-  border: 1px solid #c83e2b;
-  background: #c83e2b;
-  color: #fffaf4;
+  border-radius: var(--radius-pill);
+  border: 1px solid #e5a93c;
+  background: #e5a93c;
+  color: #161412;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   cursor: pointer;
   transition: opacity 200ms ease, transform 220ms var(--ease-editorial);
 }
@@ -4366,10 +4412,10 @@ dialog.recipe-dialog::backdrop {
   gap: 24px;
   padding: clamp(20px, 3vw, 32px);
   border-radius: 16px;
-  background: #f6f2ea;
-  color: #161513;
-  border: 1px solid rgba(22, 21, 19, 0.16);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  background: #1d1a16;
+  color: #f3ece1;
+  border: 1px solid rgba(229, 169, 60, 0.28);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
 }
 
 .vinyl-detail__close {
@@ -4379,23 +4425,25 @@ dialog.recipe-dialog::backdrop {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(22, 21, 19, 0.2);
-  background: rgba(255, 255, 255, 0.8);
-  color: #161513;
+  border: 1px solid rgba(243, 236, 225, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3ece1;
   cursor: pointer;
 }
 
 .vinyl-detail__jp {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #c83e2b;
+  color: #e5a93c;
   letter-spacing: 0.08em;
 }
 
 .vinyl-detail__copy h3 {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-family: "Bricolage Grotesque", var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
   line-height: 1.05;
+  letter-spacing: -0.025em;
   margin: 6px 0;
 }
 
@@ -4409,14 +4457,14 @@ dialog.recipe-dialog::backdrop {
   margin: 4px 0 12px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #6a655c;
+  color: rgba(243, 236, 225, 0.6);
 }
 
 .vinyl-detail__notes {
   margin: 0 0 14px;
   font-size: 0.9rem;
   line-height: 1.55;
-  color: #36332e;
+  color: rgba(243, 236, 225, 0.84);
 }
 
 .vinyl-detail__tracks {
@@ -4425,12 +4473,12 @@ dialog.recipe-dialog::backdrop {
   gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: #46423b;
+  color: rgba(243, 236, 225, 0.76);
 }
 
 .vinyl-detail__tracks strong {
   display: block;
-  color: #c83e2b;
+  color: #e5a93c;
   margin-bottom: 4px;
 }
 
@@ -5179,8 +5227,8 @@ dialog.recipe-dialog::backdrop {
     grid-template-columns: 1fr;
     text-align: center;
   }
-  .vinyl-head__meta:last-child {
-    text-align: center;
+  .vinyl-head__right {
+    justify-content: center;
   }
   .vinyl-detail__sheet {
     grid-template-columns: 1fr;
@@ -5201,6 +5249,19 @@ dialog.recipe-dialog::backdrop {
   }
   .vinyl-shelf-ledge {
     bottom: 18px;
+  }
+  .vinyl-tabs {
+    padding: 3px;
+    gap: 1px;
+    scrollbar-width: none;
+  }
+  .vinyl-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .vinyl-tabs__btn {
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+    padding: 5px 7px;
   }
   .tea-stage {
     height: auto;
@@ -5249,7 +5310,8 @@ dialog.recipe-dialog::backdrop {
   .cursor-bubble {
     display: none !important;
   }
-  .lp-sleeve.is-active .lp-disc__grooves {
+  .lp-sleeve.is-active .lp-disc__grooves,
+  .vinyl-vu.is-playing span {
     animation: none !important;
   }
 }

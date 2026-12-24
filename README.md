@@ -16,7 +16,7 @@ Motion Craft is organized into four focused, zero-build pages linked by a declut
    - **02 · Scroll & Sliders:** Smooothy Physics Slider + Scroll Choreography
    - **03 · Micro-UI:** Cursor Zones, Magnetic Pills, Flick-Card Stack, Flip Mini-Demo Vault, CSS Accordions
    - **04 · Shaders & 3D:** Atmospheric Shader Studio (6 presets, Lime + Teal default) + Infinite 2D Spatial Wall & CSS 3D Card Arc / Exploded Layers
-3. **`themes.html` — Signature Style Themes:** Dedicated full-world showcase for **`KISSA GROOVE`** (3D `preserve-3d` Vinyl LP Crate, cedar shelf ledge, Web Audio lo-fi tone, SVG ink-bleed detail sheet) and **`YŪGEN TEA`** (4-stage full-bleed *kyūsu* pour → macro underwater leaf bloom → SVG steep ring → shoji double-shutter tea atelier).
+3. **`themes.html` — Signature Style Themes:** Dedicated full-world showcase for **`SIDE A`** (smoked-walnut 3D `preserve-3d` Vinyl Pressing Vault, brushed brass ledge, amber VU meter, Web Audio lo-fi tone, SVG ink-bleed gatefold notes) and **`YŪGEN TEA`** (4-stage full-bleed *kyūsu* pour → macro underwater leaf bloom → SVG steep ring → shoji double-shutter tea atelier).
 4. **`concepts.html` — Living Website Concepts (`3×3` Grid):** Dedicated dark gallery of 9 interactive editorial, spatial, typography, and configurator hero concepts with GSAP `Flip` filtering and 1-click **Universal AI Prompts**.
 
 ---

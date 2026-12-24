@@ -4,41 +4,41 @@ import { ensureStylesheet } from "./fonts.js";
 const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ============================================================================
-   1. KISSA GROOVE — 3D Vinyl LP Listening Bar Crate (original archival theme)
+   1. SIDE A — Smoked-Walnut 3D Vinyl Pressing Vault (Original Hi-Fi Lounge)
    ============================================================================ */
 const VINYL_CATALOG = [
   {
-    id: "midnight-kissa",
-    catNo: "KG-014",
+    id: "blue-hour-brass",
+    catNo: "SA-014",
     genre: "jazz",
     genreLabel: "Jazz",
-    title: "Midnight Kissa",
-    jpTitle: "深夜の喫茶",
-    artist: "Haru Sato Quartet",
-    year: "1974",
+    title: "Blue Hour Brass",
+    city: "New York",
+    artist: "The Mercer Quintet",
+    year: "1971",
     rpm: "33⅓ RPM",
     pressing: "180g Virgin Vinyl · Half-Speed Master",
-    labelColor: "#C83E2B",
-    spineBg: "#231E26",
+    labelColor: "#D4603E",
+    spineBg: "#241E19",
     cover: "./assets/images/vinyl-01-midnight-kissa.jpg",
     notes:
-      "Recorded live on a single ribbon mic in a six-seat Jinbōchō listening bar. Warm horn saturation meets brushed snare restraint.",
-    sideA: ["A1. Red Lacquer Counter (5:12)", "A2. Rain on Paper Shoji (6:40)", "A3. Last Tram to Kanda (4:58)"],
-    sideB: ["B1. Warm Brass Echo (7:04)", "B2. Vermilion Sun Disc (5:31)"],
+      "Cut straight to acetate from a single stereo ribbon mic in a Greenwich Village loft. Warm horn saturation meets unhurried brushed snare.",
+    sideA: ["A1. Bleecker Street Dusk (5:12)", "A2. Brass Over Rain (6:40)", "A3. Last Uptown Local (4:58)"],
+    sideB: ["B1. Warm Tape Echo (7:04)", "B2. Amber Signal (5:31)"],
   },
   {
-    id: "velvet-horizon",
-    catNo: "KG-021",
+    id: "dune-frequency",
+    catNo: "SA-021",
     genre: "ambient",
     genreLabel: "Ambient",
-    title: "Velvet Horizon",
-    jpTitle: "藍色の砂丘",
-    artist: "Mina Takahashi",
+    title: "Dune Frequency",
+    city: "Milan",
+    artist: "Elena Moretti",
     year: "1979",
     rpm: "33⅓ RPM",
-    pressing: "180g Clear Indigo · First Japanese Press",
-    labelColor: "#1F3FB0",
-    spineBg: "#182442",
+    pressing: "180g Clear Indigo · First Pressing",
+    labelColor: "#3D6CE6",
+    spineBg: "#182136",
     cover: "./assets/images/vinyl-02-velvet-horizon.svg",
     notes:
       "Tape-looped Rhodes chords drifting across analog horizon tones. Engineered for late-night spatial listening with wide stereo separation.",
@@ -46,37 +46,37 @@ const VINYL_CATALOG = [
     sideB: ["B1. Drift Over Salt (9:42)", "B2. Quiet Latitude (4:49)"],
   },
   {
-    id: "tokyo-rain",
-    catNo: "KG-033",
+    id: "midnight-rain-4th",
+    catNo: "SA-033",
     genre: "soul",
     genreLabel: "Soul",
-    title: "Tokyo Rain",
-    jpTitle: "雨の渋谷",
-    artist: "Ren & The Glass Room",
-    year: "1983",
+    title: "Midnight Rain on 4th",
+    city: "Detroit",
+    artist: "Devon & The Velvet Wire",
+    year: "1982",
     rpm: "45 RPM",
     pressing: "Double LP · 180g Heavyweight Gatefold",
-    labelColor: "#0E7A67",
-    spineBg: "#132926",
+    labelColor: "#149C84",
+    spineBg: "#122422",
     cover: "./assets/images/vinyl-03-tokyo-rain.svg",
     notes:
-      "Wet-asphalt basslines, clavinet shimmer, and velvet vocal harmonies captured through vintage Neve preamps at midnight.",
-    sideA: ["A1. Neon Through Ribbed Glass (4:36)", "A2. Crossing at 2AM (5:02)", "A3. Emerald Canopy (4:18)"],
-    sideB: ["B1. Slow Taxi Home (6:15)", "B2. Afterglow FM (5:48)"],
+      "Wet-asphalt basslines, clavinet shimmer, and velvet vocal harmonies captured through vintage Neve preamps after midnight.",
+    sideA: ["A1. Neon Through Glass (4:36)", "A2. Crossing at 2AM (5:02)", "A3. Emerald Canopy (4:18)"],
+    sideB: ["B1. Slow Cab Home (6:15)", "B2. Afterglow FM (5:48)"],
   },
   {
-    id: "solar-echo",
-    catNo: "KG-042",
+    id: "brass-and-basalt",
+    catNo: "SA-042",
     genre: "electronic",
     genreLabel: "Electronic",
-    title: "Solar Echo",
-    jpTitle: "真鍮の残響",
-    artist: "Kōhei Morita",
+    title: "Brass & Basalt",
+    city: "Berlin",
+    artist: "Klangwerk Duo",
     year: "1987",
     rpm: "33⅓ RPM",
     pressing: "180g Basalt Black · Direct-to-Disc",
-    labelColor: "#B5893D",
-    spineBg: "#1F1B17",
+    labelColor: "#E5A93C",
+    spineBg: "#211C15",
     cover: "./assets/images/vinyl-04-solar-echo.svg",
     notes:
       "Brass horn resonances sampled directly into early modular delay banks, pressed without digital limiting for stark dynamic relief.",
@@ -84,18 +84,18 @@ const VINYL_CATALOG = [
     sideB: ["B1. Chiaroscuro Pulse (7:33)", "B2. Zero Decay (6:02)"],
   },
   {
-    id: "travertine-studies",
-    catNo: "KG-051",
+    id: "limestone-echoes",
+    catNo: "SA-051",
     genre: "ambient",
     genreLabel: "Ambient",
-    title: "Travertine Studies",
-    jpTitle: "石の静寂",
-    artist: "Sora Ensemble",
+    title: "Limestone Echoes",
+    city: "Zurich",
+    artist: "Atelier Nord",
     year: "1976",
     rpm: "33⅓ RPM",
-    pressing: "180g Bone Cream · Obi Strip Edition",
-    labelColor: "#9D7A54",
-    spineBg: "#332B24",
+    pressing: "180g Bone Cream · Numbered Edition",
+    labelColor: "#B38A5C",
+    spineBg: "#2B241E",
     cover: "./assets/images/slide-01-architecture.jpg",
     notes:
       "Natural atrium acoustics mapped with solo cello and wooden marimba. Six-second stone decay tail woven into every bar.",
@@ -103,60 +103,60 @@ const VINYL_CATALOG = [
     sideB: ["B1. Limestone Step (7:15)", "B2. Dusk Gallery (5:08)"],
   },
   {
-    id: "chrome-nocturne",
-    catNo: "KG-058",
+    id: "mercury-arp",
+    catNo: "SA-058",
     genre: "electronic",
     genreLabel: "Electronic",
-    title: "Chrome Nocturne",
-    jpTitle: "銀色の夜想曲",
-    artist: "Yuki Araki",
+    title: "Mercury Arp",
+    city: "London",
+    artist: "Vektor 85",
     year: "1985",
     rpm: "45 RPM",
     pressing: "180g Silver Splatter · Numbered /500",
-    labelColor: "#5C6B7A",
-    spineBg: "#1B1F25",
+    labelColor: "#7E8E9E",
+    spineBg: "#1A1E24",
     cover: "./assets/images/slide-02-chrome.jpg",
     notes:
-      "FM synthesis sharpened to mirror chrome edges — liquid arpeggios layered over crisp analog LinnDrum grooves.",
+      "FM synthesis sharpened to mirror chrome edges — liquid arpeggios layered over crisp analog drum-machine grooves.",
     sideA: ["A1. Mercury Arc (4:50)", "A2. Liquid Reflection (5:22)"],
     sideB: ["B1. Cold Filament (6:14)", "B2. Steel Dawn (4:38)"],
   },
   {
-    id: "prism-sessions",
-    catNo: "KG-064",
+    id: "refraction-live",
+    catNo: "SA-064",
     genre: "jazz",
     genreLabel: "Jazz",
-    title: "Prism Sessions",
-    jpTitle: "分光の記録",
-    artist: "Nori Quartet",
+    title: "Refraction Live",
+    city: "Paris",
+    artist: "Quartet Solis",
     year: "1978",
     rpm: "33⅓ RPM",
     pressing: "180g Audiophile Pressing · Stereo",
-    labelColor: "#2D5F9A",
-    spineBg: "#1C2433",
+    labelColor: "#4278BD",
+    spineBg: "#1A2230",
     cover: "./assets/images/slide-05-prisms.jpg",
     notes:
-      "Post-bop harmony refracted through vibraphone and Fender Rhodes. Warm tape hiss preserved intentionally.",
+      "Post-bop harmony refracted through vibraphone and Fender Rhodes. Warm analog tape hiss preserved intentionally.",
     sideA: ["A1. Amber Angle (5:40)", "A2. Cobalt Refraction (6:18)"],
     sideB: ["B1. Dual Spectrum (7:02)", "B2. Closing Chord (4:12)"],
   },
   {
-    id: "quiet-glass",
-    catNo: "KG-070",
+    id: "sunday-plaster",
+    catNo: "SA-070",
     genre: "soul",
     genreLabel: "Soul",
-    title: "Quiet Glass",
-    jpTitle: "静かな硝子",
-    artist: "Aoi & Trio",
+    title: "Sunday Plaster",
+    city: "Lisbon",
+    artist: "Lina & Trio",
     year: "1981",
     rpm: "33⅓ RPM",
-    pressing: "180g Warm Plaster · Remastered 2026",
-    labelColor: "#B06D43",
-    spineBg: "#2E251F",
+    pressing: "180g Warm Sand · Remastered 2026",
+    labelColor: "#C87E4A",
+    spineBg: "#29211B",
     cover: "./assets/images/slide-04-botanical.jpg",
     notes:
       "Acoustic soul ballads bathed in gentle spring reverb. Intimate upright bass leads each track with calm, unhurried swing.",
-    sideA: ["A1. Ribbed Vessel (4:16)", "A2. Tea at Five (5:05)"],
+    sideA: ["A1. Ribbed Vessel (4:16)", "A2. Courtyard at Five (5:05)"],
     sideB: ["B1. Linen Shadow (4:54)", "B2. Slow Evening (6:20)"],
   },
 ];
@@ -255,7 +255,7 @@ function initVinylCrate() {
       }
       captionTitle.textContent = lp.title;
     }
-    if (captionJp) captionJp.textContent = `${lp.jpTitle} · ${lp.artist}`;
+    if (captionJp) captionJp.textContent = `${lp.artist} · ${lp.city}`;
     if (captionMeta) captionMeta.textContent = `${lp.catNo} · ${lp.genreLabel.toUpperCase()} · ${lp.year} · ${lp.rpm}`;
     if (counterEl) {
       counterEl.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(VINYL_CATALOG.length).padStart(2, "0")}`;
@@ -275,7 +275,7 @@ function initVinylCrate() {
 
       el.classList.toggle("is-active", idx === activeIndex);
       el.classList.toggle("is-dimmed", !matches);
-      el.dataset.cursorZone = idx === activeIndex ? "OPEN 盤面" : "SELECT LP";
+      el.dataset.cursorZone = idx === activeIndex ? "PULL SLEEVE" : "FLIP CRATE";
 
       let tx = 0;
       let tz = 0;
@@ -315,7 +315,7 @@ function initVinylCrate() {
     isDetailOpen = true;
 
     if (detailTitle) detailTitle.textContent = lp.title;
-    if (detailJp) detailJp.textContent = `${lp.jpTitle} · ${lp.catNo}`;
+    if (detailJp) detailJp.textContent = `MATRIX ${lp.catNo}-A1 · ${lp.city.toUpperCase()}`;
     if (detailArtist) detailArtist.textContent = `${lp.artist} · ${lp.year}`;
     if (detailSpecs) detailSpecs.textContent = `${lp.rpm} · ${lp.pressing}`;
     if (detailNotes) detailNotes.textContent = lp.notes;
@@ -403,12 +403,14 @@ function initVinylCrate() {
 
   // User-gesture-only procedural Web Audio API warm listening-bar lo-fi chord & soft vinyl dust
   const audioBtn = document.getElementById("vinyl-audio-btn");
+  const vuMeter = document.getElementById("vinyl-vu");
   let audioCtx = null;
   let masterGain = null;
   let isPlayingTone = false;
 
   const stopAudio = () => {
     isPlayingTone = false;
+    vuMeter?.classList.remove("is-playing");
     if (audioBtn) {
       audioBtn.classList.remove("is-playing");
       audioBtn.setAttribute("aria-pressed", "false");
@@ -477,6 +479,7 @@ function initVinylCrate() {
       noise.start();
 
       isPlayingTone = true;
+      vuMeter?.classList.add("is-playing");
       if (audioBtn) {
         audioBtn.classList.add("is-playing");
         audioBtn.setAttribute("aria-pressed", "true");
@@ -1130,7 +1133,7 @@ export function initExtraConcepts() {
 
 export function initSignatureThemes() {
   ensureStylesheet(
-    "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
   );
   initVinylCrate();
   initTeaAtelier();
