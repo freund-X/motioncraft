@@ -50,13 +50,13 @@
     },
     {
       "slug": "valois-caliber",
-      "name": "VALOIS CALIBER — Horology & Precision Escapement",
+      "name": "VALOIS CALIBER — Geneva Horology & Precision Escapement",
       "category": "editorial",
       "url": "https://freund-x.github.io/motioncraft/templates/valois-caliber/",
       "promptUrl": "https://freund-x.github.io/motioncraft/templates/valois-caliber/PROMPT.md",
       "previewUrl": "https://freund-x.github.io/motioncraft/templates/valois-caliber/preview.jpg",
-      "engines": ["CSS clip-path Loupe", "CSS 3D", "GSAP", "Lenis"],
-      "signatureMotion": "1.65x circular optical watchmaker's loupe over a macro titanium movement, live 28,800 vph ticker, and 5-layer exploded coaxial caliber axis."
+      "engines": ["CSS clip-path Loupe", "CSS 3D", "Canvas 2D Escapement", "GSAP"],
+      "signatureMotion": "5-act light-first horology monograph with ISO 3159 preloader, 1.75x optical watchmaker's loupe hero, scroll-scrubbed obsidian 5-layer exploded caliber, live 4 Hz escapement blueprint, Witschi chronoscope tape, and six-position rate ledger."
     },
     {
       "slug": "chladni",
