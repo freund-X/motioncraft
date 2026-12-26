@@ -17,13 +17,13 @@ Every template lives in its own zero-build folder (`templates/<slug>/`) containi
     <td width="50%" valign="top">
       <a href="https://freund-x.github.io/motioncraft/templates/helix-fold/"><img src="./templates/helix-fold/preview.jpg" alt="HELIX FOLD — AI Drug Discovery & Molecular Design" /></a><br/>
       <strong>01 · HELIX FOLD</strong> — <em>Biotech &amp; AI</em><br/>
-      3D protein-ligand docking Canvas, 4 targets, diffusion denoising scrubber, ADMET bars &amp; SVG IC50 assay curves.<br/>
+      5-act structural biology flagship with WebGL2 optical hero, scroll-scrubbed Three.js PBR molecular fold, Zurich cryo-EM lab &amp; Swiss IC50 ledger.<br/>
       <a href="https://freund-x.github.io/motioncraft/templates/helix-fold/">Live Demo ↗</a> · <a href="./templates/helix-fold/PROMPT.md">PROMPT.md</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://freund-x.github.io/motioncraft/templates/lattice-ops/"><img src="./templates/lattice-ops/preview.jpg" alt="LATTICE OPS — Multi-Agent Orchestration SaaS" /></a><br/>
       <strong>02 · LATTICE OPS</strong> — <em>SaaS &amp; Agents</em><br/>
-      Live SVG multi-agent DAG graph with traveling packets, timeout auto-fallback simulation, policy toggles &amp; trace console.<br/>
+      5-act industrial SaaS flagship with WebGL2 optical switching hero, live 7-node SVG DAG auto-fallback, Zurich concrete data-hall &amp; latency spectrogram.<br/>
       <a href="https://freund-x.github.io/motioncraft/templates/lattice-ops/">Live Demo ↗</a> · <a href="./templates/lattice-ops/PROMPT.md">PROMPT.md</a>
     </td>
   </tr>
@@ -31,7 +31,7 @@ Every template lives in its own zero-build folder (`templates/<slug>/`) containi
     <td width="50%" valign="top">
       <a href="https://freund-x.github.io/motioncraft/templates/valois-caliber/"><img src="./templates/valois-caliber/preview.jpg" alt="VALOIS CALIBER — Horology & Escapement" /></a><br/>
       <strong>03 · VALOIS CALIBER</strong> — <em>Editorial &amp; Craft</em><br/>
-      Macro titanium watch movement with 1.65× cursor optical loupe, 28,800 vph ticker &amp; 5-layer exploded caliber axis.<br/>
+      5-act light-first Geneva horology monograph with 1.75× optical loupe hero, scroll-scrubbed 5-layer exploded caliber, live 4 Hz escapement &amp; timing tape.<br/>
       <a href="https://freund-x.github.io/motioncraft/templates/valois-caliber/">Live Demo ↗</a> · <a href="./templates/valois-caliber/PROMPT.md">PROMPT.md</a>
     </td>
     <td width="50%" valign="top">
@@ -77,9 +77,9 @@ Every template lives in its own zero-build folder (`templates/<slug>/`) containi
 
 | Template | Domain | Signature Motion Craft | Zero-Cost Stack | Prompt |
 | --- | --- | --- | --- | --- |
-| **HELIX FOLD** | Biotech / AI Drug Discovery | 3D pocket docking, diffusion denoising scrubber, ADMET `scaleX`, IC50 draw | Canvas 2D, GSAP, Lenis, SVG | [`PROMPT.md`](./templates/helix-fold/PROMPT.md) |
-| **LATTICE OPS** | SaaS Agent Orchestration | Animated SVG DAG packets, auto-fallback rerouting, specular `1px` bento | SVG, GSAP, Lenis, CSS | [`PROMPT.md`](./templates/lattice-ops/PROMPT.md) |
-| **VALOIS CALIBER** | Swiss Horology | 1.65× cursor optical loupe, `28,800 vph` ticker, 5-layer exploded axis | CSS `clip-path`, 3D CSS, GSAP | [`PROMPT.md`](./templates/valois-caliber/PROMPT.md) |
+| **HELIX FOLD** | Biotech / AI Drug Discovery | 5-act WebGL2 optical hero, Three.js PBR fold, Zurich cryo-EM lab, IC50 ledger | WebGL2, Three.js PBR, GSAP, Lenis | [`PROMPT.md`](./templates/helix-fold/PROMPT.md) |
+| **LATTICE OPS** | SaaS Agent Orchestration | 5-act WebGL2 hero, 7-node SVG DAG auto-fallback, data-hall, spectrogram | WebGL2, SVG DAG, Canvas 2D, GSAP | [`PROMPT.md`](./templates/lattice-ops/PROMPT.md) |
+| **VALOIS CALIBER** | Swiss Horology | 5-act 1.75× loupe hero, 5-layer exploded caliber, 4 Hz escapement, timing tape | CSS clip-path Loupe, CSS 3D, Canvas 2D, GSAP | [`PROMPT.md`](./templates/valois-caliber/PROMPT.md) |
 | **CHLADNI** | Spatial Acoustics | 5-act WebGL2 hero, 1,400-grain quartz-sand physics, birch spread, polar plot | WebGL2/GLSL, Canvas 2D, Web Audio, GSAP | [`PROMPT.md`](./templates/chladni/PROMPT.md) |
 | **SOLARIS ATELIER** | Architecture | Live Solar Azimuth lighting/shadow engine, ScrollTrigger slit shutters | GSAP ScrollTrigger, Lenis, CSS | [`PROMPT.md`](./templates/solaris-atelier/PROMPT.md) |
 | **KINETA FOUNDRY** | Variable Type Foundry | Velocity-coupled `wght`, hover-inflate letters, 2D glyph gravity sandbox | Variable Fonts, Canvas 2D, Lenis | [`PROMPT.md`](./templates/kineta-foundry/PROMPT.md) |
