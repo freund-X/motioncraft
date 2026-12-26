@@ -65,8 +65,8 @@
       "url": "https://freund-x.github.io/motioncraft/templates/chladni/",
       "promptUrl": "https://freund-x.github.io/motioncraft/templates/chladni/PROMPT.md",
       "previewUrl": "https://freund-x.github.io/motioncraft/templates/chladni/preview.jpg",
-      "engines": ["WebGL2 GLSL", "Canvas 2D Fallback", "Web Audio", "GSAP"],
-      "signatureMotion": "GPU Chladni nodal-line standing-wave eigenfunction plate with exponential mode damping, sine synthesizer, and phase-aligned 1px architectural grid."
+      "engines": ["WebGL2 GLSL", "Canvas 2D Physics", "Web Audio", "GSAP"],
+      "signatureMotion": "5-act sound-art monograph with acoustic sweep preloader, right-offset WebGL2 standing-wave hero, 1,400-grain quartz-sand eigenmode plate, birch-plaster listening room spread, live polar directivity plot, and Sabine absorption ledger."
     },
     {
       "slug": "solaris-atelier",

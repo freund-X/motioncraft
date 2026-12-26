@@ -37,7 +37,7 @@ Every template lives in its own zero-build folder (`templates/<slug>/`) containi
     <td width="50%" valign="top">
       <a href="https://freund-x.github.io/motioncraft/templates/chladni/"><img src="./templates/chladni/preview.jpg" alt="CHLADNI — Spatial Acoustics & Resonance Lab" /></a><br/>
       <strong>04 · CHLADNI</strong> — <em>Audio &amp; Shader</em><br/>
-      Raw WebGL2/GLSL standing-wave nodal-line plate (with Canvas 2D fallback), sine synthesizer &amp; phase-aligned 1px grid.<br/>
+      5-act sound-art monograph with WebGL2 standing-wave hero, 1,400-grain quartz-sand physics, birch gallery spread &amp; polar directivity plot.<br/>
       <a href="https://freund-x.github.io/motioncraft/templates/chladni/">Live Demo ↗</a> · <a href="./templates/chladni/PROMPT.md">PROMPT.md</a>
     </td>
   </tr>
@@ -80,7 +80,7 @@ Every template lives in its own zero-build folder (`templates/<slug>/`) containi
 | **HELIX FOLD** | Biotech / AI Drug Discovery | 3D pocket docking, diffusion denoising scrubber, ADMET `scaleX`, IC50 draw | Canvas 2D, GSAP, Lenis, SVG | [`PROMPT.md`](./templates/helix-fold/PROMPT.md) |
 | **LATTICE OPS** | SaaS Agent Orchestration | Animated SVG DAG packets, auto-fallback rerouting, specular `1px` bento | SVG, GSAP, Lenis, CSS | [`PROMPT.md`](./templates/lattice-ops/PROMPT.md) |
 | **VALOIS CALIBER** | Swiss Horology | 1.65× cursor optical loupe, `28,800 vph` ticker, 5-layer exploded axis | CSS `clip-path`, 3D CSS, GSAP | [`PROMPT.md`](./templates/valois-caliber/PROMPT.md) |
-| **CHLADNI** | Spatial Acoustics | GPU eigenfunction standing-wave plate, phase-aligned grid border bar | WebGL2/GLSL, Canvas 2D, Web Audio | [`PROMPT.md`](./templates/chladni/PROMPT.md) |
+| **CHLADNI** | Spatial Acoustics | 5-act WebGL2 hero, 1,400-grain quartz-sand physics, birch spread, polar plot | WebGL2/GLSL, Canvas 2D, Web Audio, GSAP | [`PROMPT.md`](./templates/chladni/PROMPT.md) |
 | **SOLARIS ATELIER** | Architecture | Live Solar Azimuth lighting/shadow engine, ScrollTrigger slit shutters | GSAP ScrollTrigger, Lenis, CSS | [`PROMPT.md`](./templates/solaris-atelier/PROMPT.md) |
 | **KINETA FOUNDRY** | Variable Type Foundry | Velocity-coupled `wght`, hover-inflate letters, 2D glyph gravity sandbox | Variable Fonts, Canvas 2D, Lenis | [`PROMPT.md`](./templates/kineta-foundry/PROMPT.md) |
 | **SIDE A** | Vinyl Archive | CSS `preserve-3d` LP sleeves, VU meter, Web Audio Fmaj9, SVG ink mask | CSS 3D, SVG Filter, Web Audio | [`PROMPT.md`](./templates/side-a/PROMPT.md) |
