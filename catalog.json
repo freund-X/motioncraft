@@ -40,13 +40,13 @@
     },
     {
       "slug": "lattice-ops",
-      "name": "LATTICE OPS — Multi-Agent Orchestration SaaS",
+      "name": "LATTICE OPS — Deterministic Multi-Agent Orchestration",
       "category": "saas",
       "url": "https://freund-x.github.io/motioncraft/templates/lattice-ops/",
       "promptUrl": "https://freund-x.github.io/motioncraft/templates/lattice-ops/PROMPT.md",
       "previewUrl": "https://freund-x.github.io/motioncraft/templates/lattice-ops/preview.jpg",
-      "engines": ["SVG DAG", "GSAP", "Lenis", "Specular CSS"],
-      "signatureMotion": "Live multi-agent DAG execution graph with traveling signal packets, timeout auto-fallback rerouting, policy toggles, trace console, and cursor-tracked specular bento."
+      "engines": ["WebGL2 Optical Shader", "SVG DAG", "Canvas 2D Spectrogram", "GSAP"],
+      "signatureMotion": "5-act industrial Swiss flagship with quorum handshake preloader, WebGL2 CNC optical switching hero, live 7-node SVG DAG with timeout auto-fallback, raw-limestone data-hall monograph, latency spectrogram, and hairline execution tiers."
     },
     {
       "slug": "valois-caliber",
