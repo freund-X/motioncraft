@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATTICE OPS — Multi-Agent Orchestration SaaS | Motion Craft Template</title>
+  <meta name="description" content="SaaS AI agent orchestration template featuring a live interactive multi-agent DAG execution graph with traveling signal packets, timeout auto-fallback simulation, guardrail policy toggles, streaming trace console, and cursor-tracked specular bento." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/templates/lattice-ops/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="../../llms.txt" title="Motion Craft LLM Index" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_shared/template-bar.css" />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #11131b;
+      --surface-2: #161925;
+      --border: rgba(255, 255, 255, 0.09);
+      --fg: #f4f5f8;
+      --muted: rgba(244, 245, 248, 0.62);
+      --cobalt: #4f7cff;
+      --mint: #2ee59d;
+      --amber: #ffb224;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+    /* Nav */
+    .lo-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px clamp(18px, 4vw, 44px);
+      background: rgba(9, 10, 15, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .lo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .lo-brand__sq {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--cobalt), #7b9aff);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+    .lo-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .lo-links a { color: inherit; text-decoration: none; }
+    .lo-links a:hover { color: var(--fg); }
+    .lo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(46, 229, 157, 0.28);
+      background: rgba(46, 229, 157, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--mint);
+    }
+    .lo-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+
+    /* Hero */
+    .lo-hero {
+      padding: clamp(18px, 2.5vw, 28px) 0 clamp(32px, 4vw, 48px);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(79, 124, 255, 0.16), transparent 46%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .lo-hero-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    .lo-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a9beff;
+      margin-bottom: 10px;
+    }
+    .lo-hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.1vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    .lo-hero p {
+      margin: 10px auto 14px;
+      color: var(--muted);
+      font-size: clamp(0.9rem, 1.2vw, 1rem);
+      line-height: 1.5;
+      max-width: 56ch;
+    }
+    .lo-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .lo-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+    .lo-btn:hover { border-color: rgba(255, 255, 255, 0.28); }
+    .lo-btn--primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; font-weight: 600; }
+    .lo-btn--primary:hover { background: #648eff; }
+    .lo-btn--warn { border-color: rgba(255, 178, 36, 0.42); color: var(--amber); background: rgba(255, 178, 36, 0.08); }
+    .lo-btn--warn:hover { background: rgba(255, 178, 36, 0.16); }
+
+    /* Interactive DAG Orchestrator Deck */
+    .dag-shell {
+      display: grid;
+      grid-template-columns: 1.48fr 0.72fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.52);
+    }
+    .dag-stage {
+      position: relative;
+      background:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        #0c0e15;
+      background-size: 32px 32px;
+      padding: 18px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dag-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+    .dag-badge-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .policy-tag {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(79, 124, 255, 0.35);
+      background: rgba(79, 124, 255, 0.1);
+      color: #b7c8ff;
+      font-size: 0.58rem;
+    }
+    .policy-tag.is-off {
+      border-color: var(--border);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.32);
+      text-decoration: line-through;
+    }
+
+    .dag-svg-wrap { position: relative; width: 100%; margin: 12px 0; }
+    .dag-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .dag-edge { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.8; }
+    .dag-edge--active { stroke: var(--cobalt); stroke-opacity: 0.85; }
+    .dag-edge--warn { stroke: var(--amber); stroke-dasharray: 5 5; }
+    .dag-node { cursor: pointer; }
+    .dag-node rect { fill: #121521; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.4; transition: stroke 220ms ease, fill 220ms ease; }
+    .dag-node.is-selected rect { stroke: var(--cobalt); fill: #161d30; }
+    .dag-node.is-ok rect { stroke: var(--mint); }
+    .dag-node.is-warn rect { stroke: var(--amber); fill: #241b0e; }
+    .dag-node text.n-title { fill: #f4f5f8; font-family: var(--font-sans); font-size: 11px; font-weight: 700; }
+    .dag-node text.n-sub { fill: rgba(244,245,248,0.58); font-family: var(--font-mono); font-size: 8.5px; }
+
+    .dag-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+    }
+    .dag-stat small { display: block; font-size: 0.56rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .dag-stat strong { display: block; font-size: 0.94rem; margin-top: 2px; color: var(--fg); font-variant-numeric: tabular-nums; }
+
+    /* Right Telemetry Inspector */
+    .dag-side {
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-title {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .node-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.5;
+    }
+    .node-card strong { display: block; font-family: var(--font-sans); font-size: 0.92rem; color: var(--fg); margin-bottom: 4px; }
+    .node-card .n-meta { color: var(--mint); font-size: 0.64rem; }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 6px; }
+    .policy-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--fg);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .policy-toggle span.sw {
+      width: 30px;
+      height: 16px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      transition: background-color 200ms ease;
+    }
+    .policy-toggle span.sw::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 200ms var(--ease);
+    }
+    .policy-toggle[aria-pressed="true"] span.sw { background: var(--cobalt); }
+    .policy-toggle[aria-pressed="true"] span.sw::after { transform: translateX(14px); }
+
+    .trace-log {
+      flex: 1 1 120px;
+      max-height: 156px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #07080c;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      line-height: 1.55;
+      color: rgba(244, 245, 248, 0.76);
+    }
+    .trace-line--ok { color: var(--mint); }
+    .trace-line--warn { color: var(--amber); }
+    .trace-line--info { color: #8fb0ff; }
+
+    /* Specular Grid Bento */
+    .lo-section { padding: clamp(56px, 8vw, 96px) 0; border-bottom: 1px solid var(--border); }
+    .lo-section h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .lo-section .lead { margin: 0 0 32px; color: var(--muted); max-width: 58ch; line-height: 1.6; }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .bento-card {
+      position: relative;
+      padding: 28px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 124, 255, 0.16), transparent 65%);
+      transition: opacity 260ms ease;
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card small { font-family: var(--font-mono); font-size: 0.64rem; color: #8fb0ff; letter-spacing: 0.08em; text-transform: uppercase; }
+    .bento-card h3 { margin: 12px 0 8px; font-size: 1.2rem; font-weight: 700; }
+    .bento-card p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+
+    /* Pricing Switcher */
+    .pricing-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+    .billing-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      gap: 4px;
+    }
+    .billing-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .billing-btn.is-active { background: var(--fg); color: #090a0f; font-weight: 600; }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .plan-card {
+      padding: 26px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .plan-card.is-featured { border-color: var(--cobalt); background: linear-gradient(180deg, rgba(79,124,255,0.12), var(--surface) 45%); }
+    .plan-price {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-price small { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .plan-card ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+    .plan-card ul li::before { content: "✓ "; color: var(--mint); font-weight: 700; }
+
+    .lo-foot { padding: 36px 0 92px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 980px) {
+      .dag-shell { grid-template-columns: 1fr; }
+      .bento-grid, .plans-grid { grid-template-columns: 1fr; }
+      .lo-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .dag-stats { grid-template-columns: repeat(2, 1fr); }
+      .lo-pill { display: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "lenis": "https://esm.sh/lenis@1.3.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="lo-nav">
+    <div class="lo-brand">
+      <span class="lo-brand__sq" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/>
+          <path d="M9 6h6M6 9v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/>
+        </svg>
+      </span>
+      <span>LATTICE OPS</span>
+    </div>
+    <nav class="lo-links" aria-label="Primary">
+      <a href="#orchestrator">Orchestrator</a>
+      <a href="#features">Guardrails</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <span class="lo-pill">99.98% SLA · 14.2M SPANS/DAY</span>
+  </header>
+
+  <main>
+    <section id="orchestrator" class="lo-hero">
+      <div class="container">
+        <div class="lo-hero-head">
+          <span class="lo-eyebrow">Deterministic Multi-Agent Control Plane</span>
+          <h1>Orchestrate AI agents without silent failures.</h1>
+          <p>Route, sandbox, verify, and automatically reroute parallel tool-calling workers with millisecond trace observability and zero runaway loops.</p>
+          <div class="lo-actions">
+            <button type="button" class="lo-btn lo-btn--primary" id="run-normal-btn">Run Normal Dispatch</button>
+            <button type="button" class="lo-btn lo-btn--warn" id="run-fallback-btn">Simulate Worker Timeout (Auto-Fallback)</button>
+            <button type="button" class="lo-btn" id="replay-trace-btn">Replay Trace</button>
+          </div>
+        </div>
+
+        <div class="dag-shell">
+          <div class="dag-stage">
+            <div class="dag-topbar">
+              <span id="run-id">TRACE · run_8f2c9a · NORMAL</span>
+              <div class="dag-badge-row" id="active-policies">
+                <span class="policy-tag" data-badge="sandbox">SANDBOX</span>
+                <span class="policy-tag" data-badge="hitl">HUMAN GATE</span>
+                <span class="policy-tag" data-badge="cost">CAP $0.50</span>
+                <span class="policy-tag" data-badge="pii">PII REDACT</span>
+              </div>
+            </div>
+
+            <div class="dag-svg-wrap">
+              <svg class="dag-svg" viewBox="0 0 720 260" role="img" aria-label="Multi-agent DAG orchestration topology">
+                <!-- Edges -->
+                <path id="e-in-plan" class="dag-edge dag-edge--active" d="M 118 130 C 150 130, 150 130, 180 130"/>
+                <path id="e-plan-code" class="dag-edge dag-edge--active" d="M 284 115 C 325 115, 320 50, 360 50"/>
+                <path id="e-plan-qa" class="dag-edge dag-edge--active" d="M 284 130 C 322 130, 322 130, 360 130"/>
+                <path id="e-plan-sql" class="dag-edge dag-edge--active" d="M 284 145 C 325 145, 320 210, 360 210"/>
+                <path id="e-code-crit" class="dag-edge dag-edge--active" d="M 480 50 C 515 50, 515 115, 548 115"/>
+                <path id="e-qa-crit" class="dag-edge dag-edge--active" d="M 480 130 C 515 130, 515 130, 548 130"/>
+                <path id="e-sql-crit" class="dag-edge dag-edge--active" d="M 480 210 C 515 210, 515 145, 548 145"/>
+                <path id="e-fallback" class="dag-edge dag-edge--warn" d="M 420 154 C 420 185, 420 185, 420 186" opacity="0.25"/>
+                <path id="e-crit-dep" class="dag-edge dag-edge--active" d="M 642 130 L 664 130"/>
+
+                <!-- Traveling Signal Packets -->
+                <g id="packets-layer"></g>
+
+                <!-- Nodes -->
+                <g class="dag-node is-selected is-ok" data-node="ingress" transform="translate(14, 102)">
+                  <rect width="104" height="56" rx="10"/><text class="n-title" x="12" y="25">Ingress</text><text class="n-sub" x="12" y="42">12ms · Router</text>
+                </g>
+                <g class="dag-node is-ok" data-node="planner" transform="translate(180, 102)">
+                  <rect width="104" height="56" rx="10"/><text class="n-title" x="12" y="25">Planner</text><text class="n-sub" x="12" y="42">184ms · DAG</text>
+                </g>
+                <g class="dag-node is-ok" data-node="code" transform="translate(360, 22)">
+                  <rect width="120" height="56" rx="10"/><text class="n-title" x="12" y="25">Code Sandbox</text><text class="n-sub" x="12" y="42">412ms · 1.4k tok</text>
+                </g>
+                <g class="dag-node is-ok" data-node="qa" transform="translate(360, 102)">
+                  <rect width="120" height="56" rx="10"/><text class="n-title" x="12" y="25">Browser QA</text><text class="n-sub" x="12" y="42">680ms · DOM</text>
+                </g>
+                <g class="dag-node is-ok" data-node="sql" transform="translate(360, 182)">
+                  <rect width="120" height="56" rx="10"/><text class="n-title" x="12" y="25">SQL Analyst</text><text class="n-sub" x="12" y="42">295ms · Read</text>
+                </g>
+                <g class="dag-node is-ok" data-node="critic" transform="translate(548, 102)">
+                  <rect width="94" height="56" rx="10"/><text class="n-title" x="12" y="25">Critic</text><text class="n-sub" x="12" y="42">98ms · Eval</text>
+                </g>
+                <g class="dag-node is-ok" data-node="deploy" transform="translate(664, 108)">
+                  <rect width="46" height="44" rx="10"/><text class="n-title" x="13" y="26">✓</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="dag-stats">
+              <div class="dag-stat"><small>End-to-End p95</small><strong id="stat-lat">1.28s</strong></div>
+              <div class="dag-stat"><small>Run Cost</small><strong id="stat-cost">$0.042</strong></div>
+              <div class="dag-stat"><small>Fallback State</small><strong id="stat-fb" style="color: var(--mint);">STANDBY</strong></div>
+              <div class="dag-stat"><small>Policies Active</small><strong id="stat-pol">4 / 4</strong></div>
+            </div>
+          </div>
+
+          <aside class="dag-side">
+            <div class="side-title"><span>Span Inspector</span><span id="insp-id">node: ingress</span></div>
+            <div class="node-card">
+              <strong id="insp-name">Ingress Router</strong>
+              <div class="n-meta" id="insp-status">STATUS: VERIFIED · 12ms · 140 tok</div>
+              <div id="insp-desc" style="margin-top:6px;color:var(--muted);">Validates schema, applies PII redaction, and assigns correlation span ID before DAG dispatch.</div>
+            </div>
+
+            <div class="side-title"><span>Guardrail Policies</span></div>
+            <div class="toggle-list">
+              <button type="button" class="policy-toggle" data-policy="sandbox" aria-pressed="true"><span>Sandbox Isolation</span><span class="sw"></span></button>
+              <button type="button" class="policy-toggle" data-policy="hitl" aria-pressed="true"><span>Human Approval Gate</span><span class="sw"></span></button>
+              <button type="button" class="policy-toggle" data-policy="cost" aria-pressed="true"><span>Cost Ceiling ($0.50)</span><span class="sw"></span></button>
+              <button type="button" class="policy-toggle" data-policy="pii" aria-pressed="true"><span>PII Redaction</span><span class="sw"></span></button>
+            </div>
+
+            <div class="side-title"><span>Live Trace Stream</span></div>
+            <div class="trace-log" id="trace-log" data-lenis-prevent></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="lo-section">
+      <div class="container">
+        <h2>Built for production agent teams</h2>
+        <p class="lead">Cursor-tracked specular borders highlight every operational primitive — zero heavy WebGL overhead, pure GPU radial glow inside a 1px hairline grid.</p>
+        <div class="bento-grid" id="bento-grid">
+          <article class="bento-card"><small>01 · Routing</small><h3>Typed Parallel Fan-Out</h3><p>Dispatch independent tool workers concurrently with schema-checked handoffs and deterministic join barriers.</p></article>
+          <article class="bento-card"><small>02 · Recovery</small><h3>Zero-Drop Auto-Fallback</h3><p>Detect degraded latencies or HTTP 429s mid-run and reroute packets cleanly to standby recovery agents.</p></article>
+          <article class="bento-card"><small>03 · Governance</small><h3>Hard Budget &amp; PII Caps</h3><p>Enforce per-run dollar ceilings, approval pauses, and regex/NER redaction directly inside the execution plane.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="lo-section">
+      <div class="container">
+        <div class="pricing-head">
+          <div>
+            <h2 style="margin-bottom:6px;">Transparent execution pricing</h2>
+            <p class="lead" style="margin:0;">Predictable orchestration tiers with zero surprise token markups.</p>
+          </div>
+          <div class="billing-toggle" role="tablist" aria-label="Billing cycle">
+            <button type="button" class="billing-btn is-active" data-bill="monthly">Monthly</button>
+            <button type="button" class="billing-btn" data-bill="annual">Annual (−20%)</button>
+          </div>
+        </div>
+        <div class="plans-grid">
+          <div class="plan-card"><strong>Starter</strong><div class="plan-price">$<span data-p="29">29</span> <small>/mo</small></div><ul><li>100K agent spans / mo</li><li>3 parallel workers</li><li>7-day trace retention</li></ul></div>
+          <div class="plan-card is-featured"><strong>Swarm</strong><div class="plan-price">$<span data-p="119">119</span> <small>/mo</small></div><ul><li>2.5M agent spans / mo</li><li>Auto-fallback routing</li><li>90-day replayable traces</li></ul></div>
+          <div class="plan-card"><strong>Enterprise</strong><div class="plan-price">$<span data-p="390">390</span> <small>/mo</small></div><ul><li>Unlimited self-hosted plane</li><li>SSO + SOC2 audit export</li><li>Dedicated SLA support</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <footer class="lo-foot">
+        <span>LATTICE OPS · MULTI-AGENT ORCHESTRATION</span>
+        <span>SVG DAG · TRAVELING PACKETS · SPECULAR BENTO</span>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import gsap from "gsap";
+    import Lenis from "lenis";
+    import { initTemplateBar } from "../_shared/template-bar.js";
+
+    const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initTemplateBar({ slug: "lattice-ops", title: "LATTICE OPS — Multi-Agent Orchestration SaaS", theme: "dark", skill: "cursor-and-microinteractions" });
+
+    if (!prefersReduced()) {
+      const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const NODES = {
+      ingress: { name: "Ingress Router", status: "VERIFIED · 12ms · 140 tok", desc: "Validates schema, applies PII redaction, and assigns correlation span ID before DAG dispatch." },
+      planner: { name: "Planner Agent", status: "VERIFIED · 184ms · 620 tok", desc: "Decomposes goal into a typed parallel DAG with fallback edge annotations." },
+      code: { name: "Code Sandbox", status: "VERIFIED · 412ms · 1,420 tok", desc: "Executes patched diffs inside an ephemeral microVM with strict egress policy." },
+      qa: { name: "Browser QA Worker", status: "VERIFIED · 680ms · 980 tok", desc: "Verifies DOM assertions, console errors, and mobile overflow at 390px." },
+      sql: { name: "SQL Analyst (Fallback)", status: "VERIFIED · 295ms · 510 tok", desc: "Runs read-only analytics queries and doubles as standby fallback worker." },
+      critic: { name: "Critic Verifier", status: "VERIFIED · 98ms · 320 tok", desc: "Cross-checks parallel outputs against grounding rubrics before release." },
+      deploy: { name: "Production Deploy", status: "READY · GATED", desc: "Final commit & rollout stage guarded by policy checks." },
+    };
+
+    const traceLog = document.getElementById("trace-log");
+    const addLog = (msg, cls = "") => {
+      const d = document.createElement("div");
+      if (cls) d.className = cls;
+      d.textContent = msg;
+      traceLog.appendChild(d);
+      traceLog.scrollTop = traceLog.scrollHeight;
+    };
+
+    const nodeEls = Array.from(document.querySelectorAll(".dag-node"));
+    const selectNode = (id) => {
+      const n = NODES[id]; if (!n) return;
+      nodeEls.forEach((el) => el.classList.toggle("is-selected", el.dataset.node === id));
+      document.getElementById("insp-id").textContent = `node: ${id}`;
+      document.getElementById("insp-name").textContent = n.name;
+      document.getElementById("insp-status").textContent = `STATUS: ${n.status}`;
+      document.getElementById("insp-desc").textContent = n.desc;
+    };
+    nodeEls.forEach((el) => el.addEventListener("click", () => selectNode(el.dataset.node)));
+
+    // Traveling SVG Packets along DAG cubic paths
+    const packetLayer = document.getElementById("packets-layer");
+    let edgeIds = ["e-in-plan", "e-plan-code", "e-plan-qa", "e-plan-sql", "e-code-crit", "e-qa-crit", "e-sql-crit", "e-crit-dep"];
+    let fallbackMode = false;
+    const packets = edgeIds.map((id, i) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("r", "4");
+      c.setAttribute("fill", "#4f7cff");
+      packetLayer.appendChild(c);
+      return { el: c, edgeId: id, t: (i * 0.27) % 1, speed: 0.45 + (i % 3) * 0.1 };
+    });
+
+    let last = performance.now();
+    const animPackets = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!prefersReduced()) {
+        packets.forEach((p) => {
+          const path = document.getElementById(p.edgeId);
+          if (!path) return;
+          p.t = (p.t + dt * p.speed) % 1;
+          const len = path.getTotalLength();
+          const pt = path.getPointAtLength(len * p.t);
+          p.el.setAttribute("cx", pt.x.toFixed(1));
+          p.el.setAttribute("cy", pt.y.toFixed(1));
+          p.el.setAttribute("fill", fallbackMode && p.edgeId === "e-plan-qa" ? "#ffb224" : fallbackMode && p.edgeId === "e-sql-crit" ? "#2ee59d" : "#4f7cff");
+        });
+      }
+      requestAnimationFrame(animPackets);
+    };
+
+    const runScenario = (isFallback) => {
+      fallbackMode = isFallback;
+      const qaNode = document.querySelector('[data-node="qa"]');
+      const fbEdge = document.getElementById("e-fallback");
+      traceLog.innerHTML = "";
+      if (isFallback) {
+        qaNode.classList.remove("is-ok"); qaNode.classList.add("is-warn");
+        fbEdge.setAttribute("opacity", "1");
+        document.getElementById("run-id").textContent = "TRACE · run_9e4b1d · FALLBACK";
+        document.getElementById("stat-lat").textContent = "1.64s";
+        document.getElementById("stat-cost").textContent = "$0.058";
+        document.getElementById("stat-fb").textContent = "REROUTED";
+        document.getElementById("stat-fb").style.color = "#ffb224";
+        addLog("[00:00.012] ingress -> planner (span ok)", "trace-line--info");
+        addLog("[00:00.892] qa_worker TIMEOUT > 650ms", "trace-line--warn");
+        addLog("[00:00.904] circuit_breaker -> REROUTE sql_fallback", "trace-line--warn");
+        addLog("[00:01.512] critic verified recovered payload", "trace-line--ok");
+        addLog("[00:01.640] deploy gate PASSED · zero dropped spans", "trace-line--ok");
+        selectNode("qa");
+      } else {
+        qaNode.classList.remove("is-warn"); qaNode.classList.add("is-ok");
+        fbEdge.setAttribute("opacity", "0.25");
+        document.getElementById("run-id").textContent = "TRACE · run_8f2c9a · NORMAL";
+        document.getElementById("stat-lat").textContent = "1.28s";
+        document.getElementById("stat-cost").textContent = "$0.042";
+        document.getElementById("stat-fb").textContent = "STANDBY";
+        document.getElementById("stat-fb").style.color = "#2ee59d";
+        addLog("[00:00.012] ingress validated · PII redacted", "trace-line--info");
+        addLog("[00:00.196] planner emitted 3 parallel branches", "trace-line--info");
+        addLog("[00:00.608] code_sandbox exited 0 (1,420 tok)", "trace-line--ok");
+        addLog("[00:00.876] browser_qa passed 390px + 1440px", "trace-line--ok");
+        addLog("[00:01.280] critic verified · deploy ready", "trace-line--ok");
+      }
+    };
+
+    document.getElementById("run-normal-btn").addEventListener("click", () => runScenario(false));
+    document.getElementById("run-fallback-btn").addEventListener("click", () => runScenario(true));
+    document.getElementById("replay-trace-btn").addEventListener("click", () => runScenario(fallbackMode));
+
+    // Policy toggles
+    const toggleBtns = Array.from(document.querySelectorAll(".policy-toggle"));
+    toggleBtns.forEach((btn) => btn.addEventListener("click", () => {
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      const badge = document.querySelector(`[data-badge="${btn.dataset.policy}"]`);
+      badge?.classList.toggle("is-off", !next);
+      const count = toggleBtns.filter((b) => b.getAttribute("aria-pressed") === "true").length;
+      document.getElementById("stat-pol").textContent = `${count} / 4`;
+      addLog(`[policy] ${btn.dataset.policy} -> ${next ? "ENABLED" : "DISABLED"}`, next ? "trace-line--info" : "trace-line--warn");
+    }));
+
+    // Specular border tracking on bento cards
+    document.querySelectorAll(".bento-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Billing switcher
+    document.querySelectorAll("[data-bill]").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-bill]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      const annual = btn.dataset.bill === "annual";
+      document.querySelectorAll("[data-p]").forEach((el) => {
+        const base = Number(el.dataset.p);
+        const target = annual ? Math.round(base * 0.8) : base;
+        if (prefersReduced()) el.textContent = String(target);
+        else {
+          const obj = { v: Number(el.textContent) };
+          gsap.to(obj, { v: target, duration: 0.45, ease: "power3.out", onUpdate: () => { el.textContent = String(Math.round(obj.v)); } });
+        }
+      });
+    }));
+
+    runScenario(false);
+    requestAnimationFrame(animPackets);
+  </script>
+</body>
+</html>

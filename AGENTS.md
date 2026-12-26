@@ -1,17 +1,21 @@
-# Motion Craft — Agent Entrypoint (`v1.3.0`)
+# Motion Craft v2.0 — Repository Guide for AI Agents
 
-Welcome! This repository hosts the **Motion Craft** zero-cost interactive playground (`index.html`, `components.html`, `themes.html`, `concepts.html`) and the **12-skill Universal AI Kit** (`./kit/`).
+- **Live Templates Gallery:** https://freund-x.github.io/motioncraft/
+- **Repository:** https://github.com/freund-X/motioncraft
+- **License:** MIT (`$0` commercial stack — GSAP 3.13+, Lenis, Smooothy, WebGL2/GLSL, Canvas 2D, Web Audio API, native CSS)
+- **Machine-Readable Index:** `llms.txt`, `llms-full.txt`, `catalog.json`
 
-## Quick Discovery for AI Coding Agents
-- **Always-on Motion Guardrails:** Read `./kit/rules/AGENTS.md` (mirror of `./kit/CLAUDE.md`).
-- **Pre-Build Standards & 13-Block Prompt Template:** Read `./kit/skills/design-blueprint-first/references/craft-standards.md`.
-- **All 12 Modular Skills:** Browse `./kit/skills/*/SKILL.md` (or fetch the single-file bundle at `./llms-full.txt`).
-- **Machine-Readable Catalog:** `./catalog.json`
-- **LLM Directory:** `./llms.txt`
+## Key Directories
+- `templates/<slug>/` — 8 standalone full-bleed animated templates (`helix-fold`, `lattice-ops`, `valois-caliber`, `chladni`, `solaris-atelier`, `kineta-foundry`, `side-a`, `yugen-tea`). Each folder contains `index.html`, `PROMPT.md`, and `preview.jpg`.
+- `templates/_shared/` — Shared floating pill chrome (`template-bar.css`, `template-bar.js`) for prompt copying and gallery navigation.
+- `kit/` — Universal 12-skill AI coding kit (`plugin.json`, `.claude-plugin/plugin.json`, `AGENTS.md`, `CLAUDE.md`, `rules/AGENTS.md`, `agents/motion-director.md`, `skills/*`). Packaged as `assets/downloads/motion-craft-kit.zip`.
+- `index.html` — Templates-first v2.0 gallery landing, Font Studio, FAQ, and 4-agent installer.
+- `components.html` — Clustered motion component labs (4 clusters).
+- `concepts.html` — Dark 3×3 Living Website Concepts gallery.
+- `themes.html` — Embedded archive of `SIDE A` and `YŪGEN TEA`.
 
-## Core Rules (Summary)
-1. **Zero-Cost Stack Only:** GSAP 3.13+, Lenis, Smooothy, Three.js, Rapier WASM, raw WebGL/GLSL, Canvas 2D, and native CSS.
-2. **GPU-Only Properties:** Animate `transform`, `opacity`, and `clip-path` only; cap canvas DPR (`<= 2`); pause offscreen loops via `IntersectionObserver`.
-3. **Motion Budget:** At most **1 `heavy`** technique per viewport paired with 2–4 quiet `light`/`medium` interactions.
-4. **Accessibility & Safety:** Respect `prefers-reduced-motion: reduce`, disable custom cursor bubbles on coarse touch pointers, and keep above-the-fold copy fail-safe visible.
-5. **Local Verification:** Run `.\serve.ps1 -Port 4175` (Windows) or `python3 -m http.server 4175` (macOS/Linux).
+## Guardrails
+- Never use paid animation plugins or proprietary template vaults.
+- Animate GPU-friendly properties only (`transform`, `opacity`, `clip-path`, `font-variation-settings`).
+- Cap DPR at `<= 2`, pause offscreen loops with `IntersectionObserver`, and respect `prefers-reduced-motion: reduce`.
+- Always list supported AI tools as **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, and **Grok Build**.

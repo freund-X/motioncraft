@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETA FOUNDRY — Variable Type Specimen &amp; Physics Poster | Motion Craft Template</title>
+  <meta name="description" content="High-contrast Swiss variable type foundry poster with scroll-velocity-coupled font weight, elastic hover-inflate display letters, a zero-dependency 2D rigid-body glyph-block physics sandbox, and live specimen tester." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/templates/kineta-foundry/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="../../llms.txt" title="Motion Craft LLM Index" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_shared/template-bar.css" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --fg: #0a0a0a;
+      --acid: #c8ff00;
+      --rule: rgba(10, 10, 10, 0.14);
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html[data-poster="dark"] { --bg: #0a0a0a; --fg: #fafafa; --rule: rgba(250, 250, 250, 0.16); }
+    html[data-poster="acid"] { --bg: #c8ff00; --fg: #0a0a0a; --rule: rgba(10, 10, 10, 0.22); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 280ms ease, color 280ms ease;
+      overflow-x: clip;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 3.6vw, 44px); }
+
+    .kf-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px clamp(18px, 3.6vw, 44px);
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+    .kf-brand { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+    .pol-group { display: inline-flex; gap: 4px; }
+    .pol-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pol-btn.is-active { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+
+    /* Mega Poster Hero */
+    .kf-hero {
+      padding: 14px 0 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .mega-word {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(3rem, 11vw, 8.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.05em;
+      font-variation-settings: "wght" var(--dyn-wght, 720);
+      user-select: none;
+      overflow: hidden;
+    }
+    .mega-word span {
+      display: inline-block;
+      transition: transform 280ms var(--ease), color 220ms ease;
+    }
+    .mega-word span:hover {
+      transform: translateY(-8%) scaleY(1.14);
+      color: #ff4d2e;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* 2D Physics Glyph Sandbox */
+    .sandbox-band { padding: 18px 0 36px; border-bottom: 1px solid var(--rule); }
+    .sandbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sandbox-head h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2rem); letter-spacing: -0.03em; }
+    .kf-btn {
+      appearance: none;
+      border: 1px solid var(--fg);
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .kf-btn--fill { background: var(--fg); color: var(--bg); font-weight: 600; }
+    .canvas-box {
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+      height: clamp(230px, 30vw, 290px);
+      background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+      cursor: pointer;
+    }
+    #physics-canvas { width: 100%; height: 100%; display: block; }
+
+    /* Live Specimen Tester */
+    .tester-band { padding: clamp(42px, 6vw, 80px) 0 104px; }
+    .tester-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+    .tester-controls label { display: flex; align-items: center; gap: 10px; }
+    .tester-controls input[type="range"] { width: 120px; accent-color: var(--fg); cursor: pointer; }
+    .tester-input {
+      width: 100%;
+      margin-top: 24px;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      outline: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "lenis": "https://esm.sh/lenis@1.3.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="kf-nav">
+    <div class="kf-brand">KINETA FOUNDRY</div>
+    <div class="pol-group" role="group" aria-label="Poster polarity">
+      <button type="button" class="pol-btn is-active" data-pol="chalk">Chalk</button>
+      <button type="button" class="pol-btn" data-pol="dark">Obsidian</button>
+      <button type="button" class="pol-btn" data-pol="acid">Acid</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kf-hero">
+      <div class="container">
+        <div class="mega-word" id="mega-word" aria-label="KINETA">
+          <span>K</span><span>I</span><span>N</span><span>E</span><span>T</span><span>A</span>
+        </div>
+        <div class="hero-meta">
+          <span>VARIABLE AXIS: WGHT 200 → 800</span>
+          <span id="vel-readout">SCROLL VELOCITY: 0.0</span>
+          <span>ZERO-DEP 2D GLYPH PHYSICS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sandbox-band">
+      <div class="container">
+        <div class="sandbox-head">
+          <h2>Sweep cursor or drop glyph blocks</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="kf-btn kf-btn--fill" id="drop-btn">Drop Specimen</button>
+            <button type="button" class="kf-btn" id="zerog-btn" aria-pressed="false">Zero-G: OFF</button>
+            <button type="button" class="kf-btn" id="clear-btn">Reset</button>
+          </div>
+        </div>
+        <div class="canvas-box" id="canvas-box">
+          <canvas id="physics-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="tester-band">
+      <div class="container">
+        <div class="tester-controls">
+          <label>Weight <input id="t-wght" type="range" min="200" max="800" value="650" /><b id="tv-wght">650</b></label>
+          <label>Size <input id="t-size" type="range" min="32" max="110" value="68" /><b id="tv-size">68px</b></label>
+          <label>Tracking <input id="t-trk" type="range" min="-6" max="8" step="0.5" value="-2" /><b id="tv-trk">-2px</b></label>
+        </div>
+        <input id="specimen-input" class="tester-input" type="text" value="Form follows momentum." aria-label="Editable type specimen" />
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import gsap from "gsap";
+    import Lenis from "lenis";
+    import { initTemplateBar } from "../_shared/template-bar.js";
+
+    const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initTemplateBar({ slug: "kineta-foundry", title: "KINETA FOUNDRY — Variable Type Poster", theme: "light", skill: "kinetic-typography" });
+
+    // Scroll-velocity-coupled variable weight
+    const root = document.documentElement;
+    const velReadout = document.getElementById("vel-readout");
+    if (!prefersReduced()) {
+      const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+      lenis.on("scroll", ({ velocity }) => {
+        const v = Math.min(Math.abs(velocity), 40);
+        const w = Math.round(720 - (v / 40) * 440);
+        root.style.setProperty("--dyn-wght", String(w));
+        velReadout.textContent = `SCROLL VELOCITY: ${v.toFixed(1)}`;
+      });
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // Polarity switcher
+    document.querySelectorAll("[data-pol]").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-pol]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      const p = btn.dataset.pol;
+      if (p === "chalk") delete root.dataset.poster;
+      else root.dataset.poster = p;
+    }));
+
+    // Live Specimen Tester
+    const specInput = document.getElementById("specimen-input");
+    document.getElementById("t-wght").addEventListener("input", (e) => { specInput.style.fontWeight = e.target.value; document.getElementById("tv-wght").textContent = e.target.value; });
+    document.getElementById("t-size").addEventListener("input", (e) => { specInput.style.fontSize = `${e.target.value}px`; document.getElementById("tv-size").textContent = `${e.target.value}px`; });
+    document.getElementById("t-trk").addEventListener("input", (e) => { specInput.style.letterSpacing = `${e.target.value}px`; document.getElementById("tv-trk").textContent = `${e.target.value}px`; });
+
+    // Zero-Dep 2D Rigid-Body Glyph-Block Sandbox
+    const canvas = document.getElementById("physics-canvas");
+    const box = document.getElementById("canvas-box");
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const LABELS = ["Aa", "01", "WGHT", "72PT", "GRID", "Ø", "KER", "±"];
+    const COLORS = ["#0a0a0a", "#c8ff00", "#ff4d2e", "#f4f2ed"];
+    let cw = 900, ch = 340, blocks = [], zeroG = false, visible = true, raf = null;
+
+    const resize = () => {
+      const r = box.getBoundingClientRect();
+      cw = Math.max(280, Math.round(r.width)); ch = Math.max(240, Math.round(r.height));
+      canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const spawn = (count = 1) => {
+      for (let i = 0; i < count; i++) {
+        if (blocks.length > 26) blocks.shift();
+        const label = LABELS[Math.floor(Math.random() * LABELS.length)];
+        const bg = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const w = 54 + label.length * 16;
+        const h = 48;
+        blocks.push({
+          label, bg, fg: bg === "#0a0a0a" || bg === "#ff4d2e" ? "#ffffff" : "#0a0a0a",
+          x: 60 + Math.random() * Math.max(60, cw - 140),
+          y: 26 + Math.random() * 40,
+          vx: (Math.random() - 0.5) * 180,
+          vy: -40 + Math.random() * 60,
+          w, h, r: Math.max(w, h) * 0.48,
+        });
+      }
+    };
+
+    let last = performance.now();
+    const tick = (now) => {
+      if (!visible) { raf = null; return; }
+      const dt = Math.min(0.032, (now - last) / 1000); last = now;
+      const g = zeroG ? 0 : 780;
+      blocks.forEach((b) => {
+        b.vy += g * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.x - b.w / 2 < 8) { b.x = 8 + b.w / 2; b.vx = Math.abs(b.vx) * 0.72; }
+        if (b.x + b.w / 2 > cw - 8) { b.x = cw - 8 - b.w / 2; b.vx = -Math.abs(b.vx) * 0.72; }
+        if (b.y + b.h / 2 > ch - 8) { b.y = ch - 8 - b.h / 2; b.vy = -Math.abs(b.vy) * 0.52; b.vx *= 0.94; }
+        if (b.y - b.h / 2 < 8) { b.y = 8 + b.h / 2; b.vy = Math.abs(b.vy) * 0.6; }
+      });
+      // Soft pairwise separation
+      for (let i = 0; i < blocks.length; i++) {
+        for (let j = i + 1; j < blocks.length; j++) {
+          const a = blocks[i], b = blocks[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const minDist = (a.w + b.w) * 0.42;
+          if (dist < minDist) {
+            const nx = dx / dist, ny = dy / dist, push = (minDist - dist) * 0.45;
+            a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+            const impulse = 18;
+            a.vx -= nx * impulse * dt * 10; b.vx += nx * impulse * dt * 10;
+          }
+        }
+      }
+      ctx.clearRect(0, 0, cw, ch);
+      blocks.forEach((b) => {
+        ctx.fillStyle = b.bg;
+        ctx.strokeStyle = "rgba(10,10,10,0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h, 24);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = b.fg;
+        ctx.font = '800 18px "Bricolage Grotesque", sans-serif';
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(b.label, b.x, b.y + 1);
+      });
+      raf = requestAnimationFrame(tick);
+    };
+
+    box.addEventListener("pointermove", (e) => {
+      const r = box.getBoundingClientRect();
+      const px = e.clientX - r.left, py = e.clientY - r.top;
+      blocks.forEach((b) => {
+        const dx = b.x - px, dy = b.y - py, d = Math.hypot(dx, dy);
+        if (d < 92 && d > 1) { b.vx += (dx / d) * 42; b.vy += (dy / d) * 42 - 12; }
+      });
+    });
+    document.getElementById("drop-btn").addEventListener("click", () => spawn(4));
+    document.getElementById("clear-btn").addEventListener("click", () => { blocks = []; spawn(10); });
+    document.getElementById("zerog-btn").addEventListener("click", (e) => {
+      zeroG = !zeroG; e.target.setAttribute("aria-pressed", String(zeroG)); e.target.textContent = `Zero-G: ${zeroG ? "ON" : "OFF"}`;
+      if (zeroG) blocks.forEach((b) => { b.vy -= 140; });
+    });
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(box);
+    window.addEventListener("resize", resize);
+    resize();
+    spawn(10);
+    if (!prefersReduced()) raf = requestAnimationFrame(tick);
+    else tick(performance.now());
+  </script>
+</body>
+</html>

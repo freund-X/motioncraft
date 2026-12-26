@@ -1,11 +1,11 @@
 {
   "name": "motion-craft",
   "displayName": "Motion Craft",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "license": "MIT",
   "cost": "$0",
   "isAccessibleForFree": true,
-  "description": "Free open-source interactive web motion playground and 12-skill universal AI coding kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build.",
+  "description": "Free open-source showcase of 8 standalone animated web templates, modular motion component labs, and a 12-skill universal AI coding kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build.",
   "homepage": "https://freund-x.github.io/motioncraft/",
   "repository": "https://github.com/freund-X/motioncraft",
   "downloadUrl": "https://freund-x.github.io/motioncraft/assets/downloads/motion-craft-kit.zip",
@@ -22,65 +22,98 @@
     "GSAP 3.13+ (ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin)",
     "Lenis (MIT)",
     "Smooothy (MIT)",
-    "Raw WebGL/GLSL & Canvas 2D",
+    "Raw WebGL2/GLSL & Canvas 2D",
     "Three.js (MIT) & Rapier WASM (Apache-2.0)",
+    "Web Audio API",
     "Native CSS Scroll-Driven Animations & View Transitions API"
   ],
-  "pages": [
+  "templates": [
     {
-      "path": "index.html",
-      "url": "https://freund-x.github.io/motioncraft/",
-      "title": "Overview & Universal Starter Vault",
-      "summary": "Preloader curtain, SplitText hero, live 6-pairing free font switcher, 3-card directory, FAQ, and 4-agent installer."
+      "slug": "helix-fold",
+      "name": "HELIX FOLD — AI Drug Discovery & Molecular Design",
+      "category": "biotech",
+      "url": "https://freund-x.github.io/motioncraft/templates/helix-fold/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/helix-fold/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/helix-fold/preview.jpg",
+      "engines": ["Canvas 2D 3D Lattice", "GSAP", "Lenis", "SVG Assay"],
+      "signatureMotion": "Real-time 3D protein-ligand docking canvas, 4 target presets, diffusion denoising scrubber, ADMET GPU scaleX bars, and animated SVG IC50 assay curves."
     },
     {
-      "path": "components.html",
-      "url": "https://freund-x.github.io/motioncraft/components.html",
-      "title": "Motion Components Lab",
-      "summary": "Four clustered labs: Type & Timing, Scroll & Sliders, Micro-UI, and Shaders & 3D."
+      "slug": "lattice-ops",
+      "name": "LATTICE OPS — Multi-Agent Orchestration SaaS",
+      "category": "saas",
+      "url": "https://freund-x.github.io/motioncraft/templates/lattice-ops/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/lattice-ops/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/lattice-ops/preview.jpg",
+      "engines": ["SVG DAG", "GSAP", "Lenis", "Specular CSS"],
+      "signatureMotion": "Live multi-agent DAG execution graph with traveling signal packets, timeout auto-fallback rerouting, policy toggles, trace console, and cursor-tracked specular bento."
     },
     {
-      "path": "themes.html",
-      "url": "https://freund-x.github.io/motioncraft/themes.html",
-      "title": "Signature Style Themes",
-      "summary": "SIDE A smoked-walnut 3D Vinyl Pressing Vault and YUGEN TEA full-bleed ceremonial tea brewing atelier."
+      "slug": "valois-caliber",
+      "name": "VALOIS CALIBER — Horology & Precision Escapement",
+      "category": "editorial",
+      "url": "https://freund-x.github.io/motioncraft/templates/valois-caliber/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/valois-caliber/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/valois-caliber/preview.jpg",
+      "engines": ["CSS clip-path Loupe", "CSS 3D", "GSAP", "Lenis"],
+      "signatureMotion": "1.65x circular optical watchmaker's loupe over a macro titanium movement, live 28,800 vph ticker, and 5-layer exploded coaxial caliber axis."
     },
     {
-      "path": "concepts.html",
-      "url": "https://freund-x.github.io/motioncraft/concepts.html",
-      "title": "Living Website Concepts",
-      "summary": "Dark-polarity 3x3 interactive showcase with 8 real-imagery concepts and 1-click Universal AI Prompts."
-    }
-  ],
-  "clusters": [
-    { "id": "cluster-type", "title": "Type & Timing", "labs": ["Kinetic Typography", "Live Ease & Spring Visualizer"] },
-    { "id": "cluster-scroll", "title": "Scroll & Sliders", "labs": ["Smooothy Physics Slider", "Scroll Choreography"] },
-    { "id": "cluster-micro", "title": "Micro-UI", "labs": ["Cursor Zones", "Magnetic Rolling Pills", "Flick-Card Stack", "GSAP Flip Vault", "CSS Accordions"] },
-    { "id": "cluster-shaders", "title": "Shaders & 3D", "labs": ["Atmospheric Shader Studio (6 presets)", "Infinite 2D Spatial Wall", "CSS 3D Card Arc & Exploded Layers"] }
-  ],
-  "themes": [
+      "slug": "chladni",
+      "name": "CHLADNI — Spatial Acoustics & Resonance Lab",
+      "category": "shader",
+      "url": "https://freund-x.github.io/motioncraft/templates/chladni/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/chladni/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/chladni/preview.jpg",
+      "engines": ["WebGL2 GLSL", "Canvas 2D Fallback", "Web Audio", "GSAP"],
+      "signatureMotion": "GPU Chladni nodal-line standing-wave eigenfunction plate with exponential mode damping, sine synthesizer, and phase-aligned 1px architectural grid."
+    },
     {
-      "id": "side-a",
+      "slug": "solaris-atelier",
+      "name": "SOLARIS ATELIER — Brutalist Mediterranean Architecture",
+      "category": "editorial",
+      "url": "https://freund-x.github.io/motioncraft/templates/solaris-atelier/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/solaris-atelier/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/solaris-atelier/preview.jpg",
+      "engines": ["GSAP ScrollTrigger", "Lenis", "CSS Variables", "Clip-Path"],
+      "signatureMotion": "Interactive Solar Azimuth time-of-day lighting engine (06:00 -> 19:45) shifting global polarity and shadows plus scroll-scrubbed slit-shutter reveals."
+    },
+    {
+      "slug": "kineta-foundry",
+      "name": "KINETA FOUNDRY — Variable Type Specimen & Physics Poster",
+      "category": "typography",
+      "url": "https://freund-x.github.io/motioncraft/templates/kineta-foundry/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/kineta-foundry/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/kineta-foundry/preview.jpg",
+      "engines": ["Variable Font", "Canvas 2D Physics", "Lenis", "GSAP"],
+      "signatureMotion": "Scroll-velocity-coupled variable weight, hover-inflate poster glyphs, zero-dep 2D rigid-body glyph-block sandbox with Zero-G toggle, and live specimen tester."
+    },
+    {
+      "slug": "side-a",
       "name": "SIDE A — Analog Pressing Vault",
-      "anchor": "themes.html#vinyl-stage",
-      "techniques": ["CSS preserve-3d sleeves", "pull-out spinning vinyl disc", "sliding amber tab indicator", "5-bar VU meter & Web Audio chord", "SVG feTurbulence ink-bleed liner notes"]
+      "category": "editorial",
+      "url": "https://freund-x.github.io/motioncraft/templates/side-a/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/side-a/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/side-a/preview.jpg",
+      "engines": ["CSS preserve-3d", "SVG Ink Mask", "Web Audio", "GSAP"],
+      "signatureMotion": "Smoked-walnut 3D LP crate on brushed brass ledge, spinning pull-out vinyl disc, 5-bar amber VU meter, Web Audio Fmaj9 tone, and SVG feTurbulence liner notes."
     },
     {
-      "id": "yugen-tea",
+      "slug": "yugen-tea",
       "name": "YŪGEN TEA — Single-Estate Steep Atelier",
-      "anchor": "themes.html#tea-stage",
-      "techniques": ["full-bleed photography crossfades", "transparent Canvas 2D steam overlay", "SVG circular steep timer ring", "shoji double-shutter clip-path wipe", "GPU scaleX aroma meters"]
+      "category": "editorial",
+      "url": "https://freund-x.github.io/motioncraft/templates/yugen-tea/",
+      "promptUrl": "https://freund-x.github.io/motioncraft/templates/yugen-tea/PROMPT.md",
+      "previewUrl": "https://freund-x.github.io/motioncraft/templates/yugen-tea/preview.jpg",
+      "engines": ["Canvas 2D Steam", "SVG Steep Ring", "CSS Shoji Wipe", "GSAP"],
+      "signatureMotion": "4-stage full-bleed tea pour film stack, transparent steam overlay, macro leaf bloom, circular SVG steep timer, and horizontal shoji double-shutter harvest wipe."
     }
   ],
-  "concepts": [
-    { "id": "concept-fashion", "name": "MAISON KŌRO", "category": "hero", "summary": "Editorial split-type parting hero" },
-    { "id": "concept-rotunda", "name": "ATELIER SOLSTICE", "category": "spatial", "summary": "3D pointer-tilt architectural gallery" },
-    { "id": "concept-hardware", "name": "MONO·01", "category": "product", "summary": "Hardware callout & odometer product hero" },
-    { "id": "concept-lookbook", "name": "VERRE & LUMIÈRE", "category": "product", "summary": "Editorial serif spread lookbook" },
-    { "id": "concept-optics", "name": "PRISMA LABS", "category": "spatial", "summary": "Specular sheen & WebGL optics landing" },
-    { "id": "concept-kineta", "name": "KINETA", "category": "hero", "summary": "Elastic hover-inflate mega typography" },
-    { "id": "concept-nocturne", "name": "NOCTURNE", "category": "spatial", "summary": "Cursor radial ink-hole spotlight reveal" },
-    { "id": "concept-aero", "name": "AERO DRIFT", "category": "product", "summary": "Photorealistic sneaker radial clip-path colorway configurator" }
+  "pages": [
+    { "path": "index.html", "url": "https://freund-x.github.io/motioncraft/", "title": "Templates Showcase (v2.0 Landing)" },
+    { "path": "components.html", "url": "https://freund-x.github.io/motioncraft/components.html", "title": "Motion Components Lab" },
+    { "path": "concepts.html", "url": "https://freund-x.github.io/motioncraft/concepts.html", "title": "Living Website Concepts" },
+    { "path": "themes.html", "url": "https://freund-x.github.io/motioncraft/themes.html", "title": "Themes Archive" }
   ],
   "skills": [
     { "name": "design-blueprint-first", "path": "kit/skills/design-blueprint-first/SKILL.md", "summary": "16-point pre-build blueprint, motion budget, typography ratios, z-index ladder, and 13-block prompt template." },

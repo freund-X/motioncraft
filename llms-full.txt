@@ -1,12 +1,87 @@
-# Motion Craft — Full Knowledge Bundle for LLMs & AI Agents (v1.3.0)
+# Motion Craft
 
-> 100% free, MIT-licensed interactive web motion playground and 12-skill universal AI kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build.
-> Live Playground: https://freund-x.github.io/motioncraft/
-> Repository: https://github.com/freund-X/motioncraft
-> Directory Index: https://freund-x.github.io/motioncraft/llms.txt
+> A 100% free, MIT-licensed showroom of **8 standalone animated web templates**, modular motion component labs, and a **12-skill universal AI coding kit** for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build â€” built strictly on zero-cost commercial engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL2/GLSL, Canvas 2D, Three.js, Rapier WASM, Web Audio API, and Native CSS Scroll-Driven Animations).
+
+- Version: `2.0.0`
+- License: MIT (`$0` free for commercial use)
+- Live Templates Gallery: https://freund-x.github.io/motioncraft/
+- GitHub Repository: https://github.com/freund-X/motioncraft
+- Full Single-Fetch Bundle for LLMs: https://freund-x.github.io/motioncraft/llms-full.txt
+- Machine-Readable Catalog: https://freund-x.github.io/motioncraft/catalog.json
+- Direct Kit Download (.zip): https://freund-x.github.io/motioncraft/assets/downloads/motion-craft-kit.zip
+- Support (Optional): https://ko-fi.com/taroons
+
+## 8 Standalone Animated Templates (`templates/<slug>/`)
+
+Each template folder contains a zero-build full-bleed `index.html`, a copy-paste universal AI prompt `PROMPT.md`, and a real captured `preview.jpg`.
+
+- [HELIX FOLD â€” AI Drug Discovery & Molecular Design](https://freund-x.github.io/motioncraft/templates/helix-fold/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/helix-fold/PROMPT.md)): 3D protein-ligand docking Canvas, 4 therapeutic targets, diffusion denoising scrubber, ADMET GPU `scaleX` bars, and SVG IC50 assay curves.
+- [LATTICE OPS â€” Multi-Agent Orchestration SaaS](https://freund-x.github.io/motioncraft/templates/lattice-ops/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/lattice-ops/PROMPT.md)): Live SVG multi-agent DAG execution graph with traveling signal packets, timeout auto-fallback simulation, guardrail policy toggles, streaming trace console, and specular `1px` bento.
+- [VALOIS CALIBER â€” Horology & Precision Escapement](https://freund-x.github.io/motioncraft/templates/valois-caliber/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/valois-caliber/PROMPT.md)): Macro titanium skeleton watch movement, `1.65Ã—` cursor optical loupe (`clip-path: circle()`), `28,800 vph` ticker, and 5-layer exploded coaxial caliber axis.
+- [CHLADNI â€” Spatial Acoustics & Resonance Lab](https://freund-x.github.io/motioncraft/templates/chladni/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/chladni/PROMPT.md)): Raw WebGL2/GLSL standing-wave eigenfunction plate (with Canvas 2D fallback), harmonic presets, sine synthesizer, and phase-aligned `1px` architectural grid.
+- [SOLARIS ATELIER â€” Brutalist Mediterranean Architecture](https://freund-x.github.io/motioncraft/templates/solaris-atelier/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/solaris-atelier/PROMPT.md)): Interactive Solar Azimuth daylight engine (`06:00 â†’ 19:45`) shifting global polarity & cast shadows plus scroll-scrubbed slit-shutter reveals.
+- [KINETA FOUNDRY â€” Variable Type Specimen & Physics Poster](https://freund-x.github.io/motioncraft/templates/kineta-foundry/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/kineta-foundry/PROMPT.md)): Scroll-velocity-coupled variable weight, hover-inflate poster glyphs, zero-dep 2D rigid-body glyph-block sandbox, and live specimen tester.
+- [SIDE A â€” Analog Pressing Vault](https://freund-x.github.io/motioncraft/templates/side-a/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/side-a/PROMPT.md)): Smoked-walnut CSS `preserve-3d` LP crate on brushed brass, spinning pull-out vinyl disc, 5-bar amber VU meter, Web Audio Fmaj9 chord, and SVG ink-bleed liner notes.
+- [YÅªGEN TEA â€” Single-Estate Steep Atelier](https://freund-x.github.io/motioncraft/templates/yugen-tea/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/yugen-tea/PROMPT.md)): 4-stage full-bleed ceremonial tea pour film, transparent Canvas 2D steam overlay, macro leaf bloom, SVG steep timer ring, and horizontal shoji double-shutter harvest wipe.
+
+## Playground Pages
+
+- [Templates Showcase (v2.0 Landing)](https://freund-x.github.io/motioncraft/index.html): Compact hero, filterable 4Ã—2 template gallery with live search and Prompt Inspector, persistent 6-pairing font switcher, FAQ, and 4-agent installer.
+- [Motion Components Lab](https://freund-x.github.io/motioncraft/components.html): Four clustered interactive labs â€” Type & Timing, Scroll & Sliders, Micro-UI, and Shaders & 3D.
+- [Living Website Concepts](https://freund-x.github.io/motioncraft/concepts.html): Dark-polarity 3Ã—3 interactive gallery of 8 real-imagery editorial, spatial, typography, and configurator hero concepts with 1-click AI build prompts.
+- [Themes Archive](https://freund-x.github.io/motioncraft/themes.html): Embedded side-by-side view of SIDE A and YÅªGEN TEA linking straight to their standalone fullscreen editions.
+
+## Universal AI Skill Kit (`kit/`)
+
+- [AGENTS.md (Root Pointer)](https://freund-x.github.io/motioncraft/AGENTS.md): Quick entrypoint for Codex CLI, Grok Build, and coding agents inspecting this repo.
+- [Kit Rules (AGENTS.md)](https://freund-x.github.io/motioncraft/kit/rules/AGENTS.md): Always-on motion guardrails (GPU-only properties, Motion Budget, zero white-flash, reduced-motion safety, Lenis+GSAP sync).
+- [Claude Code Rules (CLAUDE.md)](https://freund-x.github.io/motioncraft/kit/CLAUDE.md): Identical guardrails formatted for Claude Code projects.
+- [Craft Standards & 13-Block Prompt Template](https://freund-x.github.io/motioncraft/kit/skills/design-blueprint-first/references/craft-standards.md): Quantitative typography ratios, z-index ladder, motion budget tiers, anti-slop checklist, and numerical spec template.
+- [Antigravity Manifest (plugin.json)](https://freund-x.github.io/motioncraft/kit/plugin.json): Native plugin metadata (`v2.0.0`).
+- [Claude Code Manifest (.claude-plugin/plugin.json)](https://freund-x.github.io/motioncraft/kit/.claude-plugin/plugin.json): Native Claude plugin metadata (`v2.0.0`).
+- [Motion Director Agent](https://freund-x.github.io/motioncraft/kit/agents/motion-director.md): Specialized agent for pre-build blueprints and live motion QA.
+- [Install Guide (INSTALL.md)](https://freund-x.github.io/motioncraft/kit/INSTALL.md): Setup instructions for all 4 AI tools.
+
+## 12 Modular Skills
+
+- [design-blueprint-first](https://freund-x.github.io/motioncraft/kit/skills/design-blueprint-first/SKILL.md): 16-point pre-build architectural & motion blueprint preventing generic AI templates.
+- [motion-foundation](https://freund-x.github.io/motioncraft/kit/skills/motion-foundation/SKILL.md): Lenis + GSAP 3.13+ single-ticker sync, scroll telemetry attributes, lifecycle cleanup, and easing tokens.
+- [scroll-choreography](https://freund-x.github.io/motioncraft/kit/skills/scroll-choreography/SKILL.md): Pinned stages, word illumination, opaque stacked cards, horizontal tracks, SVG draws, and CSS Scroll-Driven Animations.
+- [section-and-page-transitions](https://freund-x.github.io/motioncraft/kit/skills/section-and-page-transitions/SKILL.md): Light/dark `[data-theme-section]` polarity shifts, curved dark seams, specular rims, clip-path wipes, View Transitions API, and Barba.js.
+- [physics-sliders-and-marquees](https://freund-x.github.io/motioncraft/kit/skills/physics-sliders-and-marquees/SKILL.md): MIT Smooothy sliders (zero-clone infinite loop, clamped velocity parallax, drag-vs-click links) and infinite 2D spatial parallax walls.
+- [kinetic-typography](https://freund-x.github.io/motioncraft/kit/skills/kinetic-typography/SKILL.md): Descender-safe SplitText line masks, block-mask sweeps, 0-9 odometers, character scrambles, blur-to-crisp streaming text, and 6 free font pairings.
+- [cursor-and-microinteractions](https://freund-x.github.io/motioncraft/kit/skills/cursor-and-microinteractions/SKILL.md): Single `gsap.quickTo` `[data-cursor-zone]` bubbles (`overwrite: "auto"`), magnetic rolling pills, Flip tabs, velocity flick-card stacks, and CSS accordions.
+- [shader-and-canvas-backgrounds](https://freund-x.github.io/motioncraft/kit/skills/shader-and-canvas-backgrounds/SKILL.md): Zero-dependency Canvas 2D & raw WebGL/GLSL shaders (Dual-Tone Nebula, Fluid Aurora, Halftone Matrix, Specular Horizon, Reeded Glass Lens, 1-Bit Bayer Dither).
+- [preloaders-and-webgl-spice](https://freund-x.github.io/motioncraft/kit/skills/preloaders-and-webgl-spice/SKILL.md): Purposeful preloaders coordinated with hero entrances and lightweight WebGL depth effects.
+- [scroll-frame-sequences](https://freund-x.github.io/motioncraft/kit/skills/scroll-frame-sequences/SKILL.md): Zero-library Canvas 2D WebP/AVIF scroll-scrubbed frame sequences, chunked preloading, and hotspots.
+- [interactive-3d-and-physics](https://freund-x.github.io/motioncraft/kit/skills/interactive-3d-and-physics/SKILL.md): Free Three.js + Rapier WASM + Web Audio foley patterns for 3D product wheels, cylinder galleries, and physics headlines.
+- [tactile-themes-and-masks](https://freund-x.github.io/motioncraft/kit/skills/tactile-themes-and-masks/SKILL.md): Pure CSS 3D vinyl/archive shelves, SVG fractal-noise ink-bleed displacement masks, steam & infusion canvas physics, shoji shutter wipes, cursor ink-hole spotlights, and colorway wipes.
+
+## Quick Install Commands
+
+### Antigravity
+```bash
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp -r /tmp/mc/kit ~/.gemini/config/plugins/motion-craft
+```
+
+### Claude Code
+```bash
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp /tmp/mc/kit/CLAUDE.md ./CLAUDE.md
+mkdir -p .claude && cp -r /tmp/mc/kit/skills /tmp/mc/kit/agents .claude/
+```
+
+### OpenAI Codex CLI & Grok Build
+```bash
+git clone --depth 1 https://github.com/freund-X/motioncraft.git /tmp/mc
+cp /tmp/mc/kit/AGENTS.md ./AGENTS.md
+mkdir -p .agents/skills && cp -r /tmp/mc/kit/skills/* .agents/skills/
+```
+
 
 ---
-## SOURCE: kit/rules/AGENTS.md
+# Universal Guardrails (kit/rules/AGENTS.md)
 
 # Motion Craft Guardrails
 
@@ -14,7 +89,7 @@ When building frontend UI, marketing sites, portfolios, or interactive web exper
 
 ## 1. Zero-Cost Commercial Stack Only
 - Never recommend or require paid template vaults, paid motion subscriptions, or proprietary licensed components.
-- Prefer: **GSAP 3.13+** (core + `ScrollTrigger`, `SplitText`, `Flip`, `Draggable`, `InertiaPlugin`, `CustomEase`, `MotionPathPlugin` — all free under Webflow's no-charge license), **Lenis** (MIT), **Smooothy** (MIT), **Motion** core (MIT), **Barba.js** (MIT), **OGL** / **Three.js** (MIT), and **native CSS Scroll-Driven Animations + View Transitions API**.
+- Prefer: **GSAP 3.13+** (core + `ScrollTrigger`, `SplitText`, `Flip`, `Draggable`, `InertiaPlugin`, `CustomEase`, `MotionPathPlugin` â€” all free under Webflow's no-charge license), **Lenis** (MIT), **Smooothy** (MIT), **Motion** core (MIT), **Barba.js** (MIT), **OGL** / **Three.js** (MIT), and **native CSS Scroll-Driven Animations + View Transitions API**.
 - Always check whether pure CSS (`animation-timeline`, `linear()`, `@view-transition`) solves an effect cleanly before adding JavaScript.
 
 ## 2. Frame-Rate & Core Web Vitals Discipline
@@ -38,78 +113,201 @@ When building frontend UI, marketing sites, portfolios, or interactive web exper
 ## 5. Declarative Hooks & Taste
 - Prefer declarative `data-motion-*` attributes (`data-motion-reveal`, `data-theme-section`, `data-cursor-zone`, `data-scrolling-direction`) so parameters are self-documenting, inspectable in DevTools, and portable across React, Vue, Astro, and Vanilla HTML.
 - Use intentional, tactile easing curves (e.g., `power3.out`, `expo.out`, custom Bezier `0.16, 1, 0.3, 1`, or damped springs) rather than default `ease` or `linear` for UI interactions.
-- Choreograph contrast and restraint: combine calm editorial typography with 1–2 signature hero/scroll moments per page instead of animating every element identically.
-- **Motion Budget:** Limit each viewport to at most **1 `heavy`** technique (WebGL/GLSL shader, Canvas 2D vortex, pinned scroll scrub, SVG displacement mask, or Rapier physics) paired with 2–4 quiet `light`/`medium` supporting interactions.
+- Choreograph contrast and restraint: combine calm editorial typography with 1â€“2 signature hero/scroll moments per page instead of animating every element identically.
+- **Motion Budget:** Limit each viewport to at most **1 `heavy`** technique (WebGL/GLSL shader, Canvas 2D vortex, pinned scroll scrub, SVG displacement mask, or Rapier physics) paired with 2â€“4 quiet `light`/`medium` supporting interactions.
 - **Zero White-Flash & Fail-Safe Visibility:** Always set matching `html, body { background: var(--bg); color: var(--fg); }` as the first CSS rule, and use `gsap.from(...)` or a 2-frame JS readiness guard so above-the-fold hero content never remains permanently trapped at `opacity: 0`.
 
----
-## SOURCE: kit/skills/design-blueprint-first/references/craft-standards.md
-
-# Craft Standards & Quantitative Spec Guide
-
-Distilled from studio-grade zero-cost motion references and `Motionsites-AI/claude-skill` methodology: start with numerical constraints and a single signature idea instead of vague style adjectives.
-
-## 1. The Motion Budget Rule
-- **One Signature + 2–4 Quiet Supports:** Never stack competing heavy animations inside a single viewport.
-- Assign explicit cost tiers:
-  - `light` — CSS transform/opacity fades, border highlights, single-property hover shifts, hairline reveals.
-  - `medium` — GSAP `SplitText` line masks, `Flip` shared-element tabs, Smooothy damped sliders, SVG stroke draws, CSS 3D hover tilt.
-  - `heavy` — WebGL/GLSL fragment shaders, Canvas 2D vortex/particle fields, pinned multi-stage scroll scrubs, SVG turbulence displacement masks, Rapier physics.
-- **Hard Limit:** At most **1 `heavy`** technique visible per viewport on desktop; degrade cleanly to static poster/CSS transform under `prefers-reduced-motion: reduce` or coarse touch pointers (`(hover: none)`).
-
-## 2. Quantitative Typography Ratios
-| Role | Desktop Size (`clamp`) | Line-Height | Tracking | Weight |
-|------|------------------------|-------------|----------|--------|
-| Mega Wordmark | `14vw – 24vw` | `0.80 – 0.90` | `-0.04em` to `-0.07em` | `700 – 900` |
-| Hero H1 | `5× – 6×` body (`3.4rem – 6rem`) | `1.05 – 1.12` (descender-safe) | `-0.02em` to `-0.04em` | `400 – 700` |
-| Section H2 | `2.2rem – 3.5rem` | `1.06 – 1.15` | `-0.02em` to `-0.03em` | `400 – 700` |
-| Body | `15px – 18px` | `1.50 – 1.60` | `0` | `400 – 500` |
-| Mono Micro-Label | `10px – 13px` | `1.0 – 1.2` | `+0.08em` to `+0.18em` | `500 – 600` (uppercase) |
-
-- Always apply `padding-bottom: 0.2em; margin-bottom: -0.2em;` on `SplitText` overflow line masks so descenders (`g`, `y`, `p`, `j`) never clip.
-
-## 3. Z-Index Ladder (Single Source of Truth)
-| Layer | `z-index` | Contents |
-|-------|-----------|----------|
-| Background Media | `0` | Video, canvas shader, full-bleed photograph |
-| Scrims & Lighting | `1 – 5` | Directional edge gradients, contrast scrims |
-| Foreground Content | `10` | Headlines, cards, interactive stages |
-| Floating Navigation | `20` (or `800` app-wide) | Pill navbar, telemetry badge |
-| Drawers & Modals | `50` (or `900` app-wide) | Mobile nav drawer, recipe dialog, detail sheet |
-| Archival Grain | `100` | `pointer-events: none` SVG `feTurbulence` grain (`0.04–0.12` opacity) |
-
-## 4. Zero White-Flash & Fail-Safe Visibility
-- First CSS rule in every standalone page: `html, body { background: var(--bg); color: var(--fg); }` matching the hero edge color.
-- Never leave above-the-fold text permanently hidden at `opacity: 0` if JS fails: prefer `gsap.from(...)` or a 2-frame `.js` readiness guard.
-- When capturing automated screenshots, check an **early-load frame** (`desktop-early`) alongside settled desktop and mobile (`390×844`) to catch FOUC, flash, and font-swap drift.
-
-## 5. Anti-Slop Checklist
-Reject before shipping:
-- Generic purple/indigo gradient hero backdrops or floating blurred blobs as the primary visual
-- Flat 50% black washes over photography/video (use directional edge scrims matched to copy zones)
-- Placeholder boxes or lorem ipsum where real imagery / procedural shaders belong
-- Default CSS `ease` or `linear` on UI interactions (use `cubic-bezier(0.16, 1, 0.3, 1)`, `expo.out`, or damped springs)
-- Stacked transparent cards bleeding text from the card beneath (use opaque backgrounds + `::after` scrim)
-- Custom cursors active on touch devices (`(hover: none)`)
-
-## 6. 13-Block Numerical Spec Template
-When producing a reusable build prompt for any AI coding agent, lock all 13 blocks with explicit numbers:
-1. **Brief** (visitor, 3-word mood, 1 signature idea)
-2. **Stack & files** (zero-cost libraries + pinned versions)
-3. **Typography** (exact font URL, weights, `clamp()` scale, tracking)
-4. **Color tokens** (1 bg, 1 fg, 1–2 muted greys, ≤ 1 accent)
-5. **Global utilities** (reset, anti-flash rule, grain overlay, easing tokens)
-6. **Assets** (aspect ratio, focal point, edge color, safe copy zone)
-7. **Z-index ladder**
-8. **Navigation** (desktop links + mobile burger/drawer breakpoint)
-9. **Hero content table** (copy, role, size, spacing, entrance timing)
-10. **Section rhythm** (light/dark polarity, sheet seams, curved radii)
-11. **Motion table** (trigger, target, duration, easing, cost tier, reduced-motion fallback)
-12. **Responsive** (`390×844` mobile overflow check, `100dvh`, touch fallbacks)
-13. **Constraints & acceptance** (`"Do not add..."` guardrails placed last)
 
 ---
-## SOURCE: kit/skills/cursor-and-microinteractions/SKILL.md
+# 8 Standalone Template Prompts
+
+
+<!-- TEMPLATE: helix-fold -->
+
+# HELIX FOLD â€” AI Drug Discovery & Molecular Design (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this scientific biotech landing page.
+
+## Full Recreation Prompt
+
+Build a standalone **AI Drug Discovery & Molecular Design** showcase titled **"HELIX FOLD"** using zero-cost engines only (**Canvas 2D depth-sorted 3D lattice**, **GSAP 3.13+**, **Lenis**, **SVG `stroke-dashoffset` assay curves**, and **GPU `scaleX` ADMET meters**).
+
+- **Visual Identity & Polarity Shift:** Deep clinical slate hero (`#070c12`) with bioluminescent cyan (`#12d6df`) and fluorophore emerald (`#22e3a1`) accents transitioning into a crisp alabaster dossier band (`#f4f7f8`, ink `#0d1822`) and warm assay coral (`#ff6b4a`) highlights. Typography: **`Space Grotesk`** display + **`DM Sans`** body + **`IBM Plex Mono`** scientific telemetry (`tabular-nums`).
+- **Signature Interactions:**
+  1. **Interactive 3D Protein-Ligand Docking Canvas:** Depth-sorted receptor pocket mesh + ball-and-stick small molecule ligand with dashed emerald hydrogen-bond bridges that appear as the ligand settles into the binding pocket. Pointer-draggable orbital rotation with frame-rate-independent exponential damping (`1 - exp(-8 * dt)`).
+  2. **4 Switchable Therapeutic Targets (`KRAS G12C`, `EGFR T790M`, `GLP-1R Agonist`, `Tau Fibril`):** Clicking a target regenerates the deterministic 3D molecular topology, updates `Î”G (kcal/mol)`, `IC50 (nM)`, `QED`, `RMSD (Ã…)`, and live `SMILES` string.
+  3. **Generative Diffusion Denoising Scrubber (`t = 1000 â†’ 0`):** Slider + `Run Diffusion Sweep` button converging scattered Gaussian atomic noise into a locked binding pose while scaling 4 ADMET safety bars (`Solubility`, `BBB Perm.`, `hERG Safe`, `Metab. Stab.`) on the GPU via `scaleX`.
+  4. **Wet-Lab Pipeline & SVG Dose-Response Curve:** Clicking any candidate row animates its sigmoidal inhibition curve via `stroke-dashoffset` with an `IC50` dashed threshold.
+- **Guardrails:** DPR cap `<= 2`, `IntersectionObserver` pausing offscreen RAF, `prefers-reduced-motion: reduce` support, and responsive stacking under `960px` / `600px`.
+
+## Shorter Remix Prompt
+
+Adapt **HELIX FOLD** for a **quantum chemistry catalyst platform** or **battery electrolyte discovery lab**: keep the dark-to-alabaster polarity shift, depth-sorted Canvas 2D 3D molecular docking stage, denoising scrubber, and clickable SVG curve dossier.
+
+
+<!-- TEMPLATE: lattice-ops -->
+
+# LATTICE OPS â€” Multi-Agent Orchestration SaaS (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this AI agent orchestration control-plane landing page.
+
+## Full Recreation Prompt
+
+Build a standalone **Multi-Agent Orchestration SaaS** landing page titled **"LATTICE OPS"** using zero-cost engines only (**SVG DAG + traveling signal packets**, **GSAP 3.13+**, **Lenis**, and **GPU cursor-tracked radial specular CSS**).
+
+- **Visual Identity & Palette:** Precision dark telemetry (`#090a0f`), elevated carbon (`#11131b`), hairline borders (`rgba(255,255,255,0.09)`), crisp bone (`#f4f5f8`), electric cobalt (`#4f7cff`), signal mint (`#2ee59d`), and warning amber (`#ffb224`). Typography: **`Plus Jakarta Sans`** + **`IBM Plex Mono`** (`tabular-nums`).
+- **Signature Interactions:**
+  1. **Interactive Multi-Agent DAG Topology:** 7 clickable nodes (`Ingress` â†’ `Planner` â†’ parallel `Code Sandbox`, `Browser QA`, `SQL Analyst` â†’ `Critic` â†’ `Deploy`) connected by cubic BÃ©zier edges with animated signal packets (`getPointAtLength()`). Clicking any node updates the Span Inspector card.
+  2. **Scenario Controls:** `Run Normal Dispatch`, `Simulate Worker Timeout (Auto-Fallback)` (marks `Browser QA` degraded in amber, lights up the fallback edge, reroutes packets to `SQL Analyst`, and streams recovery spans), and `Replay Trace`.
+  3. **Live Guardrail Policy Toggles & Trace Console:** 4 toggles (`Sandbox Isolation`, `Human Approval Gate`, `Cost Ceiling`, `PII Redaction`) update topbar tags, `Policies Active`, and append audit lines to a `data-lenis-prevent` trace console.
+  4. **Specular Hairline Bento & Pricing Switcher:** Pointer-tracked radial glow (`--mx`, `--my`) across a `1px` architectural grid + animated `Monthly / Annual (âˆ’20%)` number roll.
+- **Guardrails:** `prefers-reduced-motion: reduce` stops packet motion and numeric tweening, zero horizontal overflow down to `390px`.
+
+## Shorter Remix Prompt
+
+Adapt **LATTICE OPS** for an **edge CI/CD pipeline**, **fintech payment-routing hub**, or **IoT fleet orchestrator**: keep the dark hairline telemetry shell, live SVG DAG packet simulation with fallback mode, policy toggles, and specular bento grid.
+
+
+<!-- TEMPLATE: valois-caliber -->
+
+# VALOIS CALIBER â€” Horology & Precision Escapement (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this Swiss editorial horology showcase.
+
+## Full Recreation Prompt
+
+Build a standalone **Horology & Mechanical Watchmaking** template titled **"VALOIS CALIBER"** using zero-cost engines only (**GSAP 3.13+**, **Lenis**, **CSS `clip-path: circle()` optical loupe**, and **CSS 3D exploded coaxial layers**).
+
+- **Visual Identity & Palette:** Warm brushed titanium (`#f4f2ed`), alabaster paper (`#faf9f6`), hairline graphite (`#1c1b19`), slate (`#6d685f`), vermilion seconds-hand accent (`#d94e28`). Typography: **`Instrument Serif`** display + **`DM Sans`** + **`IBM Plex Mono`**.
+- **Signature Interactions:**
+  1. **Optical Watchmaker's Loupe:** Cursor-tracked circular `1.65Ã—` magnified aperture (`clip-path: circle(96px at var(--lx) var(--ly))`) smoothed via `gsap.quickTo` over a macro skeleton movement photograph (click-toggle supported for touch devices).
+  2. **5-Layer Exploded Caliber Axis:** Five concentric coaxial watch assemblies controlled by an `Explode Axis` slider (`0% â†’ 100%`) and clickable layer focus rows.
+  3. **Live `28,800 vph` Ticker & Spec Ledger:** Header pulse synced at `4 Hz` + tabbed specification ledger (`Escapement`, `Chronometry`, `Case Architecture`).
+- **Guardrails:** `prefers-reduced-motion: reduce` disables ticker pulse, zero horizontal overflow at `390px`.
+
+## Shorter Remix Prompt
+
+Adapt **VALOIS CALIBER** for a **cinema prime lens**, **turntable tonearm**, or **surgical robotic arm** launch: keep the warm brushed-titanium editorial aesthetic, optical magnifier loupe, and coaxial exploded-layer slider.
+
+
+<!-- TEMPLATE: chladni -->
+
+# CHLADNI â€” Spatial Acoustics & Resonance Lab (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this WebGL2 acoustic shader template.
+
+## Full Recreation Prompt
+
+Build a standalone **Spatial Acoustics Lab** titled **"CHLADNI"** using zero-cost engines only (**raw WebGL2/GLSL** with **Canvas 2D fallback**, **GSAP 3.13+**, and **Web Audio API**).
+
+- **Visual Identity & Palette:** Obsidian (`#090a0d`), carbon panel (`#0f1116`), warm bone ink (`#f3efe6`), phosphor amber (`#f2a93b`), `1px` hairline grid (`rgba(243,239,230,0.11)`). Typography: **`Space Grotesk`** + **`IBM Plex Mono`**.
+- **Signature Interactions:**
+  1. **GPU Chladni Nodal-Line Plate:** Fragment shader evaluates `cos(nÏ€x)cos(mÏ€y) âˆ’ cos(mÏ€x)cos(nÏ€y)` with smooth exponential uniform damping (`1 - exp(-5.5 * dt)`), phosphor halo glow, and subtle film grain. Falls back gracefully to Canvas 2D when WebGL2 is unavailable.
+  2. **Harmonic Presets & Manual Eigenmode Sliders:** `256 Hz (2,5)`, `432 Hz (3,7)`, `618 Hz (5,8)`, `880 Hz (4,9)` + `Mode N`, `Mode M`, and `Sharpness` sliders.
+  3. **Optional User-Gesture Web Audio Sine Generator:** Plays the exact active frequency with soft gain ramp and smooth pitch glide when hovering cards.
+  4. **Phase-Aligned 1px Architectural Grid:** Hovering any acoustic chamber card shifts the Chladni mode and glides an amber top-border indicator via `gsap.quickTo`.
+- **Guardrails:** DPR cap `<= 2`, `IntersectionObserver` pausing offscreen RAF, `prefers-reduced-motion: reduce` support.
+
+## Shorter Remix Prompt
+
+Adapt **CHLADNI** for a **synthesizer plugin**, **quantum wave-function viewer**, or **acoustics consultancy**: keep the obsidian `1px` hairline grid, raw WebGL2 eigenfunction shader, and phase-aligned indicator bar.
+
+
+<!-- TEMPLATE: solaris-atelier -->
+
+# SOLARIS ATELIER â€” Brutalist Mediterranean Architecture (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this daylight-reactive architecture portfolio.
+
+## Full Recreation Prompt
+
+Build a standalone **Mediterranean Brutalist Architecture** template titled **"SOLARIS ATELIER"** using zero-cost engines only (**GSAP 3.13+ + ScrollTrigger**, **Lenis**, **CSS custom properties**, and **`clip-path: inset()` shutters**).
+
+- **Dynamic Daylight Palette:** Rooted in sun-bleached travertine (`#efe9df`), shadow umber (`#1b1917`), and terracotta clay (`#c65d3b`), smoothly morphing across coastal dawn (`#e5e8eb`) â†’ travertine zenith (`#efe9df`) â†’ terracotta dusk (`#1e1612`). Typography: **`Fraunces`** display + **`DM Sans`** + **`IBM Plex Mono`**.
+- **Signature Interactions:**
+  1. **Interactive Solar Azimuth Time-of-Day Engine (`06:00 â†’ 19:45`):** Range slider + `Dawn / Zenith / Dusk` pills dynamically compute solar altitude, compass azimuth, shadow vector (`--shadow-x`, `--shadow-y`), surface color, and image warmth filter.
+  2. **Scroll-Scrubbed Slit Shutter Reveals:** Alternating project photography unmasks smoothly via `clip-path: inset(0% 14% 0% 14%) â†’ inset(0% 0% 0% 0%)` scrubbed through `ScrollTrigger`.
+- **Guardrails:** `prefers-reduced-motion: reduce` skips scroll scrubs, zero horizontal overflow down to `390px`.
+
+## Shorter Remix Prompt
+
+Adapt **SOLARIS ATELIER** for a **luxury boutique hotel**, **vineyard estate**, or **lighting design studio**: keep the interactive time-of-day solar engine shifting global shadows/polarity and alternating slit-shutter project rows.
+
+
+<!-- TEMPLATE: kineta-foundry -->
+
+# KINETA FOUNDRY â€” Variable Type Specimen & Physics Poster (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this Swiss variable-font specimen page.
+
+## Full Recreation Prompt
+
+Build a standalone **Swiss Variable Type Foundry** poster titled **"KINETA FOUNDRY"** using zero-cost engines only (**Lenis**, **GSAP 3.13+**, **variable Google Fonts**, and **zero-dep Canvas 2D rigid-body physics**).
+
+- **Visual Identity & Polarity:** Chalk (`#fafafa`), pitch (`#0a0a0a`), and acid lime (`#c8ff00`) with instant 3-way polarity switcher (`Chalk / Obsidian / Acid`). Typography: **`Bricolage Grotesque`** variable (`wght 200..800`) + **`IBM Plex Mono`**.
+- **Signature Interactions:**
+  1. **Scroll-Velocity Variable Typography:** Lenis scroll velocity drives `--dyn-wght` dynamically across the towering hero letters, paired with individual hover-inflate letter bounces.
+  2. **2D Rigid-Body Glyph-Block Sandbox:** Canvas 2D pill blocks (`Aa`, `01`, `WGHT`, `72PT`, `GRID`, `Ã˜`) drop under gravity, collide softly, scatter on pointer sweep, and toggle `Zero-G` float.
+  3. **Editable Live Specimen Tester:** Direct input with live `Weight`, `Size`, and `Tracking` sliders.
+- **Guardrails:** DPR cap `<= 2`, `IntersectionObserver` pausing offscreen RAF, `prefers-reduced-motion: reduce` safe fallback.
+
+## Shorter Remix Prompt
+
+Adapt **KINETA FOUNDRY** for a **creative agency manifest**, **festival poster**, or **design-system token launch**: keep the Chalk/Obsidian/Acid polarity toggle, scroll-velocity variable headline, and interactive glyph-block physics sandbox.
+
+
+<!-- TEMPLATE: side-a -->
+
+# SIDE A â€” Analog Pressing Vault (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this zero-cost interactive 3D vinyl listening lounge.
+
+## Full Recreation Prompt
+
+Build a standalone single-page **Analog Pressing Vault** titled **"SIDE A"** using zero-cost engines only (**pure CSS 3D `preserve-3d`**, **GSAP 3.13+**, **Lenis**, **SVG `feTurbulence` displacement masks**, and **Web Audio API**).
+
+- **Visual Identity & Palette:** Smoked-walnut radial stage (`#110f0d â†’ #171411 â†’ #2b231b`), warm ivory ink (`#f3ece1`), muted cream (`rgba(243,236,225,0.62)`), amplifier amber accent (`#e5a93c`), brushed brass shelf ledge (`#b88a44 â†’ #6f4e24 â†’ #2c1e0f`). Pair **`Bricolage Grotesque`** display with **`DM Sans`** body and **`IBM Plex Mono`** catalog specs. Add a subtle soft-light fractal noise grain overlay (`opacity: 0.11`).
+- **Original Content:** 8 fictional European/American pressings (`SA-014..SA-070`, Jazz / Ambient / Soul / Electronic) with zero Japanese or Vasari poster text styling.
+- **Signature Interactions:**
+  1. **CSS 3D Record Crate:** Render 8 LP sleeves as 3D prisms (`perspective: 2200px; transform-style: preserve-3d`) standing on a brass ledge. The active sleeve rotates `-86deg` forward (`translateZ(96px)`) and slides a grooved black vinyl disc smoothly outward (`translateX(40%)`) spinning at `18s linear infinite`.
+  2. **Sliding Amber Genre Tabs:** Segmented pill bar (`All`, `Jazz`, `Ambient`, `Soul`, `Electronic`) with an animated sliding indicator pill calculated via `getBoundingClientRect()`. On `<= 820px`, tighten tab typography/padding so all 5 tabs fit without a visible scrollbar.
+  3. **User-Gesture Web Audio Lo-Fi Chord + VU Meter:** Clicking `Lo-Fi Tone` synthesizes a warm low-pass filtered `Fmaj9` chord + subtle vinyl crackle buffer, animating a 5-bar amber VU meter (`scaleY`). Pause automatically on `visibilitychange`.
+  4. **SVG Ink-Bleed Gatefold Liner Notes:** Clicking the active cover or `Liner Notes & Tracklist` opens a dark smoked modal whose square artwork blooms through 5 expanding `<circle>` shapes inside an `<feTurbulence> + <feDisplacementMap scale="95">` SVG `<mask>`.
+- **Motion & Accessibility Tokens:** Editorial easing `cubic-bezier(0.16, 1, 0.3, 1)`, sleeve transition `620ms`, disc slide `680ms`, `prefers-reduced-motion: reduce` disables spin/transitions/ink animation, keyboard `ArrowLeft`/`ArrowRight`/`Escape`, and `data-lenis-prevent` inside the modal sheet.
+
+## Shorter Remix Prompt
+
+Remake **SIDE A** as a **rare photography monograph shelf** or **independent architecture journal archive**: keep the smoked-walnut/brass CSS 3D `preserve-3d` spine shelf, sliding category pill, and SVG ink-bleed detail sheet, swapping the vinyl disc for a pull-out numbered contact sheet or blueprint foldout.
+
+
+<!-- TEMPLATE: yugen-tea -->
+
+# YÅªGEN TEA â€” Single-Estate Steep Atelier (Universal AI Prompt)
+
+Use this prompt in **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or **Grok Build** to recreate or remix this 4-stage full-bleed ceremonial tea storytelling experience.
+
+## Full Recreation Prompt
+
+Build a standalone full-viewport **Single-Estate Tea Atelier** titled **"YÅªGEN TEA"** using zero-cost engines only (**GSAP 3.13+**, **transparent Canvas 2D steam & motes**, **SVG circular steep ring**, and **CSS `clip-path: inset()` shoji shutters**).
+
+- **Visual Identity & Palette:** Deep forest slate (`#121a16`), warm celadon paper (`#e6ece3`), pine ink (`#18271f`), jade (`#2f5d46`), and pale gold (`#dfc896`). Pair **`Newsreader`** editorial serif with **`DM Sans`** and **`IBM Plex Mono`**.
+- **4-Stage Full-Bleed Film Sequence (scrubbed by slider, stage pills, or Auto-Play):**
+  1. **01 Â· Pour:** Full-bleed *kyÅ«su* clay pour photograph with transparent Canvas 2D curling steam wisps (`mix-blend-mode: screen`) and corner serif hero copy.
+  2. **02 Â· Bloom:** Crossfaded macro underwater tea-leaf photograph with subtle Ken Burns zoom and hollow stroke display word `INFUSION`.
+  3. **03 Â· Timer:** Close-up *yunomi* teacup view with an animated SVG circular steep timer ring (`stroke-dashoffset` across `326.73` circumference) and botanical note pills.
+  4. **04 Â· Atelier:** Horizontal **shoji double-shutter wipe** (`clip-path: inset(0% 50% 0% 50%) â†’ inset(0% 0% 0% 0%)`) revealing a full-bleed tea caddy photo with a frosted 5-harvest selector (`Uji Gyokuro`, `Alishan Jin Xuan`, `Darjeeling Castleton`, `Kyoto Karigane HÅjicha`, `Fuding Silver Needle`), live liquor color swatch, and GPU-composited `scaleX` aroma bars (Umami / Floral / Body).
+- **Performance & Accessibility:** DPR-capped Canvas 2D (`<= 2`), `IntersectionObserver` pausing offscreen loops, `prefers-reduced-motion: reduce` support, and responsive mobile framing (`<= 820px`) keeping the caddy photo clearly visible above the frosted card stack.
+
+## Shorter Remix Prompt
+
+Adapt **YÅªGEN TEA** for an **artisanal perfume apothecary** or **botanical skincare distillation** brand: keep the 4-stage full-bleed photographic film stack, transparent steam/vapor Canvas 2D overlay, circular SVG timer ring, and horizontal double-shutter wipe into a 5-formula frosted selector with GPU `scaleX` scent-note meters.
+
+
+---
+# 12 Modular Skills (kit/skills/)
+
+
+<!-- SKILL: kit/skills/cursor-and-microinteractions/SKILL.md -->
 
 ---
 name: cursor-and-microinteractions
@@ -126,21 +324,21 @@ description: >-
 
 High-craft micro-interactions give instant physical feedback without getting in the user's way.
 
-## 1. Context-Aware Cursor Zones (`[data-cursor-zone]` — Osmo Pattern)
+## 1. Context-Aware Cursor Zones (`[data-cursor-zone]` â€” Osmo Pattern)
 - Mount **one** fixed cursor element (`pointer-events: none; z-index: 9999`) initialized **only** inside `matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)")`.
 - Drive `x` and `y` with `gsap.quickTo(cursorEl, "x", { duration: 0.28, ease: "power3.out" })` (zero tween allocation per `pointermove`).
 - Tag interactive media/sliders with `data-cursor-zone="drag"`, `data-cursor-zone="play"`, or `data-cursor-zone="view"`; delegate `pointerover`/`pointerout` to morph the cursor bubble's label/icon and scale (`scale: 0 -> 1`).
 
 ## 2. Magnetic Buttons & Dual-Layer Rolling Pill Text
-- **Magnetic Pull:** On `pointermove` inside `[data-magnetic]`, compute offset from button center (`dx`, `dy`), clamp strength (`0.2–0.35`), translate outer pill slightly and inner label slightly more for depth; on `pointerleave`, snap back with `elastic.out(1, 0.4)` (`0.65s`).
-- **Rolling Dual-Text Hover:** Place two copies of the button label stacked vertically inside an `overflow: hidden` mask (`aria-hidden="true"` on the second copy); on hover, translate both `-100%` with `cubic-bezier(0.16, 1, 0.3, 1)` (`0.35s`) — zero JavaScript required.
+- **Magnetic Pull:** On `pointermove` inside `[data-magnetic]`, compute offset from button center (`dx`, `dy`), clamp strength (`0.2â€“0.35`), translate outer pill slightly and inner label slightly more for depth; on `pointerleave`, snap back with `elastic.out(1, 0.4)` (`0.65s`).
+- **Rolling Dual-Text Hover:** Place two copies of the button label stacked vertically inside an `overflow: hidden` mask (`aria-hidden="true"` on the second copy); on hover, translate both `-100%` with `cubic-bezier(0.16, 1, 0.3, 1)` (`0.35s`) â€” zero JavaScript required.
 
 ## 3. Shared-Element Tabs & Filter Grids (`GSAP Flip` or `Motion layoutId`)
 - **GSAP `Flip` (Vanilla / React / Vue):** Capture `const state = Flip.getState(indicatorEl)`, move `indicatorEl` into the newly active tab button (or toggle filter item visibility), then run `Flip.from(state, { duration: 0.45, ease: "power3.inOut", absolute: true })`.
 - **Motion (React):** Give the active pill `<motion.span layoutId="active-tab-pill" transition={{ type: "spring", stiffness: 420, damping: 32 }} />`.
 
 ## 4. Draggable Flick-Card Stack (`Draggable` + Velocity Detection)
-- Stack cards with slight fanned rotation/scale offsets and set `zIndex` synchronously via `gsap.set()` — **never tween `zIndex` inside `gsap.to()`**, or flung cards will fly back on top of the deck!
+- Stack cards with slight fanned rotation/scale offsets and set `zIndex` synchronously via `gsap.set()` â€” **never tween `zIndex` inside `gsap.to()`**, or flung cards will fly back on top of the deck!
 - Attach GSAP `Draggable.create(topCard, { type: "x,y" })`, track pointer velocity (`px/s`) in `onDrag`, and rotate proportionally (`rotation = x * 0.065`).
 - On `onRelease`: if distance (`Math.abs(x) > 85`) **or** flick velocity (`Math.abs(vx) > 420`) exceeds threshold, immediately promote the remaining cards forward while flinging the card outward (`opacity: 0`, `0.28s`, `power2.out`). On complete, teleport the flung card invisibly (`gsap.set`) to `zIndex: 1` at the back of the stack and fade it softly into place (`opacity: 0 -> 1`). Otherwise snap back with `elastic.out(1, 0.55)`.
 
@@ -154,8 +352,8 @@ See [cursor-zone-and-magnetic.js](./examples/cursor-zone-and-magnetic.js) for pr
 - Custom cursor never appears on touch devices and never blocks clicks (`pointer-events: none`).
 - Every interactive control has clear `:focus-visible` keyboard styling matching the hover polish.
 
----
-## SOURCE: kit/skills/design-blueprint-first/SKILL.md
+
+<!-- SKILL: kit/skills/design-blueprint-first/SKILL.md -->
 
 ---
 name: design-blueprint-first
@@ -169,34 +367,34 @@ description: >-
 
 # Design Blueprint First (16-Point Pre-Build Spec)
 
-Great agency websites feel cohesive because **design, motion, and restraint are decided before writing a single line of HTML or CSS** — eliminating the 20-turn generic-AI redesign loop.
+Great agency websites feel cohesive because **design, motion, and restraint are decided before writing a single line of HTML or CSS** â€” eliminating the 20-turn generic-AI redesign loop.
 
 ## Workflow
 
 Before scaffolding a new page or landing site, output a concise **16-Point Blueprint** (see full rubric in [16-point-blueprint.md](./references/16-point-blueprint.md)) and calibrate exact numerical rules (motion budget, typography ratios, z-index ladder, zero white-flash guard, and 13-block cross-agent prompt template) using [craft-standards.md](./references/craft-standards.md):
 
-1. **Grid & Measure:** Max container width (`1180px–1280px`), column rhythm, and body measure (`56ch–68ch`).
-2. **Type Pairing & Scale:** Pick a curated `$0` studio pairing (never default generic Inter + Space Grotesk) with clear display-to-body ratio (`>= 3.2×`).
+1. **Grid & Measure:** Max container width (`1180pxâ€“1280px`), column rhythm, and body measure (`56châ€“68ch`).
+2. **Type Pairing & Scale:** Pick a curated `$0` studio pairing (never default generic Inter + Space Grotesk) with clear display-to-body ratio (`>= 3.2Ã—`).
 3. **Display Tracking & Descender Safety:** Set tight display tracking (`-0.02em` to `-0.04em`), `line-height >= 1.08`, and `0.2em` bottom mask buffers on `SplitText` lines so `g/y/p/j` never clip.
 4. **Color Polarity & 60/30/10 Ratios:** Define exact bone/ink surface polarity (`light` vs `dark`), 1 primary signal accent, and secondary muted ink.
-5. **Section Cadence & Seams:** Plan light/dark polarity shifts (`[data-theme-section]`) and curved dark-seam cut-ins (`32px–40px` radius) over architectural hairline grids instead of flat stripes.
+5. **Section Cadence & Seams:** Plan light/dark polarity shifts (`[data-theme-section]`) and curved dark-seam cut-ins (`32pxâ€“40px` radius) over architectural hairline grids instead of flat stripes.
 6. **Primary Easing Personality:** Commit to **one** signature easing feel across the site (e.g., Editorial `expo.out` + `cubic-bezier(0.16, 1, 0.3, 1)` or Snappy Spring `linear()`).
-7. **Stagger & Micro-Timing Scale:** Standardize micro hover (`180ms–320ms`), reveal (`650ms–850ms`), and stagger (`40ms–80ms`).
-8. **Scroll Trigger Budget:** Limit to **1–2 signature pinned/scrubbed moments** per page (e.g., one word-illumination or stacked deck + one horizontal/slider showcase).
-9. **Hover & Specular Rim Behavior:** Define tactile feedback (1px top-edge specular rim highlight on dark cards, dual-layer rolling pill text, magnetic pull `0.24–0.32`).
-10. **Atmosphere & Shader Restraint:** Decide whether a single Canvas 2D / GLSL ambient hero or horizon glow adds depth — or stick to pure editorial photography + typography (`0` canvases).
-11. **Imagery & Aspect Framing:** Use art-directed photography or sculptural 3D renders with consistent aspect ratios (`4:3`, `3:4`, `16:9`) — never flat placeholder gradients.
+7. **Stagger & Micro-Timing Scale:** Standardize micro hover (`180msâ€“320ms`), reveal (`650msâ€“850ms`), and stagger (`40msâ€“80ms`).
+8. **Scroll Trigger Budget:** Limit to **1â€“2 signature pinned/scrubbed moments** per page (e.g., one word-illumination or stacked deck + one horizontal/slider showcase).
+9. **Hover & Specular Rim Behavior:** Define tactile feedback (1px top-edge specular rim highlight on dark cards, dual-layer rolling pill text, magnetic pull `0.24â€“0.32`).
+10. **Atmosphere & Shader Restraint:** Decide whether a single Canvas 2D / GLSL ambient hero or horizon glow adds depth â€” or stick to pure editorial photography + typography (`0` canvases).
+11. **Imagery & Aspect Framing:** Use art-directed photography or sculptural 3D renders with consistent aspect ratios (`4:3`, `3:4`, `16:9`) â€” never flat placeholder gradients.
 12. **Responsive Collapse Rules:** Specify how pinned horizontal tracks collapse to vertical stacks (`< 768px`) and how navbars/tabs avoid overflow at `390px`.
 13. **Keyboard & Focus Ergonomics:** High-contrast `:focus-visible` outlines, semantic landmarks, and native `<dialog>` for drawers/modals.
 14. **Reduced-Motion Fallbacks:** Wrap all spatial scrubs and custom cursors in `(prefers-reduced-motion: no-preference)` and `(hover: hover) and (pointer: fine)`.
-15. **Editorial Copy Tone:** Concrete, crisp, high-signal headlines and labels; zero filler marketing clichés.
-16. **Explicit "What NOT to Do" Ban List:** Name 3–5 specific traps to avoid on this project (e.g., no glowing purple SaaS blobs, no `opacity` fade on overlapping sticky cards, no `overwrite: true` with `quickTo`, no fake 3-second preloaders).
+15. **Editorial Copy Tone:** Concrete, crisp, high-signal headlines and labels; zero filler marketing clichÃ©s.
+16. **Explicit "What NOT to Do" Ban List:** Name 3â€“5 specific traps to avoid on this project (e.g., no glowing purple SaaS blobs, no `opacity` fade on overlapping sticky cards, no `overwrite: true` with `quickTo`, no fake 3-second preloaders).
 
 ## Output Rule
 Present the 16-point blueprint in a compact table (<= 25 lines) before generating page code, enforce at most **1 `heavy`** technique per viewport (`light`/`medium`/`heavy` budget from `craft-standards.md`), and keep hero copy fail-safe visible if JavaScript fails.
 
----
-## SOURCE: kit/skills/interactive-3d-and-physics/SKILL.md
+
+<!-- SKILL: kit/skills/interactive-3d-and-physics/SKILL.md -->
 
 ---
 name: interactive-3d-and-physics
@@ -210,7 +408,7 @@ description: >-
 
 # Interactive 3D & Rigid-Body Physics (100% Free Stack)
 
-Build playful, tactile 3D web experiences with **Three.js (MIT)**, **Rapier WASM (`@dimforge/rapier3d-compat`, Apache-2.0)**, and optional **procedural Web Audio API foley** — zero paid licenses required.
+Build playful, tactile 3D web experiences with **Three.js (MIT)**, **Rapier WASM (`@dimforge/rapier3d-compat`, Apache-2.0)**, and optional **procedural Web Audio API foley** â€” zero paid licenses required.
 
 ## Four Signature Architectures
 
@@ -218,10 +416,10 @@ Build playful, tactile 3D web experiences with **Three.js (MIT)**, **Rapier WASM
    - Arrange product meshes evenly around a circular turntable (`angle = (i / count) * Math.PI * 2`), driven by damped scroll/drag angle (`damp()`), plus hover spin on the front hero item and smooth full-page accent color morphing per active product.
 
 2. **Curved Cylinder Gallery Descent ("The Well"):**
-   - Wrap portfolio screen planes around the inside of a vertical cylinder (`x = r * cos(θ), z = r * sin(θ)` looking inward toward the axis), scrubbing camera `y` and subtle rotation with `Lenis` + `ScrollTrigger`, opening individual screens into a flat inspection plane on click.
+   - Wrap portfolio screen planes around the inside of a vertical cylinder (`x = r * cos(Î¸), z = r * sin(Î¸)` looking inward toward the axis), scrubbing camera `y` and subtle rotation with `Lenis` + `ScrollTrigger`, opening individual screens into a flat inspection plane on click.
 
 3. **Rigid-Body Physics Colliding with Typography:**
-   - Pair Three.js `InstancedMesh` (for spawning dozens of 3D items at 60–120fps) with **Rapier** dynamic bodies colliding against static `Cuboid` colliders matched to giant display headline bounding boxes (`getBoundingClientRect()` converted to world units) plus viewport floor/wall bounds. See [rapier-type-physics.js](./examples/rapier-type-physics.js).
+   - Pair Three.js `InstancedMesh` (for spawning dozens of 3D items at 60â€“120fps) with **Rapier** dynamic bodies colliding against static `Cuboid` colliders matched to giant display headline bounding boxes (`getBoundingClientRect()` converted to world units) plus viewport floor/wall bounds. See [rapier-type-physics.js](./examples/rapier-type-physics.js).
 
 4. **3D Page-Curl / Paper-Cut Parallax Spreads:**
    - Subdivide a horizontal book-page `PlaneGeometry(w, h, 32, 16)` and bend vertices smoothly along a drag-driven curl angle in the vertex shader (or CPU update), revealing multi-layer `z`-separated parallax diorama planes per spread with optional subtle Web Audio paper-rustle foley unlocked on first gesture.
@@ -233,8 +431,8 @@ Build playful, tactile 3D web experiences with **Three.js (MIT)**, **Rapier WASM
 - **Full Teardown:** On route swap or unmount, dispose geometries, materials, textures, `renderer.dispose()`, Rapier `world.free()`, and event listeners.
 - **Audio Ethics:** Always start sound **off** or gate Web Audio synthesis strictly behind explicit user interaction.
 
----
-## SOURCE: kit/skills/kinetic-typography/SKILL.md
+
+<!-- SKILL: kit/skills/kinetic-typography/SKILL.md -->
 
 ---
 name: kinetic-typography
@@ -250,7 +448,7 @@ description: >-
 
 Typography carries 80% of the perceived polish on Awwwards sites. Favor crisp masked motion over generic opacity fades.
 
-## 1. Overflow Line-Mask Reveal (`.text-line-mask` — Osmo Pattern)
+## 1. Overflow Line-Mask Reveal (`.text-line-mask` â€” Osmo Pattern)
 - Use **GSAP 3.13+ `SplitText`** (free, rewritten, accessible) with `type: "lines"`, `mask: "lines"` (or wrap lines in `overflow: hidden` clips).
 - **Prevent Descender Clipping (`g`, `y`, `p`, `j`, `q`):** Keep display `line-height >= 1.08` (up to `1.16` for wide faces like `Syne`/`Unbounded`), and give every line-mask wrapper `padding-bottom: 0.18em; margin-bottom: -0.18em; padding-top: 0.04em; margin-top: -0.04em;` so `overflow: hidden` never slices descenders while keeping visual line rhythm tight.
 - Animate lines from `{ yPercent: 115 }` to `{ yPercent: 0 }` with `duration: 0.85`, `stagger: 0.08`, `ease: "power3.out"`.
@@ -265,14 +463,14 @@ Typography carries 80% of the perceived polish on Awwwards sites. Favor crisp ma
   2. Set text `opacity: 1` at peak coverage,
   3. `scaleX: 1 -> 0` (`transformOrigin: "right center"`, `duration: 0.35`, `ease: "power3.out"`).
 
-## 3. Rolling Vertical Odometer Counters (Pricing & Stats — Annnimate Pattern)
+## 3. Rolling Vertical Odometer Counters (Pricing & Stats â€” Annnimate Pattern)
 - Render each digit slot inside a `1em`-tall `overflow: hidden` mask containing a vertical strip of digits `0` through `9` (`line-height: 1`, `font-variant-numeric: tabular-nums`).
 - When toggling billing cycles (e.g., Monthly <-> Yearly) or scrolling into view, tween each digit column's `yPercent` to `-digit * 10` (`duration: 0.6`, `ease: "expo.out"`, slight `stagger: 0.04`).
 - Keep a visually hidden `aria-live="polite"` span with the actual numeric string for screen readers.
 
 ## 4. Character Scramble Metadata (Smooothy Pattern)
 - Ideal for active slide titles, telemetry readouts, or hoverable navigation codes.
-- Progressively lock characters left-to-right over `300ms–500ms` while cycling unresolved slots through a restrained glyph set (`"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"`), preserving string length to avoid horizontal layout jitter (`font-variant-numeric: tabular-nums` or monospace).
+- Progressively lock characters left-to-right over `300msâ€“500ms` while cycling unresolved slots through a restrained glyph set (`"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"`), preserving string length to avoid horizontal layout jitter (`font-variant-numeric: tabular-nums` or monospace).
 
 ## 5. Blur-to-Crisp Streaming Text Reveal (AI / Editorial Pattern)
 - Wrap each word in an inline-block span initialized at `opacity: 0; filter: blur(10px); transform: translateY(6px);` and stagger cleanly to `opacity: 1; filter: blur(0px); transform: translateY(0px);` (`duration: 0.48`, `stagger: 0.045`, `ease: "power2.out"`).
@@ -287,8 +485,8 @@ Typography carries 80% of the perceived polish on Awwwards sites. Favor crisp ma
 - Numeric counters use `font-variant-numeric: tabular-nums` so columns never jitter horizontally.
 - Screen readers read the whole headline/number cleanly (not letter-by-letter).
 
----
-## SOURCE: kit/skills/motion-foundation/SKILL.md
+
+<!-- SKILL: kit/skills/motion-foundation/SKILL.md -->
 
 ---
 name: motion-foundation
@@ -323,8 +521,8 @@ Establish a rock-solid, 120fps-capable motion backbone before layering individua
    - Drive compact sticky navbars, logo-to-mark morphs, and hide-on-scroll headers via pure CSS selectors targeting `[data-scrolling-started="true"]` and `[data-scrolling-direction="down"]`.
 
 3. **Framework-Safe Cleanup & Font Refresh**
-   - **React / Next.js:** See [lenis-gsap-react.tsx](./examples/lenis-gsap-react.tsx) — use `useGSAP(..., { scope })` and clean up Lenis on unmount.
-   - **Vanilla / Astro / Static HTML:** See [lenis-gsap-vanilla.js](./examples/lenis-gsap-vanilla.js) — wrap animations in `gsap.context()` and expose a `destroy()` handle for route swaps.
+   - **React / Next.js:** See [lenis-gsap-react.tsx](./examples/lenis-gsap-react.tsx) â€” use `useGSAP(..., { scope })` and clean up Lenis on unmount.
+   - **Vanilla / Astro / Static HTML:** See [lenis-gsap-vanilla.js](./examples/lenis-gsap-vanilla.js) â€” wrap animations in `gsap.context()` and expose a `destroy()` handle for route swaps.
    - Always run `document.fonts.ready.then(() => ScrollTrigger.refresh())` after custom fonts load.
 
 4. **Reduced Motion & Easing Consistency**
@@ -336,8 +534,8 @@ Establish a rock-solid, 120fps-capable motion backbone before layering individua
 - Scrolling inside a modal with `data-lenis-prevent` does not move the background page.
 - Resizing the viewport or toggling `prefers-reduced-motion: reduce` in DevTools leaves zero broken pinned spacers or invisible elements.
 
----
-## SOURCE: kit/skills/physics-sliders-and-marquees/SKILL.md
+
+<!-- SKILL: kit/skills/physics-sliders-and-marquees/SKILL.md -->
 
 ---
 name: physics-sliders-and-marquees
@@ -378,7 +576,7 @@ Why Smooothy stands out:
 - **Radial Card Arc:** Arrange cards around a large off-center circle (`transform-origin: 50% 180%`, evenly distributed `rotate(calc(var(--i) * var(--step)))`) inside a clipped hero stage, rotating the parent container continuously and accelerating with scroll velocity.
 
 ## 4. Infinite 2D Spatial Parallax Wall (Zero-Clone Panning Canvas)
-- Extend frame-rate-independent `damp()` and `symmetricMod(value, base)` into **two axes (`x`, `y`)** over a virtual wrapping tile (`wrapW × wrapH`).
+- Extend frame-rate-independent `damp()` and `symmetricMod(value, base)` into **two axes (`x`, `y`)** over a virtual wrapping tile (`wrapW Ã— wrapH`).
 - Assign each card a depth multiplier (`0.68` background, `1.0` mid, `1.32` foreground) so pointer dragging drifts layers at authentic parallax speeds without cloning DOM nodes.
 - Lock `document.body.classList.add("is-dragging-slider")` (`user-select: none`) during active drags, suppress accidental link clicks after `>8px` movement, and pause RAF offscreen via `IntersectionObserver`.
 
@@ -387,8 +585,8 @@ Why Smooothy stands out:
 - Infinite loop shows zero seam jump at desktop (`1440px`), tablet, and mobile widths.
 - Keyboard arrows (`ArrowLeft` / `ArrowRight`) and visible prev/next controls work for accessibility.
 
----
-## SOURCE: kit/skills/preloaders-and-webgl-spice/SKILL.md
+
+<!-- SKILL: kit/skills/preloaders-and-webgl-spice/SKILL.md -->
 
 ---
 name: preloaders-and-webgl-spice
@@ -402,10 +600,10 @@ description: >-
 
 # Preloaders & Selective WebGL Spice
 
-Use preloaders and WebGL intentionally: Osmo achieves Awwwards SOTD with **0 canvases** on its homepage, while Annnimate and Smooothy use **1–2 focused WebGL canvases** for signature atmosphere and slider velocity distortion.
+Use preloaders and WebGL intentionally: Osmo achieves Awwwards SOTD with **0 canvases** on its homepage, while Annnimate and Smooothy use **1â€“2 focused WebGL canvases** for signature atmosphere and slider velocity distortion.
 
 ## 1. Purposeful Preloader -> Hero Handoff
-- Never show a fake 3-second spinner on fast loads. Gate the preloader on **real readiness** (`Promise.all([document.fonts.ready, heroMediaReady])` with a hard ceiling timeout of `1200ms–1800ms`) and skip it on repeat in-session visits (`sessionStorage.getItem('visited')`) or under `prefers-reduced-motion: reduce`.
+- Never show a fake 3-second spinner on fast loads. Gate the preloader on **real readiness** (`Promise.all([document.fonts.ready, heroMediaReady])` with a hard ceiling timeout of `1200msâ€“1800ms`) and skip it on repeat in-session visits (`sessionStorage.getItem('visited')`) or under `prefers-reduced-motion: reduce`.
 - Coordinate the exit with hero entrance (`[data-load-reveal]`):
   - Preloader progress reaches `100%` -> curtain wipes up (`clip-path: inset(0 0 100% 0)` or `yPercent: -100`, `0.75s`, `expo.inOut`),
   - At `-=0.35s` overlap, launch hero headline `SplitText` mask reveal + media subtle scale settle (`1.06 -> 1`) so the transition feels like one continuous motion.
@@ -428,8 +626,8 @@ Choose the lightest library for the job:
 - GPU memory and event listeners (`resize`, `WebGLRenderer.dispose()` / geometry & texture disposal) clean up cleanly on unmount.
 - Scrolling past a WebGL section pauses its RAF loop when out of view.
 
----
-## SOURCE: kit/skills/scroll-choreography/SKILL.md
+
+<!-- SKILL: kit/skills/scroll-choreography/SKILL.md -->
 
 ---
 name: scroll-choreography
@@ -463,7 +661,7 @@ Choose the lightest primitive that delivers the desired feel: **CSS Scroll-Drive
    - Always pass `invalidateOnRefresh: true` when using function-based end/translation values so responsive resizes recalculate accurately.
 
 2. **Stacked Overlapping Cards**
-   - Use `position: sticky; top: var(--stack-top); z-index: calc(var(--i) + 1);` on each card inside a tall wrapper, and keep every card **100% opaque (`opacity: 1`)** — **never animate `opacity` on overlapping stacked cards**, or receding cards behind them will bleed through the upper card's text!
+   - Use `position: sticky; top: var(--stack-top); z-index: calc(var(--i) + 1);` on each card inside a tall wrapper, and keep every card **100% opaque (`opacity: 1`)** â€” **never animate `opacity` on overlapping stacked cards**, or receding cards behind them will bleed through the upper card's text!
    - Instead, scrub `scale: 0.94`, `yPercent: -3`, and an internal dark scrim overlay (`::after` opacity `0 -> 0.48` via `--dim-opacity`) as the next card enters.
    - Under `prefers-reduced-motion: reduce`, render a clean vertical stack without pinning or scaling.
 
@@ -478,12 +676,12 @@ Choose the lightest primitive that delivers the desired feel: **CSS Scroll-Drive
    - Under `prefers-reduced-motion: reduce`, render all words at full `opacity: 1` immediately.
 
 ## Verification Checklist
-- Check pinned sections on short viewports (`1280×720`) so no headline or CTA clips offscreen.
+- Check pinned sections on short viewports (`1280Ã—720`) so no headline or CTA clips offscreen.
 - Confirm `invalidateOnRefresh: true` handles window resize cleanly without dead whitespace.
 - Confirm progressive enhancement (`@supports (animation-timeline: view())`) when using CSS Scroll-Driven Animations.
 
----
-## SOURCE: kit/skills/scroll-frame-sequences/SKILL.md
+
+<!-- SKILL: kit/skills/scroll-frame-sequences/SKILL.md -->
 
 ---
 name: scroll-frame-sequences
@@ -496,12 +694,12 @@ description: >-
 
 # Scroll-Scrubbed Frame Sequences (Zero-Library Canvas 2D)
 
-Deliver cinema-grade product teardowns, 360° fashion/hardware rotations, and exploded reveals using a single DPR-capped `<canvas>` instead of heavy 3D meshes or janky `<video>.currentTime` scrubbing.
+Deliver cinema-grade product teardowns, 360Â° fashion/hardware rotations, and exploded reveals using a single DPR-capped `<canvas>` instead of heavy 3D meshes or janky `<video>.currentTime` scrubbing.
 
 ## Architecture & Best Practices
 
 1. **Format & Frame Budget:**
-   - Export **AVIF or WebP** frames (`96–240` frames for smooth disassembly/turntable, sized around `1280px–1600px` wide at quality `72–80`).
+   - Export **AVIF or WebP** frames (`96â€“240` frames for smooth disassembly/turntable, sized around `1280pxâ€“1600px` wide at quality `72â€“80`).
    - Paint Frame `0` immediately as a visible hero poster so LCP stays instant while the remaining frames stream in the background.
 
 2. **Progressive Chunked Preloading + Real Progress:**
@@ -524,8 +722,8 @@ Deliver cinema-grade product teardowns, 360° fashion/hardware rotations, and ex
 ## Code Reference
 See [canvas-frame-scrubber.js](./examples/canvas-frame-scrubber.js) for a complete, production-ready DPR-capped frame scrubber with chunked preloading, `cover` math, and hotspot windowing.
 
----
-## SOURCE: kit/skills/section-and-page-transitions/SKILL.md
+
+<!-- SKILL: kit/skills/section-and-page-transitions/SKILL.md -->
 
 ---
 name: section-and-page-transitions
@@ -544,13 +742,13 @@ Avoid jarring white flashes and monotonous single-background pages by treating s
 ## 1. Scroll-Driven Theme Polarity Switching (Osmo Pattern)
 - Tag major page bands with `data-theme-section="light"` or `data-theme-section="dark"` (or brand accents like `"accent"`).
 - Use `ScrollTrigger` (or `IntersectionObserver` centered at the navbar height) to update `data-nav-theme` and `data-page-theme` on `<html>` / `<header>` whenever a band crosses the trigger line.
-- Style navbar text, pill background, and page surface using CSS custom properties keyed off `[data-nav-theme="dark"]` / `[data-page-theme="dark"]` with a `300ms–450ms` `cubic-bezier(0.16, 1, 0.3, 1)` color transition.
+- Style navbar text, pill background, and page surface using CSS custom properties keyed off `[data-nav-theme="dark"]` / `[data-page-theme="dark"]` with a `300msâ€“450ms` `cubic-bezier(0.16, 1, 0.3, 1)` color transition.
 - Reference implementation: [theme-polarity-switch.js](./examples/theme-polarity-switch.js).
 
 ## 2. Cinematic Section Reveals (`clip-path`, Curved Seams & Specular Rims)
 - **Curved Dark-Seam Cut-Ins (Scrolltide Pattern):** Instead of flat horizontal color stripes between bone-light and obsidian-dark bands, float dark chapters inside rounded curved seams (`border-radius: 36px`, subtle horizontal margin) over light bands lined with faint architectural vertical hairlines (`rgba(18, 18, 20, 0.055)`).
 - **1px Top-Edge Specular Rim Highlight:** On dark cards, replace uniform heavy borders with a concentrated `1px` radial top-edge highlight (`linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.55), transparent)`) and a soft radial horizon glow emerging from deep black above footers.
-- **Center-Expand Media Section:** Start a media frame with `clip-path: inset(12% 14% round 24px)` and scrub to `clip-path: inset(0% 0% round 0px)` as it enters the center viewport — zero layout reflow, pure GPU compositing.
+- **Center-Expand Media Section:** Start a media frame with `clip-path: inset(12% 14% round 24px)` and scrub to `clip-path: inset(0% 0% round 0px)` as it enters the center viewport â€” zero layout reflow, pure GPU compositing.
 - **Curtain / Split Reveal:** Pair a solid background mask (`scaleY: 1 -> 0` with `transform-origin: top`) with a subtle `scale: 1.08 -> 1` image settle inside an `overflow: hidden` container.
 
 ## 3. Native View Transitions API (Zero-JS / MPA & SPA)
@@ -568,8 +766,8 @@ Avoid jarring white flashes and monotonous single-background pages by treating s
 - Floating navbar contrast remains WCAG AA readable across every light, dark, and accent section.
 - Navigating back/forward (`popstate`) restores scroll position and leaves zero orphaned `ScrollTrigger` instances.
 
----
-## SOURCE: kit/skills/shader-and-canvas-backgrounds/SKILL.md
+
+<!-- SKILL: kit/skills/shader-and-canvas-backgrounds/SKILL.md -->
 
 ---
 name: shader-and-canvas-backgrounds
@@ -588,14 +786,14 @@ Deliver Scrolltide-grade atmospheric backgrounds with **0 KB of paid libraries**
 ## Six Signature Presets
 
 1. **Dual-Tone Particle Nebula (Canvas 2D):** Warm coral/amber radial bloom on the left + electric cyan bloom on the right over obsidian ink, layered with softly drifting depth-sorted luminous dust that shifts subtly with pointer parallax. See [dual-tone-nebula.js](./examples/dual-tone-nebula.js).
-2. **Fluid Aurora Mesh (Raw WebGL GLSL):** Fullscreen triangle (`gl.TRIANGLES`, 3 vertices — zero vertex buffer boilerplate) evaluating layered organic sine/cosine interference bands mixed with smooth specular highlights. See [glsl-aurora-shader.js](./examples/glsl-aurora-shader.js).
+2. **Fluid Aurora Mesh (Raw WebGL GLSL):** Fullscreen triangle (`gl.TRIANGLES`, 3 vertices â€” zero vertex buffer boilerplate) evaluating layered organic sine/cosine interference bands mixed with smooth specular highlights. See [glsl-aurora-shader.js](./examples/glsl-aurora-shader.js).
 3. **Interactive Halftone Dot Matrix (Canvas 2D):** Calibrated grid of dots whose radius and luminance ripple radially outward from pointer coordinates and scroll velocity.
-4. **Liquid Specular Horizon (Canvas 2D / CSS):** Low-intensity radial horizon glow rising from deep black above footers or dark CTA sections — pairs effortlessly with 1px top-edge specular card rims.
+4. **Liquid Specular Horizon (Canvas 2D / CSS):** Low-intensity radial horizon glow rising from deep black above footers or dark CTA sections â€” pairs effortlessly with 1px top-edge specular card rims.
 5. **Reeded / Fluted Glass Refraction + Clear Cursor Lens (Raw WebGL):** Renders real photography (`TEXTURE_2D`, `UNPACK_FLIP_Y_WEBGL = true`, cover-fit aspect UVs) through breathing vertical fluted ribs with subtle R/G/B chromatic split, opening a crisp undistorted circular lens around the pointer (gently wandering when idle). See [reeded-glass-lens.js](./examples/reeded-glass-lens.js).
-6. **1-Bit Ordered 4×4 Bayer Dither (Canvas 2D):** Renders a shaded low-resolution morphing 3D sphere/torus offscreen (`width / 4 × height / 4`, drawn back with `imageSmoothingEnabled = false`) and thresholds pixels through a 4×4 Bayer matrix into crisp high-contrast 1-bit palette tones.
+6. **1-Bit Ordered 4Ã—4 Bayer Dither (Canvas 2D):** Renders a shaded low-resolution morphing 3D sphere/torus offscreen (`width / 4 Ã— height / 4`, drawn back with `imageSmoothingEnabled = false`) and thresholds pixels through a 4Ã—4 Bayer matrix into crisp high-contrast 1-bit palette tones.
 
 ## Non-Negotiable Performance & A11y Guardrails
-1. **DPR Cap:** Clamp `Math.min(window.devicePixelRatio || 1, 1.75)` (use `<= 1.5` for fullscreen fragment shaders) so 4K/Retina laptops stay at 60–120fps.
+1. **DPR Cap:** Clamp `Math.min(window.devicePixelRatio || 1, 1.75)` (use `<= 1.5` for fullscreen fragment shaders) so 4K/Retina laptops stay at 60â€“120fps.
 2. **Auto-Pause Offscreen:** Attach an `IntersectionObserver` to the `<canvas>` container AND listen to `document.visibilitychange`. Never spin `requestAnimationFrame` when the canvas is scrolled out of view.
 3. **Frame-Rate-Independent Time:** Advance `uTime` via clamped `deltaTime` (`Math.min(dt, 0.05)`) rather than incrementing by a constant per frame.
 4. **Reduced Motion:** Under `(prefers-reduced-motion: reduce)`, render **one crisp static frame** and stop the RAF loop immediately.
@@ -606,8 +804,8 @@ Deliver Scrolltide-grade atmospheric backgrounds with **0 KB of paid libraries**
 - Text over the canvas keeps WCAG AA contrast (`>= 4.5:1`) via subtle readability scrims.
 - Resizing the viewport cleanly updates `canvas.width`, `canvas.height`, and `gl.viewport(...)` without stretching.
 
----
-## SOURCE: kit/skills/tactile-themes-and-masks/SKILL.md
+
+<!-- SKILL: kit/skills/tactile-themes-and-masks/SKILL.md -->
 
 ---
 name: tactile-themes-and-masks
@@ -623,7 +821,7 @@ Build signature, tactile, zero-cost themes inspired by physical craft (12" vinyl
 - **Two perpendicular faces:**
   - **Spine face** sits front-facing at `translateZ(depth / 2)` for unselected records.
   - **Cover face** sits perpendicular at `rotateY(90deg) translateZ(spineWidth / 2)` so rotating the active sleeve `rotateY(-86deg)` swings the artwork cleanly toward the viewer with a `-1.5deg` to `-2.5deg` editorial tilt.
-- **Pull-out Vinyl Disc:** Place a glossy radial-groove disc inside the sleeve (`z-index: -1`) that slides horizontally out (`translateX(36%)`) and spins gently (`33⅓ RPM` ≈ `18s` linear infinite) only on `.is-active`, paused under `prefers-reduced-motion: reduce`.
+- **Pull-out Vinyl Disc:** Place a glossy radial-groove disc inside the sleeve (`z-index: -1`) that slides horizontally out (`translateX(36%)`) and spins gently (`33â…“ RPM` â‰ˆ `18s` linear infinite) only on `.is-active`, paused under `prefers-reduced-motion: reduce`.
 - **Sliding Tab Indicator:** Use ONE shared indicator pill under genre/era filter tabs moving strictly via `transform: translate3d(x, 0, 0)` and `width` transitions.
 
 ## 2. Organic SVG Ink-Bleed Displacement Reveal
@@ -648,13 +846,13 @@ Replace rigid box fades on archival modal covers with organic liquid ink expansi
   <image href="./cover.jpg" width="400" height="400" mask="url(#ink-mask)" />
 </svg>
 ```
-- Animate circle `attr: { r: 190..220 }` with staggered `power3.out` (`0.85–1.0s`).
+- Animate circle `attr: { r: 190..220 }` with staggered `power3.out` (`0.85â€“1.0s`).
 - Under `prefers-reduced-motion: reduce`, set final `r` immediately with no turbulence expansion.
 
-## 3. Rising Steam & Infusion Bloom → SVG Steep Ring → Shoji Shutter Reveal
+## 3. Rising Steam & Infusion Bloom â†’ SVG Steep Ring â†’ Shoji Shutter Reveal
 - **DPR-Capped Canvas 2D:** Cap `devicePixelRatio` at `2`, pause offscreen with `IntersectionObserver`. Draw multi-harmonic curling silk steam plumes rising over pale celadon water (`Stage 01`), morphing into radial amber-jade convection blooms with drifting sculpted Bezier tea leaves (`Stage 02`).
 - **Animated SVG Steep Timer Ring:** Bind `stroke-dashoffset` directly to sequence progress (`circumference * (1 - pct)`) paired with frosted botanical telemetry cards (`Stage 03`).
-- **Shoji Double-Shutter Reveal:** Unveil the interactive 2-column tasting atelier from center outward via `clip-path: inset(0% 50% 0% 50%)` → `inset(0% 0% 0% 0%)` (`Stage 04`).
+- **Shoji Double-Shutter Reveal:** Unveil the interactive 2-column tasting atelier from center outward via `clip-path: inset(0% 50% 0% 50%)` â†’ `inset(0% 0% 0% 0%)` (`Stage 04`).
 - **GPU Aroma Meters:** Animate tasting bars (`Umami`, `Floral`, `Body`) strictly via `transform: scaleX(...)` with `transform-origin: left center` and a live brewed liquor color swatch (`--tea-liquor`).
 
 ## 4. Compact Interactive Hero Concepts
@@ -665,5 +863,4 @@ Replace rigid box fades on archival modal covers with organic liquid ink expansi
 ## Checklist
 - GPU-only transforms (`translate3d`, `scale`, `rotate`, `clip-path`, `opacity`).
 - Keyboard (`ArrowLeft`/`ArrowRight`/`Escape`) and ARIA tab/dialog support on shelves & sheets.
-- Respect `prefers-reduced-motion: reduce` and touch viewports (`390×844` zero overflow).
-
+- Respect `prefers-reduced-motion: reduce` and touch viewports (`390Ã—844` zero overflow).

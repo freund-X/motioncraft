@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALOIS CALIBER — Horology &amp; Precision Escapement | Motion Craft Template</title>
+  <meta name="description" content="Swiss editorial horology template with a real-time 28,800 vph escapement ticker, circular optical watchmaker's loupe magnifier over a macro titanium movement, and 5-layer exploded caliber axis slider." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/templates/valois-caliber/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="../../llms.txt" title="Motion Craft LLM Index" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_shared/template-bar.css" />
+  <style>
+    :root {
+      --bg: #f4f2ed;
+      --paper: #faf9f6;
+      --ink: #1c1b19;
+      --muted: #6d685f;
+      --vermilion: #d94e28;
+      --rule: rgba(28, 27, 25, 0.14);
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+    /* Header */
+    .vc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px clamp(18px, 4vw, 44px);
+      background: rgba(244, 242, 237, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .vc-brand { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: 0.04em; line-height: 1; }
+    .vc-ticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .vc-beat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermilion);
+    }
+
+    /* Hero with Macro Movement + Optical Loupe */
+    .vc-hero {
+      padding: clamp(28px, 4vw, 52px) 0 clamp(50px, 7vw, 84px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .vc-hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(26px, 4vw, 52px);
+      align-items: center;
+    }
+    .vc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 14px;
+    }
+    .vc-hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.4vw, 5.6rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+    }
+    .vc-hero h1 em { font-style: italic; color: var(--vermilion); }
+    .vc-lead {
+      margin: 18px 0 26px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.62;
+      max-width: 44ch;
+    }
+    .vc-specs-mini {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      gap: 14px;
+    }
+    .vc-specs-mini strong { display: block; font-family: var(--font-display); font-size: 1.85rem; font-weight: 400; line-height: 1.05; }
+    .vc-specs-mini span { display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+    /* Optical Loupe Stage */
+    .loupe-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: #ece9e2;
+      aspect-ratio: 16 / 10;
+      cursor: crosshair;
+      box-shadow: 0 24px 60px rgba(28, 27, 25, 0.12);
+    }
+    .loupe-base, .loupe-zoom {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .loupe-zoom {
+      transform: scale(1.65);
+      transform-origin: var(--lx, 50%) var(--ly, 50%);
+      clip-path: circle(0px at var(--lx, 50%) var(--ly, 50%));
+      filter: contrast(1.08) saturate(1.12);
+      transition: clip-path 260ms var(--ease);
+      pointer-events: none;
+    }
+    .loupe-frame:hover .loupe-zoom,
+    .loupe-frame.is-loupe-on .loupe-zoom {
+      clip-path: circle(96px at var(--lx, 50%) var(--ly, 50%));
+    }
+    .loupe-ring {
+      position: absolute;
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      border: 1.5px solid var(--vermilion);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.65) inset, 0 14px 36px rgba(0,0,0,0.22);
+      left: var(--lx, 50%);
+      top: var(--ly, 50%);
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms var(--ease);
+    }
+    .loupe-frame:hover .loupe-ring,
+    .loupe-frame.is-loupe-on .loupe-ring {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .loupe-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(244, 242, 237, 0.88);
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    /* Exploded Caliber 5-Layer Axis Band */
+    .explode-band {
+      padding: clamp(56px, 8vw, 98px) 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .explode-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .explode-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.02;
+    }
+    .explode-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+    .explode-control input { width: 180px; accent-color: var(--vermilion); cursor: pointer; }
+
+    .explode-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .stack-stage {
+      position: relative;
+      height: clamp(320px, 38vw, 440px);
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 48%, #f8f7f3, #e7e3da);
+      border: 1px solid var(--rule);
+      perspective: 1400px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .cal-layer {
+      position: absolute;
+      width: clamp(190px, 24vw, 250px);
+      height: clamp(190px, 24vw, 250px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(28, 27, 25, 0.28);
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      transition: transform 420ms var(--ease), border-color 220ms ease;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink);
+      background: rgba(250, 249, 246, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .cal-layer.is-focus { border-color: var(--vermilion); border-width: 2px; }
+    .layer-list { display: flex; flex-direction: column; gap: 8px; }
+    .layer-btn {
+      appearance: none;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 200ms ease;
+    }
+    .layer-btn strong { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; }
+    .layer-btn span { font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted); }
+    .layer-btn.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .layer-btn.is-active span { color: var(--vermilion); }
+
+    /* Spec Ledger */
+    .ledger-band { padding: clamp(50px, 7vw, 88px) 0 96px; }
+    .ledger-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .ledger-tab {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ledger-tab.is-active { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+    .ledger-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ledger-cell { background: var(--paper); padding: 22px; }
+    .ledger-cell small { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .ledger-cell strong { display: block; margin-top: 8px; font-family: var(--font-display); font-size: 1.65rem; font-weight: 400; }
+
+    @media (max-width: 900px) {
+      .vc-hero-grid, .explode-grid, .ledger-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .vc-ticker span.hide-sm { display: none; }
+      .vc-specs-mini { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .vc-specs-mini strong { font-size: 1.45rem; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "lenis": "https://esm.sh/lenis@1.3.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="vc-nav">
+    <div class="vc-brand">VALOIS CALIBER</div>
+    <div class="vc-ticker">
+      <span class="vc-beat-dot" id="beat-dot" aria-hidden="true"></span>
+      <span>28,800 VPH</span>
+      <span class="hide-sm">· 4 HZ · ±0.4 S/DAY</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="vc-hero">
+      <div class="container">
+        <div class="vc-hero-grid">
+          <div>
+            <span class="vc-eyebrow">Manufacture Reference VC-09</span>
+            <h1>Engineered to <em>four tenths</em> of a second.</h1>
+            <p class="vc-lead">
+              A brushed Grade 5 titanium skeleton caliber regulated across six positions. Pass the pointer over the movement plate to inspect beveled bridges and ruby bearings through an optical watchmaker’s loupe.
+            </p>
+            <div class="vc-specs-mini">
+              <div><strong>312</strong><span>Components</span></div>
+              <div><strong>72h</strong><span>Power Reserve</span></div>
+              <div><strong>34</strong><span>Ruby Jewels</span></div>
+            </div>
+          </div>
+
+          <figure class="loupe-frame" id="loupe-frame" style="margin:0;">
+            <img class="loupe-base" src="../../assets/images/tpl-valois-caliber.jpg" alt="Macro studio photograph of brushed titanium skeleton mechanical watch movement with ruby bearings and vermilion seconds hand" />
+            <img class="loupe-zoom" src="../../assets/images/tpl-valois-caliber.jpg" alt="" aria-hidden="true" />
+            <div class="loupe-ring" aria-hidden="true"></div>
+            <figcaption class="loupe-caption">HOVER TO INSPECT · 1.65× OPTICAL LOUPE</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="explode-band">
+      <div class="container">
+        <div class="explode-head">
+          <div>
+            <span class="vc-eyebrow">Architecture · Z-Axis Separation</span>
+            <h2>Five coaxial assemblies</h2>
+          </div>
+          <div class="explode-control">
+            <label for="explode-slider">Explode Axis <strong id="explode-val">52%</strong></label>
+            <input id="explode-slider" type="range" min="0" max="100" value="52" />
+          </div>
+        </div>
+
+        <div class="explode-grid">
+          <div class="stack-stage" id="stack-stage" aria-label="Exploded mechanical watch layers"></div>
+          <div class="layer-list" id="layer-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger-band">
+      <div class="container">
+        <span class="vc-eyebrow">Technical Dossier</span>
+        <div class="ledger-tabs" role="tablist" aria-label="Specification chapters">
+          <button type="button" class="ledger-tab is-active" data-tab="escapement">Escapement</button>
+          <button type="button" class="ledger-tab" data-tab="chronometry">Chronometry</button>
+          <button type="button" class="ledger-tab" data-tab="case">Case Architecture</button>
+        </div>
+        <div class="ledger-panel" id="ledger-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import gsap from "gsap";
+    import Lenis from "lenis";
+    import { initTemplateBar } from "../_shared/template-bar.js";
+
+    const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initTemplateBar({ slug: "valois-caliber", title: "VALOIS CALIBER — Horology & Escapement", theme: "light", skill: "tactile-themes-and-masks" });
+
+    if (!prefersReduced()) {
+      const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // 8 Hz escapement beat dot pulse
+    const beatDot = document.getElementById("beat-dot");
+    if (!prefersReduced()) {
+      gsap.to(beatDot, { scale: 1.5, opacity: 0.5, duration: 0.125, yoyo: true, repeat: -1, ease: "power2.inOut" });
+    }
+
+    // Optical Watchmaker's Loupe (smooth quickTo coordinates)
+    const loupe = document.getElementById("loupe-frame");
+    const setLx = gsap.quickTo({ x: 50 }, "x", { duration: 0.18, ease: "power3.out", onUpdate: function() { loupe.style.setProperty("--lx", `${this.targets()[0].x.toFixed(1)}%`); } });
+    const setLy = gsap.quickTo({ y: 50 }, "y", { duration: 0.18, ease: "power3.out", onUpdate: function() { loupe.style.setProperty("--ly", `${this.targets()[0].y.toFixed(1)}%`); } });
+    loupe.addEventListener("pointermove", (e) => {
+      const r = loupe.getBoundingClientRect();
+      setLx(((e.clientX - r.left) / r.width) * 100);
+      setLy(((e.clientY - r.top) / r.height) * 100);
+    });
+    loupe.addEventListener("click", () => loupe.classList.toggle("is-loupe-on"));
+
+    // 5-Layer Exploded Caliber Rig
+    const LAYERS = [
+      { id: "crystal", name: "Sapphire Crystal Bezel", spec: "1.9mm · Anti-reflective dome", svg: `<circle cx="100" cy="100" r="88" fill="none" stroke="#1c1b19" stroke-width="1.2" stroke-dasharray="4 3"/>` },
+      { id: "dial", name: "Sector Guilloché Chapter", spec: "Vermilion sweep hand · 60 ticks", svg: `<circle cx="100" cy="100" r="78" fill="none" stroke="#1c1b19" stroke-width="1"/><line x1="100" y1="100" x2="100" y2="28" stroke="#d94e28" stroke-width="2.4"/>` },
+      { id: "balance", name: "Skeletonized Balance Bridge", spec: "Grade 5 titanium · 28,800 vph", svg: `<circle cx="100" cy="100" r="64" fill="none" stroke="#6d685f" stroke-width="1.5"/><circle cx="100" cy="100" r="10" fill="#d94e28"/>` },
+      { id: "barrels", name: "Twin Mainspring Barrels", spec: "Series-coupled · 72h reserve", svg: `<circle cx="72" cy="100" r="28" fill="none" stroke="#1c1b19" stroke-width="1.4"/><circle cx="128" cy="100" r="28" fill="none" stroke="#1c1b19" stroke-width="1.4"/>` },
+      { id: "caseback", name: "Exhibition Titanium Caseback", spec: "39.5mm · 9.2mm profile · 5 ATM", svg: `<circle cx="100" cy="100" r="84" fill="none" stroke="#1c1b19" stroke-width="3"/><circle cx="100" cy="100" r="56" fill="none" stroke="#b38a5c" stroke-width="1"/>` },
+    ];
+
+    const stackStage = document.getElementById("stack-stage");
+    const layerList = document.getElementById("layer-list");
+    let explodePct = 0.52, focusIdx = 2;
+
+    const layerEls = LAYERS.map((l, i) => {
+      const el = document.createElement("div");
+      el.className = "cal-layer";
+      el.innerHTML = `<svg viewBox="0 0 200 200" style="width:88%;height:88%;position:absolute;">${l.svg}</svg><span style="position:relative;top:40%;background:var(--bg);padding:2px 6px;border-radius:4px;font-size:0.56rem;">0${i + 1}</span>`;
+      stackStage.appendChild(el);
+      return el;
+    });
+
+    const btnEls = LAYERS.map((l, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "layer-btn";
+      b.innerHTML = `<div><strong>${l.name}</strong><br/><span>${l.spec}</span></div><span>0${i + 1}</span>`;
+      b.addEventListener("click", () => { focusIdx = i; renderLayers(); });
+      layerList.appendChild(b);
+      return b;
+    });
+
+    const renderLayers = () => {
+      const spread = explodePct * 44;
+      layerEls.forEach((el, i) => {
+        const offset = (2 - i) * spread;
+        el.style.transform = `translate3d(0, ${-offset}px, 0) rotateX(58deg) rotateZ(${explodePct * (i - 2) * 4}deg) scale(${i === focusIdx ? 1.06 : 1})`;
+        el.classList.toggle("is-focus", i === focusIdx);
+        el.style.zIndex = String(10 - i);
+      });
+      btnEls.forEach((b, i) => b.classList.toggle("is-active", i === focusIdx));
+    };
+
+    const explodeSlider = document.getElementById("explode-slider");
+    explodeSlider.addEventListener("input", () => {
+      explodePct = Number(explodeSlider.value) / 100;
+      document.getElementById("explode-val").textContent = `${explodeSlider.value}%`;
+      renderLayers();
+    });
+    renderLayers();
+
+    // Spec Ledger tabs
+    const SPECS = {
+      escapement: [["Balance Frequency", "28,800 vph (4 Hz)"], ["Hairspring", "Free-sprung silicon"], ["Pallet Stones", "Synthetic ruby"]],
+      chronometry: [["Daily Rate", "−0.2 to +0.4 s/day"], ["Tested Positions", "Six (ISO 3159)"], ["Isochronism", "72 hours flat torque"]],
+      case: [["Material", "Grade 5 Brushed Ti"], ["Dimensions", "39.5 × 9.2 mm"], ["Water Resistance", "50 m / 5 ATM"]],
+    };
+    const panel = document.getElementById("ledger-panel");
+    const showTab = (key) => {
+      panel.innerHTML = SPECS[key].map(([k, v]) => `<div class="ledger-cell"><small>${k}</small><strong>${v}</strong></div>`).join("");
+      document.querySelectorAll(".ledger-tab").forEach((t) => t.classList.toggle("is-active", t.dataset.tab === key));
+    };
+    document.querySelectorAll(".ledger-tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+    showTab("escapement");
+  </script>
+</body>
+</html>

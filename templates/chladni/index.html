@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHLADNI — Spatial Acoustics &amp; Resonance Lab | Motion Craft Template</title>
+  <meta name="description" content="Dark brutalist-tech spatial acoustics lab featuring a real-time WebGL2/GLSL Chladni nodal-line eigenfunction plate (with Canvas 2D fallback), harmonic presets, Web Audio sine synthesizer, and phase-aligned 1px architectural grid." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/templates/chladni/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="../../llms.txt" title="Motion Craft LLM Index" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_shared/template-bar.css" />
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #0f1116;
+      --bone: #f3efe6;
+      --muted: rgba(243, 239, 230, 0.58);
+      --amber: #f2a93b;
+      --line: rgba(243, 239, 230, 0.11);
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--bone);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+    .ch-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px clamp(18px, 4vw, 44px);
+      background: rgba(9, 10, 13, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .ch-brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.14em; }
+    .ch-audio-btn {
+      appearance: none;
+      border: 1px solid rgba(242, 169, 59, 0.45);
+      background: rgba(242, 169, 59, 0.1);
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ch-audio-btn.is-on { background: var(--amber); color: #090a0d; font-weight: 600; }
+
+    .ch-hero {
+      padding: clamp(28px, 4vw, 48px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ch-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(22px, 4vw, 44px);
+      align-items: center;
+    }
+    .ch-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .ch-hero h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.01;
+      letter-spacing: -0.035em;
+    }
+    .ch-hero p {
+      margin: 14px 0 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      max-width: 44ch;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      appearance: none;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--bone);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+    .preset-btn:hover { border-color: rgba(242, 169, 59, 0.48); }
+    .preset-btn.is-active { background: var(--amber); color: #090a0d; border-color: var(--amber); font-weight: 600; }
+
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+    }
+    .sliders label { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--muted); }
+    .sliders input { width: 100%; accent-color: var(--amber); cursor: pointer; }
+
+    /* WebGL2 Chladni Plate */
+    .plate-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: #050608;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    #chladni-canvas { width: 100%; height: 100%; display: block; }
+    .plate-hud {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: rgba(243, 239, 230, 0.78);
+      pointer-events: none;
+    }
+    .plate-hud span {
+      padding: 4px 9px;
+      background: rgba(9, 10, 13, 0.78);
+      border: 1px solid var(--line);
+    }
+
+    /* Phase-Aligned 1px Architectural Grid */
+    .chamber-band { padding: clamp(48px, 7vw, 84px) 0 96px; }
+    .chamber-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .phase-bar {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      height: 2px;
+      width: 25%;
+      background: var(--amber);
+      box-shadow: 0 0 14px rgba(242, 169, 59, 0.7);
+      pointer-events: none;
+    }
+    .chamber-card {
+      padding: 26px 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background-color 220ms ease;
+    }
+    .chamber-card:hover { background: #14171f; }
+    .chamber-card small { font-family: var(--font-mono); font-size: 0.62rem; color: var(--amber); letter-spacing: 0.08em; }
+    .chamber-card h3 { margin: 12px 0 6px; font-size: 1.25rem; font-weight: 600; }
+    .chamber-card p { margin: 0; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 960px) {
+      .ch-grid { grid-template-columns: 1fr; }
+      .chamber-grid { grid-template-columns: repeat(2, 1fr); }
+      .phase-bar { display: none; }
+    }
+    @media (max-width: 560px) {
+      .chamber-grid, .sliders, .preset-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="ch-nav">
+    <div class="ch-brand">CHLADNI</div>
+    <button type="button" class="ch-audio-btn" id="audio-btn" aria-pressed="false">♪ Resonance Tone: OFF</button>
+  </header>
+
+  <main>
+    <section class="ch-hero">
+      <div class="container">
+        <div class="ch-grid">
+          <div>
+            <span class="ch-eyebrow">Eigenfunction Acoustic Lab</span>
+            <h1>Standing waves carved in brass &amp; light.</h1>
+            <p>
+              Real-time nodal-line simulation evaluating <code>cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0</code> directly on the GPU via WebGL2 GLSL with exponential mode damping.
+            </p>
+            <div class="preset-grid" id="preset-grid">
+              <button type="button" class="preset-btn is-active" data-n="2" data-m="5" data-hz="256">I · 256 Hz (2, 5)</button>
+              <button type="button" class="preset-btn" data-n="3" data-m="7" data-hz="432">II · 432 Hz (3, 7)</button>
+              <button type="button" class="preset-btn" data-n="5" data-m="8" data-hz="618">III · 618 Hz (5, 8)</button>
+              <button type="button" class="preset-btn" data-n="4" data-m="9" data-hz="880">IV · 880 Hz (4, 9)</button>
+            </div>
+            <div class="sliders">
+              <div><label for="s-n">Mode N <b id="v-n">2.0</b></label><input id="s-n" type="range" min="1" max="9" step="0.1" value="2" /></div>
+              <div><label for="s-m">Mode M <b id="v-m">5.0</b></label><input id="s-m" type="range" min="2" max="11" step="0.1" value="5" /></div>
+              <div><label for="s-d">Sharpness <b id="v-d">0.08</b></label><input id="s-d" type="range" min="0.03" max="0.18" step="0.01" value="0.08" /></div>
+            </div>
+          </div>
+
+          <div class="plate-card" id="plate-card">
+            <canvas id="chladni-canvas"></canvas>
+            <div class="plate-hud">
+              <span id="hud-mode">MODE (2.0, 5.0) · 256 HZ</span>
+              <span id="hud-engine">WEBGL2 GLSL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chamber-band">
+      <div class="container">
+        <span class="ch-eyebrow">Hover Any Chamber to Shift Harmonic Resonance</span>
+        <div class="chamber-grid" id="chamber-grid">
+          <div class="phase-bar" id="phase-bar" aria-hidden="true"></div>
+          <article class="chamber-card" data-n="2" data-m="5" data-hz="256"><small>01 · ANECHOIC</small><h3>Sub-Bass Well</h3><p>RT60 0.08s · Mode (2, 5) low-node calibration chamber.</p></article>
+          <article class="chamber-card" data-n="3" data-m="7" data-hz="432"><small>02 · BRASS PLATE</small><h3>Symmetry Field</h3><p>Mode (3, 7) radial harmonic nodal rings at 432 Hz.</p></article>
+          <article class="chamber-card" data-n="5" data-m="8" data-hz="618"><small>03 · DIFFUSER</small><h3>QRD Array</h3><p>Mode (5, 8) spatial dispersion for listening rooms.</p></article>
+          <article class="chamber-card" data-n="4" data-m="9" data-hz="880"><small>04 · TWEETER</small><h3>Ribbed Ribbon</h3><p>Mode (4, 9) high-order shimmer node verification.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import gsap from "gsap";
+    import { initTemplateBar } from "../_shared/template-bar.js";
+
+    const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initTemplateBar({ slug: "chladni", title: "CHLADNI — Spatial Acoustics & Resonance Lab", theme: "dark", skill: "shader-and-canvas-backgrounds" });
+
+    const canvas = document.getElementById("chladni-canvas");
+    const plateCard = document.getElementById("plate-card");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let targetN = 2, targetM = 5, targetD = 0.08, curN = 2, curM = 5, curD = 0.08, curHz = 256;
+    let visible = true, raf = null, elapsed = 0;
+
+    // WebGL2 GLSL setup with graceful Canvas 2D fallback
+    let gl = null, prog = null, uRes, uTime, uN, uM, uD;
+    let ctx2d = null;
+    try {
+      gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "low-power" });
+      if (gl) {
+        const vs = `#version 300 es\nin vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+        const fs = `#version 300 es
+          precision highp float;
+          uniform vec2 u_res;
+          uniform float u_time, u_n, u_m, u_d;
+          out vec4 outColor;
+          void main() {
+            vec2 uv = (gl_FragCoord.xy / u_res) * 2.0 - 1.0;
+            uv.x *= u_res.x / max(u_res.y, 1.0);
+            vec2 p = uv * 1.15;
+            float pi = 3.14159265;
+            float wobble = sin(u_time * 0.65) * 0.14;
+            float n = u_n + wobble;
+            float m = u_m - wobble * 0.7;
+            float v = cos(n * pi * p.x) * cos(m * pi * p.y) - cos(m * pi * p.x) * cos(n * pi * p.y);
+            float line = smoothstep(u_d, 0.0, abs(v));
+            float halo = exp(-abs(v) * 4.5);
+            float grain = fract(sin(dot(gl_FragCoord.xy + u_time, vec2(12.9898, 78.233))) * 43758.5453);
+            vec3 bg = vec3(0.035, 0.039, 0.051);
+            vec3 amber = vec3(0.95, 0.66, 0.23);
+            vec3 cream = vec3(0.98, 0.94, 0.84);
+            float vig = smoothstep(1.9, 0.35, length(uv));
+            vec3 col = bg + amber * halo * 0.42 * vig + mix(amber, cream, line) * line * (0.85 + 0.15 * grain) * vig;
+            outColor = vec4(col, 1.0);
+          }`;
+        const compile = (type, src) => {
+          const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+          return s;
+        };
+        prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link failed");
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "a_pos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        uRes = gl.getUniformLocation(prog, "u_res");
+        uTime = gl.getUniformLocation(prog, "u_time");
+        uN = gl.getUniformLocation(prog, "u_n");
+        uM = gl.getUniformLocation(prog, "u_m");
+        uD = gl.getUniformLocation(prog, "u_d");
+      }
+    } catch {
+      gl = null;
+    }
+
+    if (!gl) {
+      ctx2d = canvas.getContext("2d");
+      document.getElementById("hud-engine").textContent = "CANVAS 2D FALLBACK";
+    }
+
+    const resize = () => {
+      const r = plateCard.getBoundingClientRect();
+      canvas.width = Math.max(2, Math.round(r.width * dpr));
+      canvas.height = Math.max(2, Math.round(r.height * dpr));
+      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+
+    const draw2dFallback = () => {
+      const w = canvas.width, h = canvas.height;
+      ctx2d.fillStyle = "#090a0d"; ctx2d.fillRect(0, 0, w, h);
+      const step = Math.max(4, Math.round(6 * dpr));
+      ctx2d.fillStyle = "#f2a93b";
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          const px = ((x / w) * 2 - 1) * 1.1, py = ((y / h) * 2 - 1) * 1.1;
+          const v = Math.cos(curN * Math.PI * px) * Math.cos(curM * Math.PI * py) - Math.cos(curM * Math.PI * px) * Math.cos(curN * Math.PI * py);
+          if (Math.abs(v) < curD * 1.6) {
+            ctx2d.globalAlpha = Math.max(0.15, 1 - Math.abs(v) / (curD * 1.6));
+            ctx2d.fillRect(x, y, step * 0.7, step * 0.7);
+          }
+        }
+      }
+      ctx2d.globalAlpha = 1;
+    };
+
+    let audioCtx = null, osc = null, gain = null, audioOn = false;
+    const setMode = (n, m, hz) => {
+      targetN = n; targetM = m; curHz = hz || Math.round(160 + (n + m) * 44);
+      document.getElementById("s-n").value = String(n);
+      document.getElementById("s-m").value = String(m);
+      document.getElementById("v-n").textContent = n.toFixed(1);
+      document.getElementById("v-m").textContent = m.toFixed(1);
+      document.getElementById("hud-mode").textContent = `MODE (${n.toFixed(1)}, ${m.toFixed(1)}) · ${curHz} HZ`;
+      if (audioOn && osc && audioCtx) osc.frequency.setTargetAtTime(curHz, audioCtx.currentTime, 0.08);
+    };
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      setMode(Number(btn.dataset.n), Number(btn.dataset.m), Number(btn.dataset.hz));
+    }));
+    document.getElementById("s-n").addEventListener("input", (e) => setMode(Number(e.target.value), targetM));
+    document.getElementById("s-m").addEventListener("input", (e) => setMode(targetN, Number(e.target.value)));
+    document.getElementById("s-d").addEventListener("input", (e) => { targetD = Number(e.target.value); document.getElementById("v-d").textContent = targetD.toFixed(2); });
+
+    // Phase-aligned indicator across 1px grid
+    const grid = document.getElementById("chamber-grid");
+    const phaseBar = document.getElementById("phase-bar");
+    const movePhase = gsap.quickTo(phaseBar, "x", { duration: 0.36, ease: "power3.out" });
+    document.querySelectorAll(".chamber-card").forEach((card) => {
+      const trigger = () => {
+        const gr = grid.getBoundingClientRect(), cr = card.getBoundingClientRect();
+        movePhase(cr.left - gr.left);
+        setMode(Number(card.dataset.n), Number(card.dataset.m), Number(card.dataset.hz));
+      };
+      card.addEventListener("pointerenter", trigger);
+      card.addEventListener("click", trigger);
+    });
+
+    // Optional Web Audio harmonic tone
+    const audioBtn = document.getElementById("audio-btn");
+    audioBtn.addEventListener("click", () => {
+      if (audioOn) {
+        audioOn = false; audioBtn.classList.remove("is-on"); audioBtn.setAttribute("aria-pressed", "false"); audioBtn.textContent = "♪ Resonance Tone: OFF";
+        if (gain && audioCtx) { gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.06); const old = audioCtx; audioCtx = null; setTimeout(() => old.close?.().catch(() => {}), 250); }
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      audioCtx = new AC(); osc = audioCtx.createOscillator(); gain = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = curHz;
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.25);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start();
+      audioOn = true; audioBtn.classList.add("is-on"); audioBtn.setAttribute("aria-pressed", "true"); audioBtn.textContent = "♪ Resonance Tone: ON";
+    });
+
+    let last = performance.now();
+    const render = (now) => {
+      if (!visible) { raf = null; return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!prefersReduced()) elapsed += dt;
+      const alpha = 1 - Math.exp(-5.5 * dt);
+      curN += (targetN - curN) * alpha;
+      curM += (targetM - curM) * alpha;
+      curD += (targetD - curD) * alpha;
+      if (gl) {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, elapsed);
+        gl.uniform1f(uN, curN);
+        gl.uniform1f(uM, curM);
+        gl.uniform1f(uD, curD);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      } else draw2dFallback();
+      raf = requestAnimationFrame(render);
+    };
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(render); } }).observe(plateCard);
+    window.addEventListener("resize", resize);
+    resize();
+    raf = requestAnimationFrame(render);
+  </script>
+</body>
+</html>

@@ -2030,6 +2030,107 @@ function initSpatialLab() {
   initArcAndExplodeLab();
 }
 
+/* ============================================================================
+   7D. TEMPLATES-FIRST GALLERY (Filter + Live Search + Prompt Copy/Inspect)
+   ============================================================================ */
+function initTemplatesGallery() {
+  const grid = document.getElementById("templates-grid");
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll("[data-tpl-card]"));
+  const filterBtns = Array.from(document.querySelectorAll("[data-tpl-filter]"));
+  const searchInput = document.getElementById("template-search");
+  const countEl = document.getElementById("template-count");
+  const dialog = document.getElementById("recipe-dialog");
+  const promptCache = new Map();
+
+  let activeCat = "all";
+
+  const applyFilter = () => {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const catMatch = activeCat === "all" || card.dataset.category === activeCat;
+      const hay = `${card.dataset.search || ""} ${card.textContent || ""}`.toLowerCase();
+      const qMatch = !q || hay.includes(q);
+      const show = catMatch && qMatch;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    if (countEl) countEl.textContent = `${shown} shown`;
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.tplFilter || "all";
+      filterBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput?.addEventListener("input", applyFilter);
+
+  const loadTemplatePrompt = async (slug) => {
+    if (promptCache.has(slug)) return promptCache.get(slug);
+    try {
+      const res = await fetch(`./templates/${slug}/PROMPT.md`, { cache: "no-store" });
+      if (res.ok) {
+        const text = await res.text();
+        promptCache.set(slug, text);
+        return text;
+      }
+    } catch {}
+    return `See ./templates/${slug}/PROMPT.md for the full Motion Craft prompt.`;
+  };
+
+  grid.querySelectorAll("[data-copy-tpl]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const slug = btn.dataset.copyTpl;
+      const text = await loadTemplatePrompt(slug);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Copied ${slug} AI prompt!`);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(`Copied ${slug} AI prompt!`);
+      }
+    });
+  });
+
+  grid.querySelectorAll("[data-inspect-tpl]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const slug = btn.dataset.inspectTpl;
+      const text = await loadTemplatePrompt(slug);
+      if (!dialog) return;
+      const badge = document.getElementById("recipe-dialog-badge");
+      const title = document.getElementById("recipe-dialog-title");
+      const notes = document.getElementById("recipe-dialog-notes");
+      const code = document.getElementById("recipe-dialog-code");
+      const copyBtn = document.getElementById("copy-recipe-code-btn");
+      if (badge) badge.textContent = `TEMPLATE · ${slug.toUpperCase()}`;
+      if (title) title.textContent = `${slug} — Universal AI Prompt`;
+      if (notes) notes.textContent = `Direct recreation & remix prompt loaded from templates/${slug}/PROMPT.md.`;
+      if (code) code.textContent = text;
+      if (copyBtn) copyBtn.textContent = "Copy Prompt";
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    });
+  });
+
+  applyFilter();
+}
+
+initTemplatesGallery();
 initShaderLab();
 initSpatialLab();
 initSignatureThemes();

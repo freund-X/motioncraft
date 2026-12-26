@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDE A — Analog Pressing Vault | Motion Craft Template</title>
+  <meta name="description" content="Standalone smoked-walnut 3D vinyl pressing archive featuring CSS preserve-3d pull-out LP sleeves, spinning discs, 5-bar amber VU meter, Web Audio chord playback, and SVG ink-bleed liner notes." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/templates/side-a/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="../../llms.txt" title="Motion Craft LLM Index" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_shared/template-bar.css" />
+  <style>
+    :root {
+      --bg: #110f0d;
+      --bg-warm: #1a1511;
+      --bg-glow: #272019;
+      --fg: #f3ece1;
+      --muted: rgba(243, 236, 225, 0.62);
+      --amber: #e5a93c;
+      --brass: #b88a44;
+      --line: rgba(243, 236, 225, 0.12);
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.11;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 16px clamp(18px, 4vw, 48px);
+      background: rgba(17, 15, 13, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .head-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .head-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .head-badge {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: #161412;
+      background: var(--amber);
+      padding: 5px 14px;
+      border-radius: 6px;
+    }
+
+    .head-sub {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .head-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .vu-meter {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .vu-meter span {
+      display: block;
+      width: 3px;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--amber);
+      opacity: 0.35;
+      transform-origin: bottom center;
+      transform: scaleY(0.28);
+      transition: opacity 220ms ease;
+    }
+
+    .vu-meter.is-playing span {
+      opacity: 1;
+      animation: vu-bounce 0.85s ease-in-out infinite alternate;
+    }
+    .vu-meter.is-playing span:nth-child(2) { animation-duration: 0.62s; animation-delay: 0.08s; }
+    .vu-meter.is-playing span:nth-child(3) { animation-duration: 0.78s; animation-delay: 0.18s; }
+    .vu-meter.is-playing span:nth-child(4) { animation-duration: 0.54s; animation-delay: 0.04s; }
+    .vu-meter.is-playing span:nth-child(5) { animation-duration: 0.71s; animation-delay: 0.14s; }
+    @keyframes vu-bounce {
+      from { transform: scaleY(0.22); }
+      to { transform: scaleY(1); }
+    }
+
+    /* Full-Bleed Crate Hero */
+    .vault-hero {
+      position: relative;
+      min-height: calc(100svh - 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(22px, 3vw, 38px) clamp(16px, 4vw, 48px) clamp(32px, 4vw, 52px);
+      background: radial-gradient(ellipse at 50% 34%, #2b231b 0%, #171411 58%, #110f0d 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vault-intro {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .vault-intro h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .vault-intro p {
+      margin: 10px auto 0;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: clamp(0.9rem, 1.3vw, 1.02rem);
+      line-height: 1.5;
+    }
+
+    .genre-tabs {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      margin: 22px auto 0;
+      padding: 4px;
+      border: 1px solid rgba(243, 236, 225, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .genre-tabs::-webkit-scrollbar { display: none; }
+
+    .genre-tabs__ind {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 999px;
+      background: var(--amber);
+      transition: transform 420ms var(--ease-editorial), width 420ms var(--ease-editorial);
+      z-index: 0;
+    }
+
+    .genre-tabs__btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: rgba(243, 236, 225, 0.72);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 240ms ease;
+    }
+    .genre-tabs__btn.is-active { color: #161412; }
+
+    .shelf-wrap {
+      position: relative;
+      height: clamp(290px, 40vw, 410px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2200px;
+      overflow: hidden;
+      touch-action: pan-y;
+      margin: 12px 0;
+    }
+
+    .shelf-ledge {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 28px;
+      height: 12px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #b88a44 0%, #6f4e24 52%, #2c1e0f 100%);
+      box-shadow: 0 18px 34px -4px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 226, 168, 0.45);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .vinyl-shelf {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+    .vinyl-shelf:active { cursor: grabbing; }
+
+    .lp-sleeve {
+      --lp-size: 268px;
+      --lp-spine: 28px;
+      position: absolute;
+      left: calc(50% - var(--lp-spine) / 2);
+      top: calc(50% - var(--lp-size) / 2);
+      width: var(--lp-spine);
+      height: var(--lp-size);
+      padding: 0;
+      border: none;
+      background: transparent;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 620ms var(--ease-editorial), opacity 360ms ease;
+    }
+
+    .lp-face {
+      position: absolute;
+      top: 0;
+      height: var(--lp-size);
+      backface-visibility: hidden;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .lp-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #0d0b09;
+      opacity: var(--shade, 0);
+      pointer-events: none;
+      transition: opacity 420ms ease;
+    }
+
+    .lp-face--spine {
+      left: 0;
+      width: var(--lp-spine);
+      background: var(--spine-bg, #201c22);
+      color: #f4eee4;
+      transform: translateZ(calc(var(--lp-size) / 2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 2px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(0, 0, 0, 0.35);
+    }
+
+    .lp-spine__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--label-color, #d4603e);
+      flex-shrink: 0;
+    }
+
+    .lp-spine__title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 170px;
+    }
+
+    .lp-spine__cat {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      opacity: 0.68;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .lp-face--cover {
+      left: calc((var(--lp-spine) - var(--lp-size)) / 2);
+      width: var(--lp-size);
+      transform: rotateY(90deg) translateZ(calc(var(--lp-spine) / 2));
+      background: #171514;
+      box-shadow: 0 28px 50px -18px rgba(0, 0, 0, 0.65);
+    }
+    .lp-face--cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lp-cover__sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%, rgba(0, 0, 0, 0.14) 100%);
+      pointer-events: none;
+    }
+
+    .lp-disc {
+      position: absolute;
+      top: 10px;
+      left: calc((var(--lp-spine) - 248px) / 2);
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      transform: rotateY(90deg) translateZ(calc(var(--lp-spine) / 2 - 4px)) translateX(0%);
+      background: radial-gradient(circle at 50% 50%, #1d1d21 0%, #09090b 52%, #18181c 74%, #08080a 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 680ms var(--ease-editorial);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+    .lp-sleeve.is-active .lp-disc {
+      transform: rotateY(90deg) translateZ(calc(var(--lp-spine) / 2 - 4px)) translateX(40%);
+    }
+    .lp-disc__grooves {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 4px),
+        conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, 0.15) 45deg, transparent 90deg, transparent 180deg, rgba(255, 255, 255, 0.11) 225deg, transparent 270deg);
+    }
+    .lp-sleeve.is-active .lp-disc__grooves {
+      animation: lp-spin 18s linear infinite;
+    }
+    @keyframes lp-spin { to { transform: rotate(360deg); } }
+    .lp-disc__label {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--label-color, #d4603e);
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 250, 240, 0.55);
+    }
+    .lp-disc__spindle {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #efe9de;
+    }
+
+    .vault-foot {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .caption-mask { overflow: hidden; padding-bottom: 3px; }
+    #caption-title {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+    .caption-sub { display: inline-block; font-size: 0.94rem; color: var(--amber); font-weight: 500; }
+    .caption-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .vault-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-audio {
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 236, 225, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+    .btn-audio:hover { border-color: var(--amber); }
+    .btn-audio.is-playing { background: var(--amber); border-color: var(--amber); color: #161412; }
+
+    .btn-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 236, 225, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 200ms ease;
+    }
+    .btn-arrow:hover { background: var(--fg); color: #161412; border-color: var(--fg); }
+
+    .btn-inspect {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #161412;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    /* Editorial Signal Chain Band */
+    .signal-band {
+      padding: clamp(56px, 8vw, 108px) clamp(18px, 4vw, 48px);
+      background: #14110f;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .signal-band h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      max-width: 18ch;
+    }
+
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 38px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .signal-card {
+      padding: 28px;
+      background: #181411;
+    }
+    .signal-card__num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+    }
+    .signal-card h3 {
+      margin: 12px 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+    .signal-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Colophon */
+    .colophon {
+      padding: 36px clamp(18px, 4vw, 48px) 92px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      max-width: 1276px;
+      margin: 0 auto;
+    }
+
+    /* Detail Sheet Modal (SVG Ink-Bleed Mask) */
+    .vinyl-detail {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+    }
+    .vinyl-detail.is-open { pointer-events: auto; visibility: visible; }
+    .vinyl-detail__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 10, 8, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .vinyl-detail__sheet {
+      position: relative;
+      width: min(860px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      padding: clamp(22px, 3.2vw, 36px);
+      border-radius: 18px;
+      background: #1d1a16;
+      color: var(--fg);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.65);
+    }
+    .vinyl-detail__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 236, 225, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .vinyl-detail__matrix { font-family: var(--font-mono); font-size: 0.72rem; color: var(--amber); letter-spacing: 0.08em; }
+    .vinyl-detail__copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.04;
+      margin: 8px 0 6px;
+    }
+    .vinyl-detail__artist { margin: 0; font-weight: 600; }
+    .vinyl-detail__specs { margin: 4px 0 14px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .vinyl-detail__notes { margin: 0 0 16px; font-size: 0.92rem; line-height: 1.6; color: rgba(243, 236, 225, 0.86); }
+    .vinyl-detail__tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-family: var(--font-mono); font-size: 0.7rem; color: rgba(243, 236, 225, 0.78); }
+    .vinyl-detail__tracks strong { display: block; color: var(--amber); margin-bottom: 5px; }
+    .vinyl-detail__tracks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .vinyl-detail__art { display: grid; place-items: center; }
+    .vinyl-ink-svg { width: 100%; max-width: 330px; aspect-ratio: 1; border-radius: 8px; }
+
+    @media (max-width: 820px) {
+      .site-head { grid-template-columns: auto 1fr; }
+      .site-head > .head-meta:first-child { display: none; }
+      .head-brand { align-items: flex-start; }
+      .signal-grid { grid-template-columns: 1fr; }
+      .vinyl-detail__sheet { grid-template-columns: 1fr; }
+      .lp-sleeve { --lp-size: 204px; --lp-spine: 22px; }
+      .vinyl-shelf { width: 204px; height: 204px; }
+      .lp-disc { width: 188px; height: 188px; left: calc((var(--lp-spine) - 188px) / 2); top: 8px; }
+      .lp-disc__label { width: 62px; height: 62px; }
+      .genre-tabs__btn { font-size: 0.58rem; padding: 6px 9px; letter-spacing: 0.04em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lp-sleeve, .lp-disc, .genre-tabs__ind { transition: none; }
+      .lp-sleeve.is-active .lp-disc__grooves, .vu-meter.is-playing span { animation: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "lenis": "https://esm.sh/lenis@1.3.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <span class="head-meta">PRESSINGS · 1971–1987</span>
+    <div class="head-brand">
+      <span class="head-badge">SIDE A</span>
+      <span class="head-sub">ANALOG PRESSING VAULT · 33⅓ RPM</span>
+    </div>
+    <div class="head-right">
+      <div class="vu-meter" id="vu-meter" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="head-meta" id="counter">01 / 08</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="vault-hero" aria-label="Interactive 3D Vinyl Crate">
+      <div class="vault-intro">
+        <h1>Pull a sleeve from the smoked-walnut archive.</h1>
+        <p>Eight numbered first-issue pressings stored on brushed brass. Flip the crate, drop the lo-fi Fmaj9 needle tone, and open the gatefold liner notes.</p>
+        <div class="genre-tabs" id="genre-tabs" role="tablist" aria-label="Filter pressings by genre">
+          <span class="genre-tabs__ind" id="tabs-ind" aria-hidden="true"></span>
+          <button type="button" class="genre-tabs__btn is-active" data-genre="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="genre-tabs__btn" data-genre="jazz" role="tab" aria-selected="false">Jazz</button>
+          <button type="button" class="genre-tabs__btn" data-genre="ambient" role="tab" aria-selected="false">Ambient</button>
+          <button type="button" class="genre-tabs__btn" data-genre="soul" role="tab" aria-selected="false">Soul</button>
+          <button type="button" class="genre-tabs__btn" data-genre="electronic" role="tab" aria-selected="false">Electronic</button>
+        </div>
+      </div>
+
+      <div class="shelf-wrap">
+        <div class="vinyl-shelf" id="vinyl-shelf" tabindex="0" aria-label="3D record sleeves"></div>
+        <div class="shelf-ledge" aria-hidden="true"></div>
+      </div>
+
+      <div class="vault-foot">
+        <div>
+          <div class="caption-mask"><span id="caption-title">Blue Hour Brass</span></div>
+          <div class="caption-mask"><span class="caption-sub" id="caption-sub">The Mercer Quintet · New York</span></div>
+          <div class="caption-meta" id="caption-meta">SA-014 · JAZZ · 1971 · 33⅓ RPM</div>
+        </div>
+        <div class="vault-actions">
+          <button type="button" class="btn-audio" id="audio-btn" aria-pressed="false">♪ Lo-Fi Tone: OFF</button>
+          <button type="button" class="btn-arrow" id="prev-btn" aria-label="Previous record">←</button>
+          <button type="button" class="btn-arrow" id="next-btn" aria-label="Next record">→</button>
+          <button type="button" class="btn-inspect" id="inspect-btn">Liner Notes &amp; Tracklist</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-band">
+      <div class="container">
+        <span class="section-eyebrow">Mastering Signal Chain</span>
+        <h2>Cut directly to lacquer without digital limiting.</h2>
+        <div class="signal-grid">
+          <article class="signal-card">
+            <span class="signal-card__num">01 · TAPE</span>
+            <h3>Half-Inch Analog Master</h3>
+            <p>Original 15 ips stereo reels calibrated through discrete Class-A playback heads preserve transient breath and room decay.</p>
+          </article>
+          <article class="signal-card">
+            <span class="signal-card__num">02 · LATHE</span>
+            <h3>Half-Speed Cutting</h3>
+            <p>Running master and lacquer at 16⅔ RPM doubles high-frequency tracking accuracy across complex horn and cymbal passages.</p>
+          </article>
+          <article class="signal-card">
+            <span class="signal-card__num">03 · ROOM</span>
+            <h3>Walnut Listening Lounge</h3>
+            <p>Slatted smoked walnut baffles, horn-loaded cabinets, and soft amber dimmers tuned for zero listening fatigue after midnight.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>SIDE A · ANALOG PRESSING VAULT</span>
+      <span>PURE CSS 3D · SVG INK MASK · WEB AUDIO API</span>
+    </footer>
+  </main>
+
+  <div class="vinyl-detail" id="detail-sheet" role="dialog" aria-modal="true" aria-label="Vinyl pressing details" aria-hidden="true" inert>
+    <div class="vinyl-detail__backdrop" data-close></div>
+    <div class="vinyl-detail__sheet" data-lenis-prevent>
+      <button type="button" class="vinyl-detail__close" id="detail-close" aria-label="Close liner notes">✕</button>
+      <div class="vinyl-detail__copy">
+        <span class="vinyl-detail__matrix" id="detail-matrix" data-reveal>MATRIX SA-014-A1</span>
+        <h3 id="detail-title" data-reveal>Blue Hour Brass</h3>
+        <p class="vinyl-detail__artist" id="detail-artist" data-reveal>The Mercer Quintet · 1971</p>
+        <p class="vinyl-detail__specs" id="detail-specs" data-reveal>33⅓ RPM · 180g Virgin Vinyl</p>
+        <p class="vinyl-detail__notes" id="detail-notes" data-reveal></p>
+        <div class="vinyl-detail__tracks" id="detail-tracks" data-reveal></div>
+      </div>
+      <div class="vinyl-detail__art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="vinyl-ink-svg">
+          <defs>
+            <filter id="ink-filter" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="11" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="95"/>
+            </filter>
+            <mask id="ink-mask">
+              <g filter="url(#ink-filter)">
+                <circle cx="110" cy="135" r="0" fill="#fff"/>
+                <circle cx="272" cy="120" r="0" fill="#fff"/>
+                <circle cx="200" cy="220" r="0" fill="#fff"/>
+                <circle cx="295" cy="295" r="0" fill="#fff"/>
+                <circle cx="118" cy="295" r="0" fill="#fff"/>
+              </g>
+            </mask>
+          </defs>
+          <rect width="400" height="400" fill="#25211D" rx="8"/>
+          <image id="detail-cover-img" href="../../assets/images/vinyl-01-midnight-kissa.jpg" width="400" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#ink-mask)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import gsap from "gsap";
+    import Lenis from "lenis";
+    import { initTemplateBar } from "../_shared/template-bar.js";
+
+    const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initTemplateBar({ slug: "side-a", title: "SIDE A — Analog Pressing Vault", theme: "dark", skill: "tactile-themes-and-masks" });
+
+    if (!prefersReduced()) {
+      const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const CATALOG = [
+      { id: "blue-hour-brass", catNo: "SA-014", genre: "jazz", genreLabel: "Jazz", title: "Blue Hour Brass", city: "New York", artist: "The Mercer Quintet", year: "1971", rpm: "33⅓ RPM", pressing: "180g Virgin Vinyl · Half-Speed Master", labelColor: "#D4603E", spineBg: "#241E19", cover: "../../assets/images/vinyl-01-midnight-kissa.jpg", notes: "Cut straight to acetate from a single stereo ribbon mic in a Greenwich Village loft. Warm horn saturation meets unhurried brushed snare.", sideA: ["A1. Bleecker Street Dusk (5:12)", "A2. Brass Over Rain (6:40)", "A3. Last Uptown Local (4:58)"], sideB: ["B1. Warm Tape Echo (7:04)", "B2. Amber Signal (5:31)"] },
+      { id: "dune-frequency", catNo: "SA-021", genre: "ambient", genreLabel: "Ambient", title: "Dune Frequency", city: "Milan", artist: "Elena Moretti", year: "1979", rpm: "33⅓ RPM", pressing: "180g Clear Indigo · First Pressing", labelColor: "#3D6CE6", spineBg: "#182136", cover: "../../assets/images/vinyl-02-velvet-horizon.svg", notes: "Tape-looped Rhodes chords drifting across analog horizon tones. Engineered for late-night spatial listening with wide stereo separation.", sideA: ["A1. Cobalt Dune I (8:18)", "A2. Amber Rim Study (6:05)"], sideB: ["B1. Drift Over Salt (9:42)", "B2. Quiet Latitude (4:49)"] },
+      { id: "midnight-rain-4th", catNo: "SA-033", genre: "soul", genreLabel: "Soul", title: "Midnight Rain on 4th", city: "Detroit", artist: "Devon & The Velvet Wire", year: "1982", rpm: "45 RPM", pressing: "Double LP · 180g Heavyweight Gatefold", labelColor: "#149C84", spineBg: "#122422", cover: "../../assets/images/vinyl-03-tokyo-rain.svg", notes: "Wet-asphalt basslines, clavinet shimmer, and velvet vocal harmonies captured through vintage Neve preamps after midnight.", sideA: ["A1. Neon Through Glass (4:36)", "A2. Crossing at 2AM (5:02)", "A3. Emerald Canopy (4:18)"], sideB: ["B1. Slow Cab Home (6:15)", "B2. Afterglow FM (5:48)"] },
+      { id: "brass-and-basalt", catNo: "SA-042", genre: "electronic", genreLabel: "Electronic", title: "Brass & Basalt", city: "Berlin", artist: "Klangwerk Duo", year: "1987", rpm: "33⅓ RPM", pressing: "180g Basalt Black · Direct-to-Disc", labelColor: "#E5A93C", spineBg: "#211C15", cover: "../../assets/images/vinyl-04-solar-echo.svg", notes: "Brass horn resonances sampled directly into early modular delay banks, pressed without digital limiting for stark dynamic relief.", sideA: ["A1. Acoustic Horn (6:11)", "A2. Basalt Ripple (5:27)"], sideB: ["B1. Chiaroscuro Pulse (7:33)", "B2. Zero Decay (6:02)"] },
+      { id: "limestone-echoes", catNo: "SA-051", genre: "ambient", genreLabel: "Ambient", title: "Limestone Echoes", city: "Zurich", artist: "Atelier Nord", year: "1976", rpm: "33⅓ RPM", pressing: "180g Bone Cream · Numbered Edition", labelColor: "#B38A5C", spineBg: "#2B241E", cover: "../../assets/images/slide-01-architecture.jpg", notes: "Natural atrium acoustics mapped with solo cello and wooden marimba. Six-second stone decay tail woven into every bar.", sideA: ["A1. Atrium Morning (6:52)", "A2. Slanted Sunbeam (5:44)"], sideB: ["B1. Limestone Step (7:15)", "B2. Dusk Gallery (5:08)"] },
+      { id: "mercury-arp", catNo: "SA-058", genre: "electronic", genreLabel: "Electronic", title: "Mercury Arp", city: "London", artist: "Vektor 85", year: "1985", rpm: "45 RPM", pressing: "180g Silver Splatter · Numbered /500", labelColor: "#7E8E9E", spineBg: "#1A1E24", cover: "../../assets/images/slide-02-chrome.jpg", notes: "FM synthesis sharpened to mirror chrome edges — liquid arpeggios layered over crisp analog drum-machine grooves.", sideA: ["A1. Mercury Arc (4:50)", "A2. Liquid Reflection (5:22)"], sideB: ["B1. Cold Filament (6:14)", "B2. Steel Dawn (4:38)"] },
+      { id: "refraction-live", catNo: "SA-064", genre: "jazz", genreLabel: "Jazz", title: "Refraction Live", city: "Paris", artist: "Quartet Solis", year: "1978", rpm: "33⅓ RPM", pressing: "180g Audiophile Pressing · Stereo", labelColor: "#4278BD", spineBg: "#1A2230", cover: "../../assets/images/slide-05-prisms.jpg", notes: "Post-bop harmony refracted through vibraphone and Fender Rhodes. Warm analog tape hiss preserved intentionally.", sideA: ["A1. Amber Angle (5:40)", "A2. Cobalt Refraction (6:18)"], sideB: ["B1. Dual Spectrum (7:02)", "B2. Closing Chord (4:12)"] },
+      { id: "sunday-plaster", catNo: "SA-070", genre: "soul", genreLabel: "Soul", title: "Sunday Plaster", city: "Lisbon", artist: "Lina & Trio", year: "1981", rpm: "33⅓ RPM", pressing: "180g Warm Sand · Remastered 2026", labelColor: "#C87E4A", spineBg: "#29211B", cover: "../../assets/images/slide-04-botanical.jpg", notes: "Acoustic soul ballads bathed in gentle spring reverb. Intimate upright bass leads each track with calm, unhurried swing.", sideA: ["A1. Ribbed Vessel (4:16)", "A2. Courtyard at Five (5:05)"], sideB: ["B1. Linen Shadow (4:54)", "B2. Slow Evening (6:20)"] },
+    ];
+
+    const shelf = document.getElementById("vinyl-shelf");
+    const tabsWrap = document.getElementById("genre-tabs");
+    const tabsInd = document.getElementById("tabs-ind");
+    const genreBtns = Array.from(tabsWrap.querySelectorAll("[data-genre]"));
+    const titleEl = document.getElementById("caption-title");
+    const subEl = document.getElementById("caption-sub");
+    const metaEl = document.getElementById("caption-meta");
+    const counterEl = document.getElementById("counter");
+    const detailSheet = document.getElementById("detail-sheet");
+    const inkCircles = Array.from(detailSheet.querySelectorAll("#ink-mask circle"));
+
+    let activeIndex = 0;
+    let activeGenre = "all";
+    let isOpen = false;
+    let startX = null;
+
+    const sleeves = CATALOG.map((lp, idx) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "lp-sleeve";
+      el.style.setProperty("--label-color", lp.labelColor);
+      el.style.setProperty("--spine-bg", lp.spineBg);
+      el.setAttribute("aria-label", `${lp.title} by ${lp.artist} (${lp.year})`);
+      el.innerHTML = `
+        <span class="lp-disc" aria-hidden="true"><span class="lp-disc__grooves"></span><span class="lp-disc__label"><span class="lp-disc__spindle"></span></span></span>
+        <span class="lp-face lp-face--spine" aria-hidden="true"><span class="lp-spine__dot"></span><span class="lp-spine__title">${lp.title}</span><span class="lp-spine__cat">${lp.catNo}</span></span>
+        <span class="lp-face lp-face--cover" aria-hidden="true"><img src="${lp.cover}" alt="${lp.title}" /><span class="lp-cover__sheen"></span></span>
+      `;
+      el.addEventListener("click", () => (idx === activeIndex ? openDetail(lp) : setActive(idx)));
+      shelf.appendChild(el);
+      return el;
+    });
+
+    const moveInd = (btn) => {
+      const wRect = tabsWrap.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      tabsInd.style.width = `${bRect.width}px`;
+      tabsInd.style.transform = `translate3d(${bRect.left - wRect.left + tabsWrap.scrollLeft}px, 0, 0)`;
+    };
+
+    const layout = () => {
+      const narrow = window.innerWidth <= 820;
+      const gap = narrow ? 30 : 58;
+      const heroPad = narrow ? 104 : 186;
+      sleeves.forEach((el, idx) => {
+        const diff = idx - activeIndex;
+        const abs = Math.abs(diff);
+        const match = activeGenre === "all" || CATALOG[idx].genre === activeGenre;
+        el.classList.toggle("is-active", diff === 0);
+        let tx = 0, tz = 0, ry = 0, rz = 0;
+        if (diff === 0) { tx = narrow ? -12 : -28; tz = 96; ry = -86; rz = -1.8; }
+        else { const s = Math.sign(diff); tx = s * (heroPad + (abs - 1) * gap); tz = -abs * 24; ry = s * 8; }
+        el.style.setProperty("--shade", String(diff === 0 ? 0 : Math.min(0.42, abs * 0.1 + (match ? 0 : 0.25))));
+        el.style.zIndex = String(100 - abs * 6);
+        el.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+        el.style.opacity = abs > (narrow ? 3 : 5) ? "0" : match ? "1" : "0.4";
+      });
+    };
+
+    const setActive = (idx) => {
+      activeIndex = ((idx % CATALOG.length) + CATALOG.length) % CATALOG.length;
+      const lp = CATALOG[activeIndex];
+      layout();
+      if (!prefersReduced()) {
+        gsap.fromTo([titleEl, subEl], { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power3.out", overwrite: "auto" });
+      }
+      titleEl.textContent = lp.title;
+      subEl.textContent = `${lp.artist} · ${lp.city}`;
+      metaEl.textContent = `${lp.catNo} · ${lp.genreLabel.toUpperCase()} · ${lp.year} · ${lp.rpm}`;
+      counterEl.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(CATALOG.length).padStart(2, "0")}`;
+    };
+
+    const openDetail = (lp) => {
+      isOpen = true;
+      document.getElementById("detail-matrix").textContent = `MATRIX ${lp.catNo}-A1 · ${lp.city.toUpperCase()}`;
+      document.getElementById("detail-title").textContent = lp.title;
+      document.getElementById("detail-artist").textContent = `${lp.artist} · ${lp.year}`;
+      document.getElementById("detail-specs").textContent = `${lp.rpm} · ${lp.pressing}`;
+      document.getElementById("detail-notes").textContent = lp.notes;
+      document.getElementById("detail-cover-img").setAttribute("href", lp.cover);
+      document.getElementById("detail-tracks").innerHTML = `
+        <div><strong>SIDE A</strong><ul>${lp.sideA.map((t) => `<li>${t}</li>`).join("")}</ul></div>
+        <div><strong>SIDE B</strong><ul>${lp.sideB.map((t) => `<li>${t}</li>`).join("")}</ul></div>
+      `;
+      detailSheet.classList.add("is-open");
+      detailSheet.setAttribute("aria-hidden", "false");
+      detailSheet.removeAttribute("inert");
+      const targets = [190, 170, 165, 175, 220];
+      if (prefersReduced()) {
+        inkCircles.forEach((c, i) => c.setAttribute("r", String(targets[i])));
+        gsap.set(detailSheet, { opacity: 1 });
+      } else {
+        inkCircles.forEach((c) => c.setAttribute("r", "0"));
+        gsap.fromTo(detailSheet, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" });
+        inkCircles.forEach((c, i) => gsap.to(c, { attr: { r: targets[i] }, duration: 0.92, delay: 0.08 + i * 0.06, ease: "power3.out" }));
+        gsap.fromTo(detailSheet.querySelectorAll("[data-reveal]"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, stagger: 0.05, delay: 0.1, ease: "power3.out" });
+      }
+    };
+
+    const closeDetail = () => {
+      if (!isOpen) return;
+      isOpen = false;
+      const done = () => {
+        detailSheet.classList.remove("is-open");
+        detailSheet.setAttribute("aria-hidden", "true");
+        detailSheet.setAttribute("inert", "");
+      };
+      if (prefersReduced()) done();
+      else gsap.to(detailSheet, { opacity: 0, duration: 0.22, onComplete: done });
+    };
+
+    genreBtns.forEach((btn) => btn.addEventListener("click", () => {
+      activeGenre = btn.dataset.genre;
+      genreBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+      moveInd(btn);
+      if (activeGenre === "all") layout();
+      else { const i = CATALOG.findIndex((lp) => lp.genre === activeGenre); if (i >= 0) setActive(i); else layout(); }
+    }));
+
+    document.getElementById("prev-btn").addEventListener("click", () => setActive(activeIndex - 1));
+    document.getElementById("next-btn").addEventListener("click", () => setActive(activeIndex + 1));
+    document.getElementById("inspect-btn").addEventListener("click", () => openDetail(CATALOG[activeIndex]));
+    document.getElementById("detail-close").addEventListener("click", closeDetail);
+    detailSheet.querySelector("[data-close]").addEventListener("click", closeDetail);
+
+    // Web Audio API Fmaj9 lo-fi Rhodes chord + vinyl dust
+    const audioBtn = document.getElementById("audio-btn");
+    const vu = document.getElementById("vu-meter");
+    let ctx = null, gain = null, playing = false;
+    const stopAudio = () => {
+      playing = false;
+      vu.classList.remove("is-playing");
+      audioBtn.classList.remove("is-playing");
+      audioBtn.setAttribute("aria-pressed", "false");
+      audioBtn.textContent = "♪ Lo-Fi Tone: OFF";
+      if (ctx && gain) {
+        gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+        const old = ctx; ctx = null; gain = null;
+        setTimeout(() => old.close?.().catch(() => {}), 300);
+      }
+    };
+    const startAudio = () => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + 0.45);
+      gain.connect(ctx.destination);
+      const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 620; filter.connect(gain);
+      [174.61, 220, 261.63, 329.63, 392].forEach((f, i) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = i % 2 === 0 ? "sine" : "triangle"; osc.frequency.value = f; osc.detune.value = (i - 2) * 3.5;
+        g.gain.value = i === 0 ? 0.24 : 0.14; osc.connect(g); g.connect(filter); osc.start();
+      });
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.4 : (Math.random() * 2 - 1) * 0.015;
+      const noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true;
+      const nf = ctx.createBiquadFilter(); nf.type = "bandpass"; nf.frequency.value = 1800; nf.Q.value = 0.8;
+      const ng = ctx.createGain(); ng.gain.value = 0.18;
+      noise.connect(nf); nf.connect(ng); ng.connect(gain); noise.start();
+      playing = true; vu.classList.add("is-playing"); audioBtn.classList.add("is-playing");
+      audioBtn.setAttribute("aria-pressed", "true"); audioBtn.textContent = "♪ Lo-Fi Tone: ON";
+    };
+    audioBtn.addEventListener("click", () => (playing ? stopAudio() : startAudio()));
+    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stopAudio(); });
+
+    shelf.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    shelf.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 42) setActive(activeIndex + (dx < 0 ? 1 : -1));
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) closeDetail();
+      else if (!isOpen && e.key === "ArrowRight") setActive(activeIndex + 1);
+      else if (!isOpen && e.key === "ArrowLeft") setActive(activeIndex - 1);
+    });
+    window.addEventListener("resize", () => {
+      layout();
+      const b = genreBtns.find((x) => x.classList.contains("is-active"));
+      if (b) moveInd(b);
+    });
+
+    setActive(0);
+    requestAnimationFrame(() => moveInd(genreBtns[0]));
+  </script>
+</body>
+</html>

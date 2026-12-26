@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIX FOLD — AI Drug Discovery &amp; Molecular Design | Motion Craft Template</title>
+  <meta name="description" content="Scientific AI drug discovery template featuring a real-time 3D protein-ligand docking Canvas, 4 switchable therapeutic targets, generative diffusion denoising scrubber, ADMET safety bars, and SVG dose-response assay curves." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freund-x.github.io/motioncraft/templates/helix-fold/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="../../llms.txt" title="Motion Craft LLM Index" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../_shared/template-bar.css" />
+  <style>
+    :root {
+      --bg-dark: #070c12;
+      --surface-dark: #0d1520;
+      --line-dark: rgba(186, 224, 238, 0.12);
+      --fg-dark: #edf4f7;
+      --muted-dark: rgba(237, 244, 247, 0.64);
+      --bg-light: #f4f7f8;
+      --surface-light: #ffffff;
+      --line-light: rgba(12, 26, 36, 0.11);
+      --fg-light: #0d1822;
+      --muted-light: #4e6372;
+      --cyan: #12d6df;
+      --emerald: #22e3a1;
+      --coral: #ff6b4a;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-dark);
+      color: var(--fg-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+    /* Top Scientific Nav */
+    .hf-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 15px clamp(18px, 4vw, 44px);
+      background: rgba(7, 12, 18, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .hf-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .hf-brand__mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      display: grid;
+      place-items: center;
+      color: #061016;
+    }
+    .hf-nav__links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .hf-nav__links a { color: inherit; text-decoration: none; }
+    .hf-nav__links a:hover { color: var(--cyan); }
+    .hf-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 227, 161, 0.34);
+      background: rgba(34, 227, 161, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .hf-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Hero: 3D Protein-Ligand Docking Stage */
+    .hf-hero {
+      position: relative;
+      padding: clamp(28px, 4vw, 48px) 0 clamp(44px, 6vw, 72px);
+      background:
+        radial-gradient(circle at 72% 38%, rgba(18, 214, 223, 0.12), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(34, 227, 161, 0.08), transparent 42%),
+        var(--bg-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .hf-hero-grid {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+
+    .hf-hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.35rem);
+      font-weight: 700;
+      line-height: 1.01;
+      letter-spacing: -0.035em;
+    }
+    .hf-hero h1 em {
+      font-style: normal;
+      color: transparent;
+      background: linear-gradient(110deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hf-lead {
+      margin: 16px 0 24px;
+      font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+      line-height: 1.6;
+      color: var(--muted-dark);
+      max-width: 48ch;
+    }
+
+    .target-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .target-btn {
+      appearance: none;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-dark);
+      background: rgba(13, 21, 32, 0.72);
+      color: var(--fg-dark);
+      cursor: pointer;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 220ms var(--ease);
+    }
+    .target-btn:hover { border-color: rgba(18, 214, 223, 0.45); }
+    .target-btn.is-active {
+      border-color: var(--cyan);
+      background: rgba(18, 214, 223, 0.12);
+    }
+    .target-btn strong { display: block; font-family: var(--font-display); font-size: 0.94rem; font-weight: 600; }
+    .target-btn span { display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted-dark); margin-top: 3px; }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line-dark);
+      border: 1px solid var(--line-dark);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .metric-cell {
+      padding: 12px 11px;
+      background: #0a111a;
+    }
+    .metric-cell__label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .metric-cell__val {
+      display: block;
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive 3D Docking Canvas Card */
+    .dock-card {
+      position: relative;
+      border-radius: 20px;
+      border: 1px solid var(--line-dark);
+      background: linear-gradient(180deg, rgba(13, 21, 32, 0.92), rgba(7, 12, 18, 0.96));
+      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.45);
+    }
+    .dock-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted-dark);
+    }
+    .dock-canvas-wrap {
+      position: relative;
+      height: clamp(320px, 38vw, 430px);
+      width: 100%;
+      cursor: grab;
+    }
+    .dock-canvas-wrap:active { cursor: grabbing; }
+    #dock-canvas { width: 100%; height: 100%; display: block; }
+    .dock-overlay-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(7, 12, 18, 0.78);
+      border: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--cyan);
+      backdrop-filter: blur(8px);
+      max-width: calc(100% - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dock-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--line-dark);
+      background: #0a1018;
+    }
+    .diffusion-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .diffusion-row label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted-dark);
+      white-space: nowrap;
+    }
+    .diffusion-slider {
+      flex: 1 1 160px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .hf-btn {
+      appearance: none;
+      border: 1px solid rgba(18, 214, 223, 0.45);
+      background: rgba(18, 214, 223, 0.14);
+      color: #dffbff;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 200ms ease;
+    }
+    .hf-btn:hover { background: var(--cyan); color: #051117; }
+    .admet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .admet-item span {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--muted-dark);
+      margin-bottom: 4px;
+    }
+    .admet-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .admet-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transform-origin: left center;
+      transform: scaleX(0.7);
+      transition: transform 420ms var(--ease);
+    }
+
+    /* Light Alabaster Clinical Pipeline & Assay Band */
+    .hf-dossier {
+      padding: clamp(58px, 8vw, 108px) 0;
+      background: var(--bg-light);
+      color: var(--fg-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .hf-dossier h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .hf-dossier .eyebrow { color: #0c7e8c; }
+    .dossier-lead { margin: 0 0 34px; color: var(--muted-light); max-width: 60ch; line-height: 1.6; }
+
+    .assay-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pipeline-table-wrap {
+      background: var(--surface-light);
+      border: 1px solid var(--line-light);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table.pipeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.86rem;
+    }
+    .pipeline-table th {
+      text-align: left;
+      padding: 13px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .pipeline-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .pipeline-table tbody tr { cursor: pointer; transition: background-color 180ms ease; }
+    .pipeline-table tbody tr:hover { background: rgba(18, 214, 223, 0.07); }
+    .pipeline-table tbody tr.is-active { background: rgba(18, 214, 223, 0.14); }
+    .pipeline-table tbody tr:last-child td { border-bottom: 0; }
+    .phase-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      background: rgba(12, 126, 140, 0.12);
+      color: #095d68;
+    }
+
+    .curve-card {
+      background: var(--surface-light);
+      border: 1px solid var(--line-light);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .curve-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .curve-card__head strong { font-family: var(--font-display); font-size: 1.15rem; }
+    .curve-card__head span { font-family: var(--font-mono); font-size: 0.66rem; color: #0c7e8c; }
+    .curve-svg { width: 100%; height: auto; display: block; }
+    .curve-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-light);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted-light);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Dark Footer Band */
+    .hf-foot {
+      padding: clamp(48px, 6vw, 76px) 0 96px;
+      background: var(--bg-dark);
+      color: var(--fg-dark);
+    }
+    .hf-foot-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hf-foot h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .hf-foot p { margin: 0; color: var(--muted-dark); max-width: 52ch; line-height: 1.55; }
+    .hf-foot__meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-dark); }
+
+    @media (max-width: 960px) {
+      .hf-hero-grid, .assay-grid { grid-template-columns: 1fr; }
+      .hf-nav__links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .admet-grid { grid-template-columns: repeat(2, 1fr); }
+      .target-tabs { grid-template-columns: 1fr; }
+      .hf-status { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .admet-fill, .target-btn { transition: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.13.0",
+        "lenis": "https://esm.sh/lenis@1.3.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="hf-nav">
+    <div class="hf-brand">
+      <span class="hf-brand__mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/>
+          <path d="M12 8v4l-5 4M12 12l5 4"/>
+        </svg>
+      </span>
+      <span>HELIX FOLD</span>
+    </div>
+    <nav class="hf-nav__links" aria-label="Primary">
+      <a href="#docking">Docking Lab</a>
+      <a href="#pipeline">Clinical Pipeline</a>
+      <a href="#assay">Assay Curves</a>
+    </nav>
+    <span class="hf-status">DIFFUSION ENGINE v4.2</span>
+  </header>
+
+  <main>
+    <section id="docking" class="hf-hero">
+      <div class="container">
+        <div class="hf-hero-grid">
+          <div>
+            <span class="eyebrow">Generative Structural Biology</span>
+            <h1>Design binding ligands <em>in silico.</em></h1>
+            <p class="hf-lead">
+              Equivariant diffusion models generate selective, low-energy small molecules directly inside target receptor pockets — accelerating hit-to-lead from 18 months to 14 days.
+            </p>
+
+            <div class="target-tabs" id="target-tabs" role="tablist" aria-label="Select therapeutic target"></div>
+
+            <div class="metrics-strip" aria-live="polite">
+              <div class="metric-cell"><span class="metric-cell__label">Affinity ΔG</span><span class="metric-cell__val" id="m-dg">-11.4 kcal</span></div>
+              <div class="metric-cell"><span class="metric-cell__label">Est. IC50</span><span class="metric-cell__val" id="m-ic50">3.8 nM</span></div>
+              <div class="metric-cell"><span class="metric-cell__label">QED Score</span><span class="metric-cell__val" id="m-qed">0.84</span></div>
+              <div class="metric-cell"><span class="metric-cell__label">RMSD Pose</span><span class="metric-cell__val" id="m-rmsd">0.62 Å</span></div>
+            </div>
+          </div>
+
+          <div class="dock-card">
+            <div class="dock-card__head">
+              <span id="dock-title">TARGET · KRAS G12C (PDB: 6OIM)</span>
+              <span>DRAG TO ORBIT · 3D POCKET</span>
+            </div>
+            <div class="dock-canvas-wrap" id="dock-wrap">
+              <canvas id="dock-canvas"></canvas>
+              <div class="dock-overlay-badge" id="smiles-badge">SMILES: CN1CCN(c2ccc(Nc3ncc4...)cc2)CC1</div>
+            </div>
+            <div class="dock-controls">
+              <div class="diffusion-row">
+                <label for="diffusion-slider">Diffusion Step <strong id="diff-step-label">t = 0 (Converged)</strong></label>
+                <input id="diffusion-slider" class="diffusion-slider" type="range" min="0" max="100" value="0" />
+                <button type="button" class="hf-btn" id="run-sweep-btn">Run Diffusion Sweep</button>
+              </div>
+              <div class="admet-grid">
+                <div class="admet-item"><span>Solubility <b id="ad-sol-v">88%</b></span><div class="admet-track"><div class="admet-fill" id="ad-sol"></div></div></div>
+                <div class="admet-item"><span>BBB Perm. <b id="ad-bbb-v">64%</b></span><div class="admet-track"><div class="admet-fill" id="ad-bbb"></div></div></div>
+                <div class="admet-item"><span>hERG Safe <b id="ad-herg-v">94%</b></span><div class="admet-track"><div class="admet-fill" id="ad-herg"></div></div></div>
+                <div class="admet-item"><span>Metab. Stab. <b id="ad-met-v">82%</b></span><div class="admet-track"><div class="admet-fill" id="ad-met"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="hf-dossier">
+      <div class="container">
+        <span class="eyebrow">Validated Wet-Lab Pipeline</span>
+        <h2>In-vitro confirmation across four oncology &amp; CNS programs</h2>
+        <p class="dossier-lead">
+          Select any candidate molecule below to inspect its wet-lab dose-response inhibition curve, receptor selectivity index, and clinical development milestone.
+        </p>
+
+        <div class="assay-grid" id="assay">
+          <div class="pipeline-table-wrap">
+            <table class="pipeline-table">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Target</th>
+                  <th>ΔG (kcal/mol)</th>
+                  <th>IC50</th>
+                  <th>Stage</th>
+                </tr>
+              </thead>
+              <tbody id="pipeline-body"></tbody>
+            </table>
+          </div>
+
+          <div class="curve-card">
+            <div class="curve-card__head">
+              <strong id="curve-title">HF-104 · KRAS G12C</strong>
+              <span id="curve-sel">Selectivity 420×</span>
+            </div>
+            <svg class="curve-svg" viewBox="0 0 380 220" role="img" aria-label="Dose response inhibition curve">
+              <defs>
+                <linearGradient id="hf-area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#12d6df" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#12d6df" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(12,26,36,0.1)" stroke-width="1">
+                <line x1="42" y1="24" x2="358" y2="24"/><line x1="42" y1="68" x2="358" y2="68"/>
+                <line x1="42" y1="112" x2="358" y2="112"/><line x1="42" y1="156" x2="358" y2="156"/>
+                <line x1="42" y1="184" x2="358" y2="184"/><line x1="42" y1="24" x2="42" y2="184"/>
+              </g>
+              <line x1="42" y1="104" x2="358" y2="104" stroke="#ff6b4a" stroke-dasharray="4 4" stroke-width="1.2"/>
+              <text x="48" y="98" fill="#d94e28" font-family="IBM Plex Mono, monospace" font-size="9">50% INHIBITION (IC50)</text>
+              <path id="curve-area" d="" fill="url(#hf-area)"/>
+              <path id="curve-path" d="" fill="none" stroke="#0c9ba6" stroke-width="3" stroke-linecap="round"/>
+              <circle id="ic50-dot" cx="180" cy="104" r="5" fill="#ff6b4a" stroke="#fff" stroke-width="2"/>
+              <text x="12" y="28" fill="#4e6372" font-family="IBM Plex Mono, monospace" font-size="9">100%</text>
+              <text x="20" y="187" fill="#4e6372" font-family="IBM Plex Mono, monospace" font-size="9">0%</text>
+              <text x="42" y="204" fill="#4e6372" font-family="IBM Plex Mono, monospace" font-size="9">10⁻¹⁰ M</text>
+              <text x="180" y="204" fill="#4e6372" font-family="IBM Plex Mono, monospace" font-size="9">10⁻⁸ M</text>
+              <text x="322" y="204" fill="#4e6372" font-family="IBM Plex Mono, monospace" font-size="9">10⁻⁶ M</text>
+            </svg>
+            <div class="curve-meta">
+              <span id="curve-hill">Hill Slope: 1.18</span>
+              <span id="curve-emax">Emax: 96.4%</span>
+              <span id="curve-assay">SPR Binding · n=6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hf-foot">
+      <div class="container">
+        <div class="hf-foot-grid">
+          <div>
+            <h3>Synthesize faster. Validate deeper.</h3>
+            <p>A zero-cost scientific storytelling template built with depth-sorted Canvas 2D molecular physics, scroll-independent GPU bars, and SVG assay telemetry.</p>
+          </div>
+          <span class="hf-foot__meta">HELIX FOLD · CANVAS 2D 3D LATTICE · SVG ASSAY</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import gsap from "gsap";
+    import Lenis from "lenis";
+    import { initTemplateBar } from "../_shared/template-bar.js";
+
+    const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initTemplateBar({ slug: "helix-fold", title: "HELIX FOLD — AI Drug Discovery & Molecular Design", theme: "dark", skill: "shader-and-canvas-backgrounds" });
+
+    if (!prefersReduced()) {
+      const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const TARGETS = [
+      { id: "kras", code: "HF-104", name: "KRAS G12C", pdb: "6OIM", cls: "Oncology · Covalent Inhibitor", dg: -11.4, ic50: 3.8, qed: 0.84, rmsd: 0.62, phase: "Phase I/II", sel: "420×", hill: 1.18, emax: "96.4%", ic50X: 175, smiles: "SMILES: CN1CCN(c2ccc(Nc3ncc4c(C)nc(F)cc4n3)cc2)CC1", admet: { sol: 0.88, bbb: 0.64, herg: 0.94, met: 0.82 }, seed: 1, hue: "#12d6df" },
+      { id: "egfr", code: "HF-218", name: "EGFR T790M", pdb: "5ZWJ", cls: "Oncology · Mutant-Selective", dg: -10.9, ic50: 6.2, qed: 0.79, rmsd: 0.74, phase: "IND-Enabling", sel: "290×", hill: 1.06, emax: "93.1%", ic50X: 204, smiles: "SMILES: COc1cc(N2CCC(O)CC2)ccc1Nc1ncc(C#N)cn1", admet: { sol: 0.79, bbb: 0.52, herg: 0.91, met: 0.87 }, seed: 2, hue: "#22e3a1" },
+      { id: "glp1r", code: "HF-309", name: "GLP-1R Agonist", pdb: "7S15", cls: "Metabolic · Oral Small-Mol", dg: -12.1, ic50: 1.9, qed: 0.72, rmsd: 0.49, phase: "Phase I", sel: "610×", hill: 1.32, emax: "98.2%", ic50X: 148, smiles: "SMILES: Cc1nc(C2CC2)oc1-c1ccc(C(=O)N2CCOCC2)cc1", admet: { sol: 0.92, bbb: 0.28, herg: 0.96, met: 0.91 }, seed: 3, hue: "#38bdf8" },
+      { id: "tau", code: "HF-412", name: "Tau Fibril", pdb: "7P65", cls: "CNS · Aggregation Blocker", dg: -9.8, ic50: 12.4, qed: 0.89, rmsd: 0.88, phase: "Lead Opt.", sel: "185×", hill: 0.94, emax: "88.7%", ic50X: 236, smiles: "SMILES: O=C(Nc1ccc(F)cc1)c1cncc(N2CCCC2)n1", admet: { sol: 0.84, bbb: 0.93, herg: 0.89, met: 0.76 }, seed: 4, hue: "#ff8c69" },
+    ];
+
+    // Seeded deterministic PRNG
+    const rng = (seed) => {
+      let s = seed * 9301 + 49297;
+      return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    };
+
+    const buildMolecule = (seed) => {
+      const r = rng(seed * 37);
+      const pocket = [];
+      for (let i = 0; i < 42; i++) {
+        const theta = (i / 42) * Math.PI * 4 + seed;
+        const phi = Math.acos(1 - 2 * ((i + 0.5) / 42));
+        const rad = 118 + (r() - 0.5) * 26;
+        pocket.push({ x: rad * Math.sin(phi) * Math.cos(theta), y: rad * Math.cos(phi) * 0.84, z: rad * Math.sin(phi) * Math.sin(theta) });
+      }
+      const pocketBonds = [];
+      for (let i = 0; i < pocket.length; i++) {
+        for (let j = i + 1; j < pocket.length; j++) {
+          const dx = pocket[i].x - pocket[j].x, dy = pocket[i].y - pocket[j].y, dz = pocket[i].z - pocket[j].z;
+          if (Math.hypot(dx, dy, dz) < 76) pocketBonds.push([i, j]);
+        }
+      }
+      const ligand = [];
+      const colors = ["#12d6df", "#22e3a1", "#ff6b4a", "#edf4f7", "#38bdf8"];
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2 + seed * 0.6;
+        const rr = i < 6 ? 34 : 58 + (r() - 0.5) * 20;
+        const base = { x: Math.cos(ang) * rr, y: Math.sin(ang * 1.5) * 32 + (r() - 0.5) * 18, z: Math.sin(ang) * rr };
+        const noise = { x: (r() - 0.5) * 190, y: (r() - 0.5) * 160, z: (r() - 0.5) * 190 };
+        ligand.push({ base, noise, color: colors[i % colors.length], rad: i < 4 ? 7.5 : 5.5 });
+      }
+      const ligandBonds = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,6],[2,7],[3,8],[4,9],[5,10],[0,11],[7,12],[9,13],[11,12]];
+      const hBonds = [[2, 12], [6, 20], [10, 29], [13, 35]];
+      return { pocket, pocketBonds, ligand, ligandBonds, hBonds };
+    };
+
+    const canvas = document.getElementById("dock-canvas");
+    const wrap = document.getElementById("dock-wrap");
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let cw = 640, ch = 400, activeTarget = TARGETS[0], mol = buildMolecule(TARGETS[0].seed);
+    let rotY = 0.4, rotX = 0.25, targetRotY = 0.4, targetRotX = 0.25, dragging = false, lx = 0, ly = 0;
+    let noiseT = 0, visible = true, raf = null, sweepTween = null;
+
+    const resize = () => {
+      const r = wrap.getBoundingClientRect();
+      cw = Math.max(280, Math.round(r.width)); ch = Math.max(260, Math.round(r.height));
+      canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const project = (p) => {
+      const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const x1 = p.x * cy - p.z * sy;
+      const z1 = p.x * sy + p.z * cy;
+      const y2 = p.y * cx - z1 * sx;
+      const z2 = p.y * sx + z1 * cx;
+      const fov = 460;
+      const scale = fov / (fov + z2 + 120);
+      return { x: cw / 2 + x1 * scale, y: ch / 2 + y2 * scale, z: z2, s: scale };
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, cw, ch);
+      const g = ctx.createRadialGradient(cw / 2, ch / 2, 16, cw / 2, ch / 2, Math.max(cw, ch) * 0.52);
+      g.addColorStop(0, "rgba(18, 214, 223, 0.14)"); g.addColorStop(1, "rgba(7, 12, 18, 0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+
+      const pProj = mol.pocket.map(project);
+      // Receptor pocket mesh
+      ctx.lineWidth = 1;
+      mol.pocketBonds.forEach(([a, b]) => {
+        const pa = pProj[a], pb = pProj[b];
+        const alpha = Math.max(0.06, Math.min(0.28, (pa.s + pb.s - 1.1) * 0.35));
+        ctx.strokeStyle = `rgba(148, 210, 226, ${alpha.toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      });
+      pProj.forEach((p) => {
+        ctx.fillStyle = `rgba(186, 230, 240, ${(p.s * 0.42).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.s, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Ligand coordinates interpolated by diffusion noise
+      const lProj = mol.ligand.map((a) => project({
+        x: a.base.x + a.noise.x * noiseT,
+        y: a.base.y + a.noise.y * noiseT,
+        z: a.base.z + a.noise.z * noiseT,
+      }));
+
+      // Hydrogen-bond bridges fade in as diffusion converges
+      if (noiseT < 0.65) {
+        const hAlpha = (1 - noiseT / 0.65) * 0.85;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = `rgba(34, 227, 161, ${hAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1.6;
+        mol.hBonds.forEach(([li, pi]) => {
+          const la = lProj[li], pa = pProj[pi % pProj.length];
+          ctx.beginPath(); ctx.moveTo(la.x, la.y); ctx.lineTo(pa.x, pa.y); ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Ligand bonds
+      ctx.lineWidth = 2.4;
+      mol.ligandBonds.forEach(([a, b]) => {
+        const la = lProj[a], lb = lProj[b];
+        ctx.strokeStyle = `rgba(237, 244, 247, ${(0.45 + la.s * 0.35).toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(la.x, la.y); ctx.lineTo(lb.x, lb.y); ctx.stroke();
+      });
+
+      // Depth-sorted ligand atoms
+      mol.ligand.map((a, i) => ({ a, p: lProj[i] })).sort((u, v) => v.p.z - u.p.z).forEach(({ a, p }) => {
+        const rad = a.rad * p.s * 1.15;
+        const glow = ctx.createRadialGradient(p.x - rad * 0.25, p.y - rad * 0.25, 1, p.x, p.y, rad * 2.1);
+        glow.addColorStop(0, "#ffffff"); glow.addColorStop(0.38, a.color); glow.addColorStop(1, "rgba(18,214,223,0)");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = a.color; ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+      });
+    };
+
+    const drawCurve = (t) => {
+      document.getElementById("curve-title").textContent = `${t.code} · ${t.name}`;
+      document.getElementById("curve-sel").textContent = `Selectivity ${t.sel}`;
+      document.getElementById("curve-hill").textContent = `Hill Slope: ${t.hill.toFixed(2)}`;
+      document.getElementById("curve-emax").textContent = `Emax: ${t.emax}`;
+      const pts = [];
+      for (let i = 0; i <= 40; i++) {
+        const x = 42 + (i / 40) * 316;
+        const yNorm = 1 / (1 + Math.pow(Math.exp((x - t.ic50X) * 0.032 * t.hill), -1));
+        const y = 184 - yNorm * 156;
+        pts.push([x, y]);
+      }
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const pathEl = document.getElementById("curve-path");
+      pathEl.setAttribute("d", d);
+      document.getElementById("curve-area").setAttribute("d", `${d} L358,184 L42,184 Z`);
+      document.getElementById("ic50-dot").setAttribute("cx", String(t.ic50X));
+      if (!prefersReduced()) {
+        const len = pathEl.getTotalLength();
+        pathEl.style.strokeDasharray = String(len);
+        gsap.fromTo(pathEl, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.72, ease: "power3.out", overwrite: "auto" });
+      }
+    };
+
+    const updateAdmet = (t) => {
+      const factor = 1 - noiseT * 0.45;
+      [["sol", t.admet.sol], ["bbb", t.admet.bbb], ["herg", t.admet.herg], ["met", t.admet.met]].forEach(([k, v]) => {
+        const val = Math.max(0.12, Math.min(0.99, v * factor));
+        document.getElementById(`ad-${k}`).style.transform = `scaleX(${val.toFixed(3)})`;
+        document.getElementById(`ad-${k}-v`).textContent = `${Math.round(val * 100)}%`;
+      });
+    };
+
+    const tabsEl = document.getElementById("target-tabs");
+    const bodyEl = document.getElementById("pipeline-body");
+    const selectTarget = (t) => {
+      activeTarget = t;
+      mol = buildMolecule(t.seed);
+      document.getElementById("dock-title").textContent = `TARGET · ${t.name} (PDB: ${t.pdb})`;
+      document.getElementById("smiles-badge").textContent = t.smiles;
+      document.getElementById("m-dg").textContent = `${t.dg.toFixed(1)} kcal`;
+      document.getElementById("m-ic50").textContent = `${t.ic50.toFixed(1)} nM`;
+      document.getElementById("m-qed").textContent = t.qed.toFixed(2);
+      document.getElementById("m-rmsd").textContent = `${t.rmsd.toFixed(2)} Å`;
+      Array.from(tabsEl.children).forEach((b) => b.classList.toggle("is-active", b.dataset.id === t.id));
+      Array.from(bodyEl.children).forEach((r) => r.classList.toggle("is-active", r.dataset.id === t.id));
+      updateAdmet(t);
+      drawCurve(t);
+      draw();
+    };
+
+    TARGETS.forEach((t) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "target-btn"; b.dataset.id = t.id;
+      b.innerHTML = `<strong>${t.name}</strong><span>${t.cls} · ${t.pdb}</span>`;
+      b.addEventListener("click", () => selectTarget(t));
+      tabsEl.appendChild(b);
+
+      const tr = document.createElement("tr");
+      tr.dataset.id = t.id;
+      tr.innerHTML = `<td><strong>${t.code}</strong></td><td>${t.name}</td><td>${t.dg.toFixed(1)}</td><td>${t.ic50.toFixed(1)} nM</td><td><span class="phase-pill">${t.phase}</span></td>`;
+      tr.addEventListener("click", () => selectTarget(t));
+      bodyEl.appendChild(tr);
+    });
+
+    const diffSlider = document.getElementById("diffusion-slider");
+    const stepLabel = document.getElementById("diff-step-label");
+    const applyDiff = (val) => {
+      noiseT = val / 100;
+      diffSlider.value = String(Math.round(val));
+      const tStep = Math.round(val * 10);
+      stepLabel.textContent = tStep === 0 ? "t = 0 (Converged)" : `t = ${tStep} (Denoising)`;
+      updateAdmet(activeTarget);
+      draw();
+    };
+    diffSlider.addEventListener("input", () => { sweepTween?.kill(); applyDiff(Number(diffSlider.value)); });
+    document.getElementById("run-sweep-btn").addEventListener("click", () => {
+      sweepTween?.kill();
+      if (prefersReduced()) return applyDiff(0);
+      const proxy = { v: 100 };
+      applyDiff(100);
+      sweepTween = gsap.to(proxy, { v: 0, duration: 2.2, ease: "power3.out", onUpdate: () => applyDiff(proxy.v) });
+    });
+
+    wrap.addEventListener("pointerdown", (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      targetRotY += (e.clientX - lx) * 0.008;
+      targetRotX = Math.max(-1.1, Math.min(1.1, targetRotX + (e.clientY - ly) * 0.006));
+      lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    let last = performance.now();
+    const tick = (now) => {
+      if (!visible) { raf = null; return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!dragging && !prefersReduced()) targetRotY += dt * 0.28;
+      const alpha = 1 - Math.exp(-8 * dt);
+      rotY += (targetRotY - rotY) * alpha;
+      rotX += (targetRotX - rotX) * alpha;
+      draw();
+      raf = requestAnimationFrame(tick);
+    };
+
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(wrap);
+    window.addEventListener("resize", resize);
+
+    resize();
+    selectTarget(TARGETS[0]);
+    if (!prefersReduced()) raf = requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

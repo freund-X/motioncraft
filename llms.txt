@@ -1,31 +1,44 @@
 # Motion Craft
 
-> A 100% free, MIT-licensed interactive web motion playground and 12-skill universal AI coding kit for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build — built strictly on zero-cost commercial engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL/GLSL, Canvas 2D, Three.js, Rapier WASM, and Native CSS Scroll-Driven Animations).
+> A 100% free, MIT-licensed showroom of **8 standalone animated web templates**, modular motion component labs, and a **12-skill universal AI coding kit** for Antigravity, Claude Code, OpenAI Codex CLI, and Grok Build — built strictly on zero-cost commercial engines (GSAP 3.13+, Lenis, Smooothy, Raw WebGL2/GLSL, Canvas 2D, Three.js, Rapier WASM, Web Audio API, and Native CSS Scroll-Driven Animations).
 
-- Version: `1.3.0`
+- Version: `2.0.0`
 - License: MIT (`$0` free for commercial use)
-- Live Playground: https://freund-x.github.io/motioncraft/
+- Live Templates Gallery: https://freund-x.github.io/motioncraft/
 - GitHub Repository: https://github.com/freund-X/motioncraft
 - Full Single-Fetch Bundle for LLMs: https://freund-x.github.io/motioncraft/llms-full.txt
 - Machine-Readable Catalog: https://freund-x.github.io/motioncraft/catalog.json
 - Direct Kit Download (.zip): https://freund-x.github.io/motioncraft/assets/downloads/motion-craft-kit.zip
 - Support (Optional): https://ko-fi.com/taroons
 
+## 8 Standalone Animated Templates (`templates/<slug>/`)
+
+Each template folder contains a zero-build full-bleed `index.html`, a copy-paste universal AI prompt `PROMPT.md`, and a real captured `preview.jpg`.
+
+- [HELIX FOLD — AI Drug Discovery & Molecular Design](https://freund-x.github.io/motioncraft/templates/helix-fold/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/helix-fold/PROMPT.md)): 3D protein-ligand docking Canvas, 4 therapeutic targets, diffusion denoising scrubber, ADMET GPU `scaleX` bars, and SVG IC50 assay curves.
+- [LATTICE OPS — Multi-Agent Orchestration SaaS](https://freund-x.github.io/motioncraft/templates/lattice-ops/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/lattice-ops/PROMPT.md)): Live SVG multi-agent DAG execution graph with traveling signal packets, timeout auto-fallback simulation, guardrail policy toggles, streaming trace console, and specular `1px` bento.
+- [VALOIS CALIBER — Horology & Precision Escapement](https://freund-x.github.io/motioncraft/templates/valois-caliber/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/valois-caliber/PROMPT.md)): Macro titanium skeleton watch movement, `1.65×` cursor optical loupe (`clip-path: circle()`), `28,800 vph` ticker, and 5-layer exploded coaxial caliber axis.
+- [CHLADNI — Spatial Acoustics & Resonance Lab](https://freund-x.github.io/motioncraft/templates/chladni/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/chladni/PROMPT.md)): Raw WebGL2/GLSL standing-wave eigenfunction plate (with Canvas 2D fallback), harmonic presets, sine synthesizer, and phase-aligned `1px` architectural grid.
+- [SOLARIS ATELIER — Brutalist Mediterranean Architecture](https://freund-x.github.io/motioncraft/templates/solaris-atelier/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/solaris-atelier/PROMPT.md)): Interactive Solar Azimuth daylight engine (`06:00 → 19:45`) shifting global polarity & cast shadows plus scroll-scrubbed slit-shutter reveals.
+- [KINETA FOUNDRY — Variable Type Specimen & Physics Poster](https://freund-x.github.io/motioncraft/templates/kineta-foundry/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/kineta-foundry/PROMPT.md)): Scroll-velocity-coupled variable weight, hover-inflate poster glyphs, zero-dep 2D rigid-body glyph-block sandbox, and live specimen tester.
+- [SIDE A — Analog Pressing Vault](https://freund-x.github.io/motioncraft/templates/side-a/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/side-a/PROMPT.md)): Smoked-walnut CSS `preserve-3d` LP crate on brushed brass, spinning pull-out vinyl disc, 5-bar amber VU meter, Web Audio Fmaj9 chord, and SVG ink-bleed liner notes.
+- [YŪGEN TEA — Single-Estate Steep Atelier](https://freund-x.github.io/motioncraft/templates/yugen-tea/) ([PROMPT.md](https://freund-x.github.io/motioncraft/templates/yugen-tea/PROMPT.md)): 4-stage full-bleed ceremonial tea pour film, transparent Canvas 2D steam overlay, macro leaf bloom, SVG steep timer ring, and horizontal shoji double-shutter harvest wipe.
+
 ## Playground Pages
 
-- [Overview & Font Studio](https://freund-x.github.io/motioncraft/index.html): Preloader curtain, SplitText hero, live 6-pairing free studio font switcher (persisted across pages), 3-card directory, FAQ, and 4-agent installer.
-- [Motion Components Lab](https://freund-x.github.io/motioncraft/components.html): Four clustered interactive labs — Type & Timing (Kinetic Typography + Ease/Spring Oscilloscope), Scroll & Sliders (Smooothy + Scroll Choreography), Micro-UI (Cursor Zones, Magnetic Pills, Flick-Card Stack, Flip Vault, CSS Accordions), and Shaders & 3D (6 zero-dep WebGL/Canvas presets + 2D Spatial Wall + CSS 3D Arc/Exploded Layers).
-- [Signature Style Themes](https://freund-x.github.io/motioncraft/themes.html): Full-world tactile motion showcases — SIDE A (smoked-walnut 3D Vinyl Pressing Vault with VU meter & SVG ink-bleed liner notes) and YŪGEN TEA (4-stage full-bleed brewing pour, macro underwater infusion, SVG steep timer ring & shoji double-shutter atelier).
-- [Living Website Concepts](https://freund-x.github.io/motioncraft/concepts.html): Dark-polarity 3x3 interactive gallery of 8 real-imagery editorial, spatial, typography, and configurator hero concepts (MAISON KŌRO, ATELIER SOLSTICE, MONO·01, VERRE & LUMIÈRE, PRISMA LABS, KINETA, NOCTURNE, AERO DRIFT) with 1-click AI build prompts.
+- [Templates Showcase (v2.0 Landing)](https://freund-x.github.io/motioncraft/index.html): Compact hero, filterable 4×2 template gallery with live search and Prompt Inspector, persistent 6-pairing font switcher, FAQ, and 4-agent installer.
+- [Motion Components Lab](https://freund-x.github.io/motioncraft/components.html): Four clustered interactive labs — Type & Timing, Scroll & Sliders, Micro-UI, and Shaders & 3D.
+- [Living Website Concepts](https://freund-x.github.io/motioncraft/concepts.html): Dark-polarity 3×3 interactive gallery of 8 real-imagery editorial, spatial, typography, and configurator hero concepts with 1-click AI build prompts.
+- [Themes Archive](https://freund-x.github.io/motioncraft/themes.html): Embedded side-by-side view of SIDE A and YŪGEN TEA linking straight to their standalone fullscreen editions.
 
-## Universal AI Skill Kit
+## Universal AI Skill Kit (`kit/`)
 
 - [AGENTS.md (Root Pointer)](https://freund-x.github.io/motioncraft/AGENTS.md): Quick entrypoint for Codex CLI, Grok Build, and coding agents inspecting this repo.
 - [Kit Rules (AGENTS.md)](https://freund-x.github.io/motioncraft/kit/rules/AGENTS.md): Always-on motion guardrails (GPU-only properties, Motion Budget, zero white-flash, reduced-motion safety, Lenis+GSAP sync).
 - [Claude Code Rules (CLAUDE.md)](https://freund-x.github.io/motioncraft/kit/CLAUDE.md): Identical guardrails formatted for Claude Code projects.
 - [Craft Standards & 13-Block Prompt Template](https://freund-x.github.io/motioncraft/kit/skills/design-blueprint-first/references/craft-standards.md): Quantitative typography ratios, z-index ladder, motion budget tiers, anti-slop checklist, and numerical spec template.
-- [Antigravity Manifest (plugin.json)](https://freund-x.github.io/motioncraft/kit/plugin.json): Native plugin metadata.
-- [Claude Code Manifest (.claude-plugin/plugin.json)](https://freund-x.github.io/motioncraft/kit/.claude-plugin/plugin.json): Native Claude plugin metadata.
+- [Antigravity Manifest (plugin.json)](https://freund-x.github.io/motioncraft/kit/plugin.json): Native plugin metadata (`v2.0.0`).
+- [Claude Code Manifest (.claude-plugin/plugin.json)](https://freund-x.github.io/motioncraft/kit/.claude-plugin/plugin.json): Native Claude plugin metadata (`v2.0.0`).
 - [Motion Director Agent](https://freund-x.github.io/motioncraft/kit/agents/motion-director.md): Specialized agent for pre-build blueprints and live motion QA.
 - [Install Guide (INSTALL.md)](https://freund-x.github.io/motioncraft/kit/INSTALL.md): Setup instructions for all 4 AI tools.
 
