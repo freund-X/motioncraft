@@ -30,13 +30,13 @@
   "templates": [
     {
       "slug": "helix-fold",
-      "name": "HELIX FOLD — AI Drug Discovery & Molecular Design",
+      "name": "HELIX FOLD — Structural Biology & Generative Molecular Design",
       "category": "biotech",
       "url": "https://freund-x.github.io/motioncraft/templates/helix-fold/",
       "promptUrl": "https://freund-x.github.io/motioncraft/templates/helix-fold/PROMPT.md",
       "previewUrl": "https://freund-x.github.io/motioncraft/templates/helix-fold/preview.jpg",
-      "engines": ["Canvas 2D 3D Lattice", "GSAP", "Lenis", "SVG Assay"],
-      "signatureMotion": "Real-time 3D protein-ligand docking canvas, 4 target presets, diffusion denoising scrubber, ADMET GPU scaleX bars, and animated SVG IC50 assay curves."
+      "engines": ["WebGL2 Optical Shader", "Three.js PBR", "GSAP ScrollTrigger", "Lenis"],
+      "signatureMotion": "5-act editorial flagship with cryo-EM preloader, WebGL2 optical refraction hero, pinned scroll-scrubbed Three.js PBR molecular diffusion fold, Zurich porcelain monograph, animated 2Fo-Fc density contour plate, and Swiss IC50 assay ledger."
     },
     {
       "slug": "lattice-ops",
